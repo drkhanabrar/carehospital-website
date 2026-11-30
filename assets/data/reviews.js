@@ -2,5 +2,42 @@
 window.CARE_REVIEWS = {
   "googleUrl": "https://www.google.com/maps/search/?api=1&query=Care%20ENT%20Clinic%20%26%20Maternity%20Home%2C%20Chikhli",
   "writeUrl": "https://search.google.com/local/writereview?placeid=ChIJ1wGXjJoR2jsRkA03Eyn6abQ",
-  "items": []
+  "items": [
+    {
+      "name": "Raaeha Quazi",
+      "rating": 5,
+      "text": "Very good experience.... Good doctors along with good staff",
+      "date": "Nov 2026",
+      "source": "Google",
+      "doctor": "Zainab Khan",
+      "dept": ""
+    },
+    {
+      "name": "monisa Qureshi",
+      "rating": 5,
+      "text": "Dr zaianab  is knowledgeable, approachable, and I felt comfortable asking questions\"",
+      "date": "Nov 2025",
+      "source": "Google",
+      "doctor": "Zainab Khan",
+      "dept": ""
+    },
+    {
+      "name": "Pst. Shimon samudre",
+      "rating": 5,
+      "text": "Very grateful to Dr Khan.  A very kind and soft-spoken person. Helped the patient understand the exact reason for the pain and guided them accordingly.",
+      "date": "Nov 2026",
+      "source": "Google",
+      "doctor": "Abrar Khan",
+      "dept": "ENT"
+    },
+    {
+      "name": "ahetesham shaikh",
+      "rating": 5,
+      "text": "Mr doctor Abrar Khan is good for pitent treatment i am facing ear problem from last 25 day's after visiting 2 doctor i meet Dr.abrar for my ear treatment within one week i am got result.",
+      "date": "Jan 2026",
+      "source": "Google",
+      "doctor": "Abrar Khan",
+      "dept": "ENT"
+    }
+  ]
 };
