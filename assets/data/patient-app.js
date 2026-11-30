@@ -1,4 +1,4 @@
-/* Written by CARE Workstation 3.26.0 — 2026-11-29. CARE updates this file by itself. */
+/* Written by CARE Workstation 3.26.0 — 2026-11-30. CARE updates this file by itself. */
 window.CARE_APP = {
     "name": "Care-Connect",
     "apk": "downloads/Care-Connect.apk",
