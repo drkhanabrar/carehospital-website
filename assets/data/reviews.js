@@ -10,7 +10,7 @@ window.CARE_REVIEWS = {
       "date": "Nov 2026",
       "source": "Google",
       "doctor": "Zainab Khan",
-      "dept": ""
+      "dept": "Gynaecology"
     },
     {
       "name": "monisa Qureshi",
