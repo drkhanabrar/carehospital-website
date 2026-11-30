@@ -19,7 +19,7 @@ window.CARE_REVIEWS = {
       "date": "Nov 2025",
       "source": "Google",
       "doctor": "Zainab Khan",
-      "dept": ""
+      "dept": "Gynaecology"
     },
     {
       "name": "Pst. Shimon samudre",
