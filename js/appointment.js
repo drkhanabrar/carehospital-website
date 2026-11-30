@@ -13,6 +13,11 @@
 
 document.addEventListener("DOMContentLoaded", () => {
 
+    // 🌐 messages follow the language chosen on the site (js/i18n.js); unknown strings stay in English
+    const T = (str) => (window.CARE && window.CARE.i18n && window.CARE.i18n.t) ? window.CARE.i18n.t(str) : str;
+    // "2026-12-06" from a date box is read as a LOCAL day (new Date("yyyy-mm-dd") would be read as UTC midnight)
+    const localDay = (v) => { const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(v || ""); return m ? new Date(+m[1], +m[2] - 1, +m[3]) : new Date(v); };
+
     const appointmentForm = document.getElementById("appointmentForm");
     if (!appointmentForm) return;
 
@@ -72,14 +77,14 @@ document.addEventListener("DOMContentLoaded", () => {
             doctorSelect.innerHTML = "";
 
             if (!doctors[selectedDepartment]) {
-                doctorSelect.innerHTML = '<option value="">Select Doctor</option>';
+                doctorSelect.innerHTML = '<option value="">' + T("Select Doctor") + '</option>';
                 return;
             }
 
             if (doctors[selectedDepartment].length > 1) {
                 doctorSelect.insertAdjacentHTML(
                     "afterbegin",
-                    '<option value="" selected>Select Doctor</option>'
+                    '<option value="" selected>' + T("Select Doctor") + '</option>'
                 );
             }
 
@@ -121,7 +126,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
         if (!appointmentTime) return;
 
-        appointmentTime.innerHTML = '<option value="">Select Time</option>';
+        appointmentTime.innerHTML = '<option value="">' + T("Select Time") + '</option>';
 
         let startHour = 11;
         let startMinute = 30;
@@ -160,7 +165,7 @@ document.addEventListener("DOMContentLoaded", () => {
         if (!appointmentDate.value) return;
 
         const today = new Date();
-        const selectedDate = new Date(appointmentDate.value);
+        const selectedDate = localDay(appointmentDate.value);
         const isToday = selectedDate.toDateString() === today.toDateString();
 
         if (!isToday) return;
@@ -180,7 +185,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
         if (appointmentTime.options.length === 1) {
             const noSlot = document.createElement("option");
-            noSlot.textContent = "No slots available today";
+            noSlot.textContent = T("No slots available today");
             noSlot.value = "";
             appointmentTime.appendChild(noSlot);
         }
@@ -198,7 +203,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
             updateAvailableTimeSlots();
 
-            const day = new Date(this.value).getDay();
+            const day = localDay(this.value).getDay();
             const isSunday = day === 0;
 
             if (appointmentTime) appointmentTime.disabled = isSunday;
@@ -206,7 +211,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
             if (appointmentMessage) {
                 appointmentMessage.textContent = isSunday
-                    ? "Regular OPD is closed on Sundays. Emergency services are available 24×7. Please call +91 9370111449."
+                    ? T("Regular OPD is closed on Sundays. Emergency services are available 24×7. Please call +91 9370111449.")
                     : "";
             }
         });
@@ -230,7 +235,7 @@ document.addEventListener("DOMContentLoaded", () => {
         set("summaryDoctor", doctorSelect?.value || "");
 
         set("summaryDate", appointmentDate?.value
-            ? new Date(appointmentDate.value).toLocaleDateString("en-IN", {
+            ? localDay(appointmentDate.value).toLocaleDateString("en-IN", {
                 day: "numeric", month: "long", year: "numeric"
             })
             : "");
@@ -304,26 +309,26 @@ document.addEventListener("DOMContentLoaded", () => {
             document.getElementById("patientName"),
             patientName.length >= 3,
             "patientNameError",
-            "Please enter at least 3 characters."
+            T("Please enter at least 3 characters.")
         );
 
         validateField(
             document.getElementById("mobileNumber"),
             /^[0-9]{10}$/.test(mobileNumber),
             "mobileNumberError",
-            "Please enter a valid 10-digit mobile number."
+            T("Please enter a valid 10-digit mobile number.")
         );
 
-        validateField(departmentSelect, department !== "", "departmentError", "Please select a department.");
-        validateField(doctorSelect, doctor !== "", "doctorError", "Please select a doctor.");
-        validateField(appointmentDate, date !== "", "appointmentDateError", "Please select an appointment date.");
-        validateField(appointmentTime, time !== "", "appointmentTimeError", "Please select an appointment time.");
+        validateField(departmentSelect, department !== "", "departmentError", T("Please select a department."));
+        validateField(doctorSelect, doctor !== "", "doctorError", T("Please select a doctor."));
+        validateField(appointmentDate, date !== "", "appointmentDateError", T("Please select an appointment date."));
+        validateField(appointmentTime, time !== "", "appointmentTimeError", T("Please select an appointment time."));
 
         if (!valid) return;
 
         const problem = document.getElementById("problem")?.value.trim() || "";
 
-        const formattedDate = new Date(date).toLocaleDateString("en-IN", {
+        const formattedDate = localDay(date).toLocaleDateString("en-IN", {
             day: "numeric", month: "long", year: "numeric"
         });
 
@@ -393,7 +398,7 @@ Phone: +91 9370111449
 
             appointmentForm.reset();
 
-            if (doctorSelect) doctorSelect.innerHTML = '<option value="">Select Doctor</option>';
+            if (doctorSelect) doctorSelect.innerHTML = '<option value="">' + T("Select Doctor") + '</option>';
 
             generateTimeSlots();
 

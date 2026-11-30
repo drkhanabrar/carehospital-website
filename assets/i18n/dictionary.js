@@ -910,3 +910,30 @@ ur: {
 }
 
 };
+
+/* ======================================================================
+   Booking form messages written by js/appointment.js (added 30 Nov 2026)
+   ====================================================================== */
+(function () {
+    var add = {
+        hi: {
+            "Please enter at least 3 characters.": "कृपया कम से कम 3 अक्षर लिखें।",
+            "Please enter a valid 10-digit mobile number.": "कृपया सही 10 अंकों का मोबाइल नंबर लिखें।",
+            "Please select a doctor.": "कृपया डॉक्टर चुनें।",
+            "Please select an appointment date.": "कृपया अपॉइंटमेंट की तारीख़ चुनें।",
+            "Please select an appointment time.": "कृपया अपॉइंटमेंट का समय चुनें।",
+            "No slots available today": "आज कोई समय खाली नहीं है",
+            "Regular OPD is closed on Sundays. Emergency services are available 24×7. Please call +91 9370111449.": "रविवार को सामान्य OPD बंद रहती है। इमरजेंसी सेवा 24×7 उपलब्ध है। कृपया +91 9370111449 पर कॉल करें।"
+        },
+        ur: {
+            "Please enter at least 3 characters.": "براہِ کرم کم از کم 3 حروف لکھیں۔",
+            "Please enter a valid 10-digit mobile number.": "براہِ کرم درست 10 ہندسوں کا موبائل نمبر لکھیں۔",
+            "Please select a doctor.": "براہِ کرم ڈاکٹر چنیں۔",
+            "Please select an appointment date.": "براہِ کرم اپائنٹمنٹ کی تاریخ چنیں۔",
+            "Please select an appointment time.": "براہِ کرم اپائنٹمنٹ کا وقت چنیں۔",
+            "No slots available today": "آج کوئی وقت خالی نہیں ہے",
+            "Regular OPD is closed on Sundays. Emergency services are available 24×7. Please call +91 9370111449.": "اتوار کو عام OPD بند رہتی ہے۔ ایمرجنسی سروس 24×7 دستیاب ہے۔ براہِ کرم +91 9370111449 پر کال کریں۔"
+        }
+    };
+    for (var l in add) { window.CARE_I18N[l] = window.CARE_I18N[l] || {}; for (var k in add[l]) if (!(k in window.CARE_I18N[l])) window.CARE_I18N[l][k] = add[l][k]; }
+})();
