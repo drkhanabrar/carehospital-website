@@ -37,6 +37,58 @@
 
     var SCRIPT = document.currentScript || (function () { var s = document.getElementsByTagName("script"); for (var i = s.length - 1; i >= 0; i--) if (/care-assistant\.js/.test(s[i].src)) return s[i]; return null; })();
     var SERVER = ((SCRIPT && SCRIPT.getAttribute("data-server")) || window.CARE_ASSISTANT_SERVER || "").replace(/\/+$/, "");
+    // 🎬 3.27.0 (item 144): procedure video cards added in CARE (window.CARE_PROCEDURES, from assets/data/patient-app.js).
+    // Runs NOW (before the page's DOMContentLoaded) so the video player, search and translation see the new cards like the built-in ones.
+    (function () {
+        var P = window.CARE_PROCEDURES; if (!P || typeof P !== "object") return;
+        var grid = document.querySelector(".procedure-grid"); if (!grid) return;
+        var D = window.CARE_I18N = window.CARE_I18N || {};
+        var addTr = function (en, l, v) { if (!en || !v || en === v) return; D[l] = D[l] || {}; var k = String(en).replace(/\s+/g, " ").trim(); if (!Object.prototype.hasOwnProperty.call(D[l], k)) D[l][k] = String(v); };
+        (P.hide || []).forEach(function (t) { var cs = grid.querySelectorAll(".procedure-card"); for (var i = 0; i < cs.length; i++) if (cs[i].getAttribute("data-title") === t && cs[i].parentNode) cs[i].parentNode.removeChild(cs[i]); });
+        var el = function (tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
+        (P.items || []).forEach(function (x) {
+            if (!x || !x.title || !/^videos\/care-[a-z0-9-]{1,60}\.(mp4|webm)$/.test(x.video || "") || !/^images\/posters\/care-[a-z0-9-]{1,60}\.(jpg|webp)$/.test(x.poster || "")) return;
+            var meta = [x.dur ? x.dur : ""].concat(x.meta || []).filter(Boolean), feat = (x.feat || []).filter(Boolean);
+            var c = el("div", "procedure-card");
+            c.setAttribute("data-video", x.video); c.setAttribute("data-poster", x.poster); c.setAttribute("data-title", x.title);
+            c.setAttribute("data-category", x.cat || ""); c.setAttribute("data-subtitle", x.desc || x.short || "");
+            c.setAttribute("data-meta", meta.join("|")); c.setAttribute("data-features", feat.join("|")); c.setAttribute("data-care", "1");
+            var th = el("div", "video-thumb"), im = el("img"); im.src = x.poster; im.alt = x.title; im.loading = "lazy"; im.decoding = "async"; th.appendChild(im);
+            var pb = el("div", "play-btn"); pb.appendChild(el("i", "fa-solid fa-play")); th.appendChild(pb); c.appendChild(th);
+            var inf = el("div", "procedure-info");
+            inf.appendChild(el("span", "procedure-tag", x.cat || "")); inf.appendChild(el("h3", null, x.title));
+            if (x.short) inf.appendChild(el("p", "procedure-short", x.short));
+            if (meta.length) { var m = el("div", "procedure-meta"); meta.slice(0, 2).forEach(function (t, i) { m.appendChild(el("span", null, (i === 0 && x.dur ? "⏱ " : "") + t)); }); inf.appendChild(m); }
+            if (feat.length) { var f = el("div", "procedure-features"); feat.forEach(function (t) { var sp = el("span"); sp.appendChild(el("i", "fa-solid fa-circle-check")); sp.appendChild(document.createTextNode(" " + t)); f.appendChild(sp); }); inf.appendChild(f); }
+            if (x.desc) inf.appendChild(el("p", null, x.desc));
+            var b = el("button", "doctor-btn watch-procedure", "Watch Procedure →"); b.type = "button"; inf.appendChild(b);
+            c.appendChild(inf); grid.appendChild(c);
+            var tr = x.tr || {};
+            ["hi", "mr", "ur"].forEach(function (l) { var t = tr[l]; if (!t) return; addTr(x.title, l, t.title); addTr(x.short, l, t.short); addTr(x.desc, l, t.desc); addTr(x.cat, l, t.cat); (x.feat || []).forEach(function (en, i) { addTr(en, l, (t.feat || [])[i]); }); });
+        });
+    })();
+    // 📣 3.27.0 (item 142): the hospital's notice (the same text as on the TV and in Care-Connect) as a slim strip under the menu
+    (function () {
+        var N = window.CARE_NOTICE; if (!N || !N.text || (N.until && N.until < Date.now())) return;
+        var key = "care-notice-" + (N.id || ""); try { if (localStorage.getItem(key)) return; } catch (e) { /* private mode */ }
+        function show() {
+            if (document.getElementById("careNotice")) return;
+            var bar = document.createElement("div"); bar.id = "careNotice"; bar.setAttribute("role", "status"); bar.setAttribute("data-no-translate", "");
+            bar.style.cssText = "position:fixed;left:0;right:0;z-index:998;background:#0f766e;color:#fff;font:600 14px/1.4 system-ui,sans-serif;padding:7px 44px 7px 14px;text-align:center;box-shadow:0 4px 12px rgba(0,0,0,.15)";
+            var tx = document.createElement("span"); bar.appendChild(tx);
+            var a = null; if (/^https:\/\//.test(N.link || "")) { a = document.createElement("a"); a.href = N.link; a.target = "_blank"; a.rel = "noopener"; a.textContent = " ↗"; a.style.color = "#fff"; bar.appendChild(a); }
+            var x = document.createElement("button"); x.type = "button"; x.textContent = "✕"; x.setAttribute("aria-label", "Close");
+            x.style.cssText = "position:absolute;right:8px;top:50%;transform:translateY(-50%);background:transparent;border:0;color:#fff;font-size:18px;cursor:pointer;padding:4px 8px";
+            x.onclick = function () { bar.remove(); try { localStorage.setItem(key, "1"); } catch (e) { /* */ } };
+            bar.appendChild(x);
+            var setText = function () { var l = (window.CARE && window.CARE.i18n && window.CARE.i18n.get && window.CARE.i18n.get()) || document.documentElement.lang || "en"; l = String(l).slice(0, 2); tx.textContent = "📣 " + ((N.tr && N.tr[l]) || N.text); bar.dir = l === "ur" ? "rtl" : "ltr"; };
+            var place = function () { var h = document.querySelector(".header"); bar.style.top = (h ? Math.max(0, h.getBoundingClientRect().bottom) : 0) + "px"; };
+            setText(); document.body.appendChild(bar); place();
+            window.addEventListener("scroll", place, { passive: true }); window.addEventListener("resize", place);
+            document.addEventListener("care:languagechange", function () { setTimeout(setText, 0); });
+        }
+        if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", function () { setTimeout(show, 600); }); else setTimeout(show, 600);
+    })();
     function refreshServer() { if (!SERVER && window.CARE_ASSISTANT_SERVER) SERVER = String(window.CARE_ASSISTANT_SERVER).replace(/\/+$/, ""); }
     var BASE = SCRIPT && SCRIPT.src ? SCRIPT.src.replace(/js\/care-assistant\.js.*$/, "") : "";
     var PHONE = "+919370111449", PHONE_SHOW = "+91 93701 11449", WA = "919370111449";
@@ -497,7 +549,7 @@
         return new Promise(function (resolve) {
             if (!SERVER || !window.fetch) return resolve(null);
             var done = false, timer = setTimeout(function () { if (!done) { done = true; resolve(null); } }, 10000);
-            fetch(SERVER + "/api/pt/siteai", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ question: q, history: history.slice(-6), lang: LANG, context: (ctxText || []).slice(0, 6) }), credentials: "omit", mode: "cors" })
+            fetch(SERVER + "/api/pt/siteai", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ question: q, talk: TALK.on, history: history.slice(-6), lang: LANG, context: (ctxText || []).slice(0, 6) }), credentials: "omit", mode: "cors" })
                 .then(function (r) { return r.json(); })
                 .then(function (j) { if (done) return; done = true; clearTimeout(timer); resolve(j && j.ok && j.answer ? j.answer : null); })
                 .catch(function () { if (done) return; done = true; clearTimeout(timer); resolve(null); });
@@ -710,6 +762,75 @@
         stop: function () { try { if (VOICE.audio) { VOICE.audio.pause(); VOICE.audio = null; } } catch (e) { /* */ } try { window.speechSynthesis.cancel(); } catch (e) { /* */ } }
     };
     if (VOICE.ok) { VOICE.load(); try { window.speechSynthesis.onvoiceschanged = VOICE.load; } catch (e) { /* */ } }
+    // 🔗 3.27.0 (item 142): the website's own booking FORM also books straight into CARE's appointments (reception sees it
+    // at once); WhatsApp still opens as before (and is the fallback when the CARE server cannot be reached)
+    (function () {
+        function hook() {
+            var btn = document.getElementById("continueWhatsApp"); if (!btn || btn.__careHook || !SERVER || !window.fetch) return; btn.__careHook = true;
+            btn.addEventListener("click", function () {
+                var g = function (id) { var e = document.getElementById(id); return e ? String(e.value || "").trim() : ""; };
+                var doc = document.getElementById("doctor"), docName = doc && doc.selectedIndex >= 0 ? (doc.value || (doc.options[doc.selectedIndex] || {}).text || "") : "";
+                var body = { via: "form", name: g("patientName"), mobile: g("mobileNumber"), doctor: docName, dept: g("department"), date: g("appointmentDate"), time: g("appointmentTime"), problem: g("problem") || g("message") || "" };
+                if (!body.name || !body.mobile || !body.date || !body.time) return;
+                fetch(SERVER + "/api/pt/siteai.book", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) })
+                    .then(function (r) { return r.json(); })
+                    .then(function (j) { if (j && j.ok) { try { var n = document.createElement("div"); n.className = "care-book-ok"; n.setAttribute("role", "status"); n.style.cssText = "position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:99999;background:#0f766e;color:#fff;padding:12px 18px;border-radius:12px;box-shadow:0 8px 24px rgba(0,0,0,.25);font:600 15px/1.4 system-ui,sans-serif;max-width:92vw;text-align:center"; n.textContent = "✅ " + (LANG === "hi" ? "आपकी अपॉइंटमेंट दर्ज हो गई — संदर्भ " : LANG === "ur" ? "آپ کی اپائنٹمنٹ درج ہو گئی — حوالہ " : LANG === "mr" ? "तुमची अपॉइंटमेंट नोंदवली — संदर्भ " : "Your appointment is booked — ref ") + j.ref; document.body.appendChild(n); setTimeout(function () { n.remove(); }, 9000); } catch (e) { /* */ } } return j || { ok: false }; })
+                    .catch(function () { return null; })
+                    .then(function (j) { if (j === undefined || j === null || (j && !j.ok)) { if (j === null) return; fetch(SERVER + "/api/pt/siteai.request", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ name: body.name, mobile: body.mobile, dept: body.dept, doctor: body.doctor, date: body.date, time: body.time, problem: body.problem, lang: LANG }) }).catch(function () { /* WhatsApp still carries it */ }); } });
+            }, true);
+        }
+        if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", hook); else hook();
+        setTimeout(hook, 2500);
+    })();
+    // 🎙️ 3.27.0 (item 139): TALK MODE — tap 🎙️ once and talk: Saathi answers aloud sentence by sentence (the next one is made
+    // while one plays), stops the moment the visitor speaks (barge-in) and listens again. Tap again to end.
+    var TALK = { on: false, stream: null, rec: null, cut: false };
+    function talkParts(html) { var x = VOICE.clean(html) || ""; var a = x.match(/[^.!?।؟]+[.!?।؟]+|[^.!?।؟]+$/g) || [x], m = []; for (var i = 0; i < a.length; i++) { var p = a[i].trim(); if (!p) continue; if (m.length && m[m.length - 1].length < 25) m[m.length - 1] += " " + p; else m.push(p); } return m.slice(0, 10); }
+    function talkGet(t) {
+        if (!SERVER || !VOICE.srv || !window.fetch) return Promise.resolve(null);
+        return fetch(SERVER + "/api/pt/siteai.voice", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ text: t, lang: LANG === "hi" ? "hi-IN" : LANG === "ur" ? "ur-IN" : LANG === "mr" ? "mr-IN" : "en-IN" }) })
+            .then(function (r) { return r.ok ? r.json() : null; }).then(function (j) { return j && j.ok && j.b64 ? j : null; }, function () { return null; });
+    }
+    function talkLevel(onLoud) {
+        if (!TALK.stream) return function () {};
+        var AC = window.AudioContext || window.webkitAudioContext; if (!AC) return function () {};
+        var ac = new AC(), an = ac.createAnalyser(); an.fftSize = 1024; ac.createMediaStreamSource(TALK.stream).connect(an);
+        var buf = new Float32Array(an.fftSize), floor = 0.02, n = 0, loud = 0;
+        var iv = setInterval(function () { an.getFloatTimeDomainData(buf); var sm = 0; for (var i = 0; i < buf.length; i++) sm += buf[i] * buf[i]; var r = Math.sqrt(sm / buf.length); if (++n < 8) { floor = Math.max(floor, r); return; } if (r > Math.max(0.05, floor * 3.2)) { if (++loud >= 3) onLoud(); } else loud = 0; }, 80);
+        return function () { clearInterval(iv); try { ac.close(); } catch (e) { /* */ } };
+    }
+    function talkSpeak(html, done) {
+        var parts = talkParts(html), i = 0; TALK.cut = false; VOICE.stop();
+        var stopW = talkLevel(function () { TALK.cut = true; VOICE.stop(); });
+        var next = parts.length ? talkGet(parts[0]) : null;
+        function step() {
+            if (i >= parts.length || TALK.cut || !TALK.on) { stopW(); return done(); }
+            var curP = next, txt = parts[i]; i++; next = i < parts.length ? talkGet(parts[i]) : null;
+            curP.then(function (j) {
+                if (TALK.cut || !TALK.on) { stopW(); return done(); }
+                if (j) { VOICE.audio = new Audio("data:" + (j.mime || "audio/mpeg") + ";base64," + j.b64); VOICE.audio.onended = VOICE.audio.onerror = VOICE.audio.onpause = step; VOICE.audio.play().catch(step); return; }
+                try { var u = new SpeechSynthesisUtterance(txt), v = VOICE.pick(LANG); if (v) { u.voice = v; u.lang = v.lang; } u.rate = 0.95; u.onend = u.onerror = step; window.speechSynthesis.speak(u); } catch (e) { step(); }
+            });
+        }
+        step();
+    }
+    function talkListen() {
+        if (!TALK.on || !REC) return;
+        try {
+            var r = TALK.rec = new REC(); r.lang = LANG === "hi" ? "hi-IN" : LANG === "ur" ? "ur-IN" : LANG === "mr" ? "mr-IN" : "en-IN"; r.interimResults = false; r.maxAlternatives = 1;
+            var got = false;
+            r.onresult = function (e) { got = true; var q = e.results[0][0].transcript; if (!q) return talkListen(); if (/^(stop|bas|band karo|thamba)\b/i.test(q)) return talkStop(); send(q); };
+            r.onerror = r.onend = function () { TALK.rec = null; if (TALK.on && !got) setTimeout(talkListen, 250); };
+            r.start();
+        } catch (e) { setTimeout(talkListen, 600); }
+    }
+    function talkStop() { TALK.on = false; VOICE.stop(); try { if (TALK.rec) TALK.rec.abort(); } catch (e) { /* */ } if (TALK.stream) { TALK.stream.getTracks().forEach(function (t) { t.stop(); }); TALK.stream = null; } var b = root && $(".ca-talk", root); if (b) b.classList.remove("on"); }
+    function talkStart(btn) {
+        if (TALK.on) return talkStop();
+        TALK.on = true; btn.classList.add("on"); VOICE.on = true;
+        var go = function () { talkListen(); };
+        if (navigator.mediaDevices && navigator.mediaDevices.getUserMedia) navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: true, noiseSuppression: true } }).then(function (st) { TALK.stream = st; go(); }, go); else go();
+    }
     // 🎤 speak the question (Chrome / Edge / Android; the browser asks the visitor first)
     var REC = window.SpeechRecognition || window.webkitSpeechRecognition;
     function listen(btn) {
@@ -736,7 +857,7 @@
             '<div class="care-asst-head"><div class="ca-avatar" aria-hidden="true">🩺</div><div class="ca-who"><b class="ca-title"></b><small class="ca-sub"><span class="ca-online"></span><span class="ca-subt"></span></small></div><button type="button" class="ca-voice" aria-label="Voice" hidden>🔈</button><button type="button" class="care-asst-x" aria-label="Close">✕</button></div>' +
             '<div class="care-asst-log" aria-live="polite"></div>' +
             '<div class="care-asst-chips"></div>' +
-            '<form class="care-asst-form"><button type="button" class="ca-mic" aria-label="Speak" hidden>🎤</button><input type="text" maxlength="500" autocomplete="off"><button type="submit" class="ca-send" aria-label="Send">➤</button></form>' +
+            '<form class="care-asst-form"><button type="button" class="ca-mic" aria-label="Speak" hidden>🎤</button><button type="button" class="ca-mic ca-talk" aria-label="Talk" title="🎙️ Talk — just speak, Saathi answers aloud" hidden>🎙️</button><input type="text" maxlength="500" autocomplete="off"><button type="submit" class="ca-send" aria-label="Send">➤</button></form>' +
             '<div class="care-asst-foot"><a class="ca-call" href="tel:' + PHONE + '"></a><a class="ca-wa" href="https://wa.me/' + WA + '" target="_blank" rel="noopener"></a><small class="ca-note"></small></div>' +
             "</div>";
         document.body.appendChild(root);
@@ -745,7 +866,7 @@
         $(".care-asst-x", root).onclick = toggle;
         var vb = $(".ca-voice", root), mb = $(".ca-mic", root);
         if (VOICE.ok) { vb.hidden = false; vb.textContent = VOICE.on ? "🔊" : "🔈"; vb.onclick = function () { VOICE.on = !VOICE.on; store.set("voice", VOICE.on); vb.textContent = VOICE.on ? "🔊" : "🔈"; vb.classList.toggle("on", VOICE.on); if (VOICE.on) { var last = logEl.querySelector(".ca-bot:last-of-type"); VOICE.say(last ? last.innerHTML.replace(/<div class="ca-fb">[\s\S]*$/, "") : T("hello")); } else VOICE.stop(); }; vb.classList.toggle("on", VOICE.on); }
-        if (REC) { mb.hidden = false; mb.onclick = function () { listen(mb); }; }
+        if (REC) { mb.hidden = false; mb.onclick = function () { listen(mb); }; var tb = $(".ca-talk", root); if (tb) { tb.hidden = false; tb.onclick = function () { talkStart(tb); }; } }
         $("form", root).onsubmit = function (e) { e.preventDefault(); send(input.value); };
         logEl.addEventListener("click", onLogClick);
         logEl.addEventListener("change", function (e) { if (e.target.classList.contains("ca-date") && e.target.value) send(e.target.value); });
@@ -796,6 +917,7 @@
     }
     function typing() { return add("ca-bot ca-typing", '<span class="ca-dots"><i></i><i></i><i></i></span>'); }
     function toggle() {
+        if (opened && TALK.on) talkStop();   // 🎙️ closing the chat ends talk mode
         opened = !opened;
         $(".care-asst-panel", root).hidden = !opened;
         $(".ca-teaser", root).hidden = true;
@@ -830,14 +952,14 @@
             setTimeout(function () {
                 dots.remove();
                 add("ca-bot" + (r.urgent ? " ca-urgent-box" : ""), r.html, r.bk || r.noFb ? null : { fb: true, q: q, kind: r.kind });
-                VOICE.say(r.html);
+                if (TALK.on) talkSpeak(r.html, function () { if (TALK.on) setTimeout(talkListen, 200); }); else VOICE.say(r.html);
                 chips(r.chips || (BK ? [] : TA("chips").slice(0, 4)));
                 history.push({ who: "me", text: q }, { who: "ai", text: String(r.html || "").replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").slice(0, 600) });
                 history = history.slice(-10);
                 busy = false;
                 if (r.datePick) { var dp = logEl.querySelector(".ca-msg:last-child .ca-date"); if (dp) try { dp.showPicker ? dp.showPicker() : dp.focus(); } catch (e) { dp.focus(); } }
             }, delay);
-        }).catch(function () { dots.remove(); add("ca-bot", "<p>" + esc(T("unsure")) + "</p>"); busy = false; });
+        }).catch(function () { dots.remove(); add("ca-bot", "<p>" + esc(T("unsure")) + "</p>"); busy = false; if (TALK.on) setTimeout(talkListen, 300); });
     }
     function answer(q) {
         if (BK) { var b = bookingStep(q); if (b) return Promise.resolve(b); }
