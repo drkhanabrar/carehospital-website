@@ -132,3 +132,11 @@
 @media (min-width:381px) and (max-width:600px){
   .pa-steps-img > li:last-child:nth-child(odd){ grid-column:1 / -1; justify-self:center; width:calc(50% - 7px); }
 }
+
+/* 2026-12: the "📲 App" pill in each site language; in Urdu (right-to-left) the icon sits on the right and the
+   taller Nastaliq letters get room, so nothing is clipped */
+@media (min-width:1251px){
+  html[data-lang="hi"] .nav li.nav-app > a::before{ content:"📲 ऐप"; font-size:14px; line-height:1.35; padding:5px 12px; }
+  html[data-lang="mr"] .nav li.nav-app > a::before{ content:"📲 अ‍ॅप"; font-size:14px; line-height:1.35; padding:5px 12px; }
+  html[data-lang="ur"] .nav li.nav-app > a::before{ content:"📲 ایپ"; direction:rtl; unicode-bidi:isolate; font-size:15px; line-height:1.9; padding:2px 14px 4px; }
+}

@@ -392,7 +392,7 @@
     var CTX = { doctor: null, dept: null, topic: "" };
     function has(n, re) { return re.test(n); }
     function byName(n) {
-        for (var i = 0; i < KB.doctors.length; i++) { var d = KB.doctors[i]; if (new RegExp("\\b" + d._first + "\\b").test(n) || /अबरार|ابرار/.test(n) && d._first === "abrar" || /ज़ैनब|जैनब|زینب/.test(n) && d._first === "zainab") return d; }
+        for (var i = 0; i < KB.doctors.length; i++) { var d = KB.doctors[i]; if (new RegExp("\\b" + d._first + "\\b").test(n) || /अबरार|ابرار/.test(n) && d._first === "abrar" || /ज़ैनब|जैनब|झैनब|زینب/.test(n) && d._first === "zainab") return d; }
         if (/\b(he|him|his|she|her|unke|unka|unki)\b/.test(n) || /उनका|उनकी|उनके|ان کا|ان کی|ان کے/.test(n)) return CTX.doctor;
         return null;
     }
@@ -510,6 +510,82 @@
         },
         learned: function (it) { var a = it.tr && LANG !== it.lang && it.tr[LANG] ? it.tr[LANG] : it.a; return { html: "<p>" + esc(a).replace(/\n/g, "<br>") + "</p>" }; }
     };
+    // 💬 2026-12: answers read like a CHAT with a person, not an official notice — a natural opener, the facts in plain
+    // sentences, and one friendly follow-up question. r.say is the short spoken version (no lists, no symbols).
+    var CHAT = {
+        en: { ok: ["Sure! 😊", "Of course!", "Happy to help! 🙂", "Yes, sure!"], and: " and ", more: ["Anything else I can help with? 🙂", "Is there anything else you'd like to know?", "What else can I do for you?"],
+              docs: "We have {k} doctors here — {list}.", docsQ: "Would you like to know more about one of them, or shall I book a visit for you?",
+              doc: "{n} is our {r}{x}.", docX: ", with {e} years of experience", docQ: "Would you like to know about the education, treatments or timings — or shall I book a visit?",
+              hours: "Our timings are: {rows}.", hoursQ: "Shall I book a time for you?", addr: "We're at {a}.", addrQ: "Need directions? Just tap the map button. 🙂",
+              phone: "You can call or WhatsApp us on {p}.", phoneQ: "Or I can book the appointment right here, if you like.", list: "Here's what we offer:", listQ: "Which one would you like to know more about?", alsoBook: "I can book an appointment for you too." },
+        hi: { ok: ["ज़रूर! 😊", "बिल्कुल!", "हाँ जी, बताती हूँ।", "जी, ज़रूर!"], and: " और ", more: ["और कुछ मदद करूँ? 🙂", "कुछ और जानना है?", "और बताइए, क्या मदद करूँ?"],
+              docs: "हमारे यहाँ {k} डॉक्टर हैं — {list}।", docsQ: "किसी एक के बारे में और जानना है, या मैं आपकी अपॉइंटमेंट बुक कर दूँ?",
+              doc: "{n} हमारे {r} हैं{x}।", docX: ", {e} साल का अनुभव है", docQ: "पढ़ाई, इलाज या समय के बारे में जानना है — या अपॉइंटमेंट बुक कर दूँ?",
+              hours: "हमारा समय ऐसा है: {rows}।", hoursQ: "क्या मैं आपके लिए समय बुक कर दूँ?", addr: "हम यहाँ हैं: {a}।", addrQ: "रास्ता चाहिए? बस मैप वाला बटन दबाइए। 🙂",
+              phone: "आप हमें {p} पर कॉल या WhatsApp कर सकते हैं।", phoneQ: "चाहें तो मैं यहीं अपॉइंटमेंट बुक कर दूँ।", list: "हमारे यहाँ ये सब है:", listQ: "किसके बारे में और जानना चाहेंगे?", alsoBook: "मैं आपकी अपॉइंटमेंट भी बुक कर सकती हूँ।" },
+        mr: { ok: ["नक्की! 😊", "हो, सांगते.", "अर्थातच! 🙂", "हो, नक्की!"], and: " आणि ", more: ["आणखी काही मदत करू? 🙂", "आणखी काही जाणून घ्यायचे आहे का?", "सांगा, आणखी काय मदत करू?"],
+              docs: "आमच्याकडे {k} डॉक्टर आहेत — {list}.", docsQ: "कोणाबद्दल आणखी जाणून घ्यायचे आहे का, की मी तुमची अपॉइंटमेंट बुक करू?",
+              doc: "{n} आमचे {r} आहेत{x}.", docX: ", त्यांना {e} वर्षांचा अनुभव आहे", docQ: "शिक्षण, उपचार किंवा वेळा जाणून घ्यायच्या आहेत का — की अपॉइंटमेंट बुक करू?",
+              hours: "आमच्या वेळा अशा आहेत: {rows}.", hoursQ: "तुमच्यासाठी वेळ बुक करू का?", addr: "आम्ही इथे आहोत: {a}.", addrQ: "रस्ता हवा आहे? फक्त मॅपचे बटण दाबा. 🙂",
+              phone: "तुम्ही आम्हाला {p} वर कॉल किंवा WhatsApp करू शकता.", phoneQ: "हवे तर मी इथेच अपॉइंटमेंट बुक करते.", list: "आमच्याकडे हे सगळे आहे:", listQ: "कशाबद्दल आणखी जाणून घ्यायचे आहे?", alsoBook: "मी तुमची अपॉइंटमेंटही बुक करू शकते." },
+        ur: { ok: ["ضرور! 😊", "جی بالکل!", "جی، بتاتی ہوں۔", "جی ضرور!"], and: " اور ", more: ["اور کچھ مدد کروں؟ 🙂", "کچھ اور جاننا ہے؟", "بتائیے، اور کیا مدد کروں؟"],
+              docs: "ہمارے یہاں {k} ڈاکٹر ہیں — {list}۔", docsQ: "کسی ایک کے بارے میں مزید جاننا ہے، یا میں آپ کی اپائنٹمنٹ بک کر دوں؟",
+              doc: "{n} ہمارے {r} ہیں{x}۔", docX: "، {e} سال کا تجربہ ہے", docQ: "تعلیم، علاج یا اوقات کے بارے میں جاننا ہے — یا اپائنٹمنٹ بک کر دوں؟",
+              hours: "ہمارے اوقات یہ ہیں: {rows}۔", hoursQ: "کیا میں آپ کے لیے وقت بک کر دوں؟", addr: "ہم یہاں ہیں: {a}۔", addrQ: "راستہ چاہیے؟ بس نقشے والا بٹن دبائیں۔ 🙂",
+              phone: "آپ ہمیں {p} پر کال یا WhatsApp کر سکتے ہیں۔", phoneQ: "چاہیں تو میں یہیں اپائنٹمنٹ بک کر دوں۔", list: "ہمارے یہاں یہ سب ہے:", listQ: "کس کے بارے میں مزید جاننا چاہیں گے؟", alsoBook: "میں آپ کی اپائنٹمنٹ بھی بک کر سکتی ہوں۔" }
+    };
+    function C(k, v) { var o = (CHAT[LANG] || CHAT.en)[k]; if (o === undefined) o = CHAT.en[k]; if (Object.prototype.toString.call(o) === "[object Array]") o = o[Math.floor(Math.random() * o.length)]; return String(o).replace(/\{(\w+)\}/g, function (m, x) { return v && v[x] != null ? v[x] : ""; }); }
+    function joinList(a) { if (a.length <= 1) return a.join(""); return a.slice(0, -1).join(", ") + C("and") + a[a.length - 1]; }
+    function plain(html) { var d = document.createElement("div"); d.innerHTML = html || ""; return (d.textContent || "").replace(/\s+/g, " ").trim(); }
+    var NO_CHAT = { hello: 1, thanks: 1, bye: 1, who: 1, emergency: 1, medical: 1, records: 1, none: 1, learned: 1, fees: 1, app: 1 };
+    // a long text (e.g. the address, two lines on the page) is translated piece by piece when it is not in the dictionary as a whole
+    function trLong(x) {
+        x = String(x || ""); var w = tr(x); if (w !== x || LANG === "en") return w;
+        var seg = x.split(/,\s*/), out = [], i = 0;
+        while (i < seg.length) {
+            var hit = false;
+            for (var j = seg.length; j > i; j--) {
+                var c = seg.slice(i, j).join(", "), t = tr(c), t2 = tr(c + ",");
+                if (t !== c) { out.push(t); i = j; hit = true; break; }
+                if (t2 !== c + ",") { out.push(t2.replace(/[,،]\s*$/, "")); i = j; hit = true; break; }
+            }
+            if (!hit) { out.push(seg[i]); i++; }
+        }
+        return out.join(LANG === "ur" ? "، " : ", ");
+    }
+    function chatify(r) {
+        if (!r || !r.html || NO_CHAT[r.kind] || r.bk) { if (r && r.html && !r.say) r.say = plain(r.html); return r; }
+        var k = r.kind, html = null, say = null, ok = C("ok");
+        if (k === "doctors" && KB.doctors.length) {
+            var names = KB.doctors.map(function (d) { return tr(d.name) + " (" + tr(d.designation || d.specialty || "") + ")"; });
+            var links = KB.doctors.map(function (d) { return docLink(d) + " <small>(" + esc(tr(d.designation || d.specialty || "")) + ")</small>"; });
+            html = "<p>" + esc(ok) + " " + esc(C("docs", { k: KB.doctors.length, list: "§" })).replace("§", joinList(links)) + "</p><p>" + esc(C("docsQ")) + "</p>";
+            say = ok + " " + C("docs", { k: KB.doctors.length, list: joinList(names) }) + " " + C("docsQ");
+        } else if (k === "doctor" && CTX.doctor) {
+            var d = CTX.doctor, x = d.experience ? C("docX", { e: String(d.experience).replace(/\D+$/, "") }) : "";
+            var line = C("doc", { n: "§", r: tr(d.designation || d.specialty || ""), x: x });
+            html = "<p>" + esc(ok) + " " + esc(line).replace("§", docLink(d)) + "</p>" + (d.shortDescription ? "<p>" + esc(tr(d.shortDescription)) + "</p>" : "") + "<p>" + esc(C("docQ")) + "</p>";
+            say = ok + " " + line.replace("§", tr(d.name)) + " " + C("docQ");
+        } else if (k === "hours" && KB.hours.length) {
+            var rows = KB.hours.map(function (h) { return tr(h[0]) + ": " + tr(h[1]); });
+            html = "<p>" + esc(ok) + " " + esc(C("hours", { rows: rows.join("; ") })) + "</p><p>" + esc(C("hoursQ")) + "</p>";
+            say = ok + " " + C("hours", { rows: rows.join(". ") }) + " " + C("hoursQ");
+        } else if (k === "address" && KB.address) {
+            html = "<p>" + esc(ok) + " " + esc(C("addr", { a: trLong(KB.address) })) + '</p><p><a class="ca-btn" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&destination=20.3496273%2C76.2549318">' + esc(T("mapOpen")) + "</a></p><p>" + esc(C("addrQ")) + "</p>";
+            say = ok + " " + C("addr", { a: trLong(KB.address) }) + " " + C("addrQ");
+        } else if (k === "contact") {
+            html = "<p>" + esc(ok) + " " + esc(C("phone", { p: "§" })).replace("§", '<a href="tel:' + PHONE + '">' + PHONE_SHOW + "</a>") + "</p>" + r.html.replace(/^<p>.*?<\/p>/, "") + "<p>" + esc(C("phoneQ")) + "</p>";
+            say = ok + " " + C("phone", { p: PHONE_SHOW }) + " " + C("phoneQ");
+        }
+        if (html) { r.html = html; r.say = say; return r; }
+        // everything else: keep the facts, but talk around them like a person
+        var hasList = /<ul>/.test(r.html), first = plain((r.html.match(/<p>[\s\S]*?<\/p>/) || [""])[0]);
+        var tail = /book|बुक|بک/.test(String((r.chips || []).join(" "))) ? C("alsoBook") + " " + C("more") : C("more");
+        r.html = "<p>" + esc(ok) + "</p>" + r.html + "<p>" + esc(tail) + "</p>";
+        var names = []; (r.html.match(/<li>[\s\S]*?<\/li>/g) || []).slice(0, 7).forEach(function (li) { var b = li.match(/<b>([\s\S]*?)<\/b>/); var n = plain(b ? b[1] : li).split(/ — | - /)[0]; if (n) names.push(n); });
+        r.say = ok + " " + (hasList ? first + " " + joinList(names) + ". " + C("listQ") : plain(r.html).replace(ok, "").replace(tail, "").slice(0, 400) + " " + tail);
+        return r;
+    }
     // only real reviews (assets/data/reviews.js) — never made-up ones
     function realReviews(docId) { var R = window.CARE_REVIEWS || {}; return (R.items || []).filter(function (r) { return r && r.text && r.name && (!docId || r.doctor === docId); }); }
     function reviewLinks() { var R = window.CARE_REVIEWS || {}, g = R.googleUrl || "", w = R.writeUrl || g; return g ? '<p><a class="ca-btn" target="_blank" rel="noopener" href="' + esc(g) + '">' + esc(T("revGoogle")) + "</a> " + (w ? '<a target="_blank" rel="noopener" href="' + esc(w) + '">' + esc(T("revWrite")) + "</a>" : "") + "</p>" : ""; }
@@ -524,10 +600,11 @@
         });
     }
     // the best local answer for a question
-    function localAnswer(q) {
+    function localAnswer(q) { var r0 = localAnswer0(q); return r0 && r0.html && r0.conf >= 0.5 ? chatify(r0) : r0; }
+    function localAnswer0(q) {
         var it = intent(q);
         if (it.k === "book") return { book: true, doc: it.doc };
-        if (it.k !== "search" && A[it.k] && (it.k.indexOf("doc") !== 0 || it.doc) && (it.k !== "product" || it.prod)) { var r = A[it.k](it); r.conf = 1; r.kind = it.k; return r; }
+        if (it.k !== "search" && A[it.k] && (it.k === "doctors" || it.k.indexOf("doc") !== 0 || it.doc) && (it.k !== "product" || it.prod)) { var r = A[it.k](it); r.conf = 1; r.kind = it.k; return r; }
         // the visitor's question compared with approved answers of the hospital and the website's text
         var L = bestLearned(q);
         if (L && L.s > 0.6) { var lr = A.learned(L.item); lr.conf = 0.9; lr.kind = "learned"; return lr; }
@@ -761,10 +838,11 @@
         // the best voice for the language: Indian + female first (Microsoft Neerja / Swara / Heera / Kalpana, Google हिन्दी, Apple Lekha / Veena / Rishi …)
         pick: function (lang) {
             var L = VOICE.list; if (!L.length) VOICE.load(); L = VOICE.list;
-            var want = lang === "hi" ? /^hi/i : lang === "ur" ? /^ur/i : /^en[-_]IN/i;
+            var want = lang === "hi" ? /^hi/i : lang === "mr" ? /^mr/i : lang === "ur" ? /^ur/i : /^en[-_]IN/i;
             var female = /neerja|swara|heera|kalpana|aarti|ananya|kavya|lekha|veena|sangeeta|priya|female|woman|zira|google हिन्दी|google hindi|uzma|gul/i;
             var male = /hemant|madhur|ravi|prabhat|rishi|asad|salman|male\b/i;
-            var score = function (v) { var s = 0; if (want.test(v.lang)) s += 10; else if (/IN$/i.test(v.lang)) s += 4; else if (lang !== "en" && /^hi/i.test(v.lang)) s += 6; else if (/^en/i.test(v.lang)) s += 1; if (female.test(v.name)) s += 5; if (male.test(v.name)) s -= 6; if (/natural|neural|online/i.test(v.name)) s += 2; return s; };
+            var natural = /natural|online|neural|google|enhanced|premium|siri/i;
+            var score = function (v) { var s = natural.test(v.name) ? 6 : 0; if (want.test(v.lang)) s += 10; else if (/IN$/i.test(v.lang)) s += 4; else if (lang !== "en" && /^hi/i.test(v.lang)) s += 6; else if (/^en/i.test(v.lang)) s += 1; if (female.test(v.name)) s += 5; if (male.test(v.name)) s -= 6; if (/natural|neural|online/i.test(v.name)) s += 2; return s; };
             var best = null, bs = -99; L.forEach(function (v) { var x = score(v); if (x > bs) { bs = x; best = v; } });
             return bs >= 1 ? best : null;
         },
@@ -796,10 +874,16 @@
             try {
                 window.speechSynthesis.cancel();
                 var t = VOICE.clean(html); if (!t) return;
-                var u = new SpeechSynthesisUtterance(t), v = VOICE.pick(LANG);
-                if (v) { u.voice = v; u.lang = v.lang; } else u.lang = LANG === "hi" ? "hi-IN" : LANG === "ur" ? "ur-IN" : LANG === "mr" ? "mr-IN" : "en-IN";
-                u.rate = 0.9; u.pitch = 1.15; u.volume = 0.9;   // slow, soft and warm
-                window.speechSynthesis.speak(u);
+                var v = VOICE.pick(LANG), lc = LANG === "hi" ? "hi-IN" : LANG === "ur" ? "ur-IN" : LANG === "mr" ? "mr-IN" : "en-IN";
+                // 2026-12: like a person talks — sentence by sentence with small natural pauses, normal pitch, a calm pace
+                var parts = t.match(/[^.!?।؟]+[.!?।؟]*/g) || [t];
+                parts.forEach(function (p, i) {
+                    p = p.trim(); if (!p) return;
+                    var u = new SpeechSynthesisUtterance(p);
+                    if (v) { u.voice = v; u.lang = v.lang; } else u.lang = lc;
+                    u.rate = v && /natural|online|neural/i.test(v.name) ? 1 : 0.95; u.pitch = 1; u.volume = 1;
+                    window.speechSynthesis.speak(u);
+                });
             } catch (e) { /* no voice on this device */ }
         },
         stop: function () { try { if (VOICE.audio) { VOICE.audio.pause(); VOICE.audio = null; } } catch (e) { /* */ } try { window.speechSynthesis.cancel(); } catch (e) { /* */ } }
@@ -976,12 +1060,22 @@
         LANG = l; paintText();
         var r = A.hello(); add("ca-bot", r.html); VOICE.say(r.html); chips(r.chips);
     }
+    // Marathi or Hindi? (2026-12: one shared check everywhere — Devanagari is NOT always Hindi)
+    function careMrOrHi(t, fallback) {
+      var s = ' ' + String(t || '').replace(/[?.,!।\s]+/g, ' ') + ' ';
+      var MR = /ळ|(आहे|आहेत|आहात|आहेस|काय|कसे|कशी|कसा|कुठे|कुठं|कोण|मला|मी|तुम्ही|तुमचे|तुमची|आमचे|द्या|करा|सांगा|दाखवा|पाहा|पाहिजे|हवे|हवी|हवा|नाही|किती|आणि|कधी|केव्हा|उद्या|झाले|झाला|झालं|विषयी|बद्दल|साठी|मध्ये|असते|होते|होतो|येतो|येते|दवाखाना|वेळा|शुल्क|पत्ता|माहिती|रुग्ण|आला|आली|आले|गेला|गेली|केला|केली|दिला|दिली|मिळेल|मिळाला)(?= )|[क-ह]्?ांची|[क-ह]्?ांचे|[क-ह]्?ांना|[क-ह]्?ांविषयी|णार |तोय |तेय |ताय |चा |ची |चे |च्या /g;
+      var HI = /(है|हैं|क्या|कैसे|कहाँ|कहां|मुझे|मैं|आप|आपका|आपकी|दीजिए|दीजिये|करें|बताइए|बताइये|बताओ|दिखाओ|दिखाइए|चाहिए|नहीं|कितना|कितनी|कितने|और|कब|बारे|में|लिए|था|थी|थे|खुला|अस्पताल|मरीज़|मरीज|आए|आया|आई|गया|गई|रहा|रही|रहे|होगा|होगी|मिलेंगे|मिलेगा|सकते|सकता|हुआ|हुई)(?= )/g;
+      var mr = (s.match(MR) || []).length, hi = (s.match(HI) || []).length;
+      if (mr > hi) return 'mr';
+      if (hi > mr) return 'hi';
+      return fallback === 'mr' ? 'mr' : 'hi';
+    }
     function detectLang(q) {
-        // the website's language; Hindi / Urdu letters in the question win (a visitor who types in Hindi gets Hindi)
+        // the website's language; Urdu letters win; Devanagari → Marathi or Hindi by its words (same check as the CARE apps)
         var l = siteLang();
-        if (/[؀-ۿ]/.test(q)) return "ur";
-        if (/[ऀ-ॿ]/.test(q)) return "hi";
-        return l;
+        if (/[\u0600-\u06FF]/.test(q)) return "ur";
+        if (!/[\u0900-\u097F]/.test(q)) return l;
+        return careMrOrHi(q, l);
     }
     function send(q, label) {
         q = String(q || "").trim().slice(0, 500);
@@ -995,7 +1089,8 @@
             setTimeout(function () {
                 dots.remove();
                 add("ca-bot" + (r.urgent ? " ca-urgent-box" : ""), r.html, r.bk || r.noFb ? null : { fb: true, q: q, kind: r.kind });
-                if (TALK.on) talkSpeak(r.html, function () { if (TALK.on) setTimeout(talkListen, 200); }); else VOICE.say(r.html);
+                var sayHtml = r.say ? "<p>" + esc(r.say) + "</p>" : r.html;
+                if (TALK.on) talkSpeak(sayHtml, function () { if (TALK.on) setTimeout(talkListen, 200); }); else VOICE.say(sayHtml);
                 chips(r.chips || (BK ? [] : TA("chips").slice(0, 4)));
                 history.push({ who: "me", text: q }, { who: "ai", text: String(r.html || "").replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").slice(0, 600) });
                 history = history.slice(-10);
