@@ -119,3 +119,16 @@
 .pa-upd p{ color:#3e5a60; line-height:1.65; margin:0 0 8px; }
 .pa-update{ display:flex; gap:12px; align-items:flex-start; max-width:820px; margin:18px auto 0 !important; padding:12px 16px; border-radius:14px; background:#e8f5f5; color:#0f3f45; line-height:1.6; }
 .pa-update i{ margin-top:5px; color:var(--primary,#0B7285); }
+
+/* A12 (2026-12): filled grids — the 10 "everything the app does" cards fill whole rows (5 / 2 / 1 per row),
+   and the 5 install steps never leave a hole (3 + 2 centred on tablets, last one centred on phones) */
+@media (min-width:1240px){ .pa-uses{ grid-template-columns:repeat(5,minmax(0,1fr)); gap:20px; } }
+@media (min-width:601px) and (max-width:1239px){ .pa-uses{ grid-template-columns:repeat(2,minmax(0,1fr)); } }
+@media (min-width:601px) and (max-width:1100px){
+  .pa-steps-img{ grid-template-columns:repeat(6,minmax(0,1fr)); }
+  .pa-steps-img > li{ grid-column:span 2; }
+  .pa-steps-img > li:nth-child(4):nth-last-child(2){ grid-column:2 / span 2; }
+}
+@media (min-width:381px) and (max-width:600px){
+  .pa-steps-img > li:last-child:nth-child(odd){ grid-column:1 / -1; justify-self:center; width:calc(50% - 7px); }
+}

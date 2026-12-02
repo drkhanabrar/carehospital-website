@@ -200,3 +200,18 @@
         box-shadow:0 0 0 0 rgba(21,163,165,0);
     }
 }
+
+/* A5 (2026-12): "Ask Care Saathi" row at the end of the results */
+.search-result-item.search-ask{
+    border-top:1px dashed rgba(11,114,133,.25);
+    margin-top:4px;
+}
+.search-result-item.search-ask .search-result-icon{
+    background:linear-gradient(135deg,#00C2B5,#0B7285);
+    color:#fff;
+}
+.search-result-item.search-ask.is-strong{
+    background:rgba(0,194,181,.08);
+    border:1px solid rgba(0,194,181,.35);
+    border-radius:14px;
+}

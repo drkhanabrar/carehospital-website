@@ -205,4 +205,5 @@ font-size:24px;
 
 /* Devanagari and Nastaliq need more vertical room in a tight card */
 html[data-lang="ur"] .onsite-card h3{ line-height:2; }
-html[data-lang="hi"] .onsite-card h3{ line-height:1.6; }
+html[data-lang="hi"] .onsite-card h3,
+html[data-lang="mr"] .onsite-card h3{ line-height:1.6; }

@@ -93,6 +93,7 @@
                     '<li><a href="' + link("treatments") + '">Treatments</a></li>' +
                     '<li><a href="products.html" data-nav="products">R&amp;D</a></li>' +
                     '<li><a href="' + link("gallery") + '">Gallery</a></li>' +
+                    '<li class="nav-app"><a href="app.html" data-nav="app">Patient App</a></li>' +
                     '<li><a href="' + link("findus") + '">Visit Us</a></li>' +
                     '<li><a href="' + link("contact") + '">Contact</a></li>' +
                 '</ul>' +
@@ -137,6 +138,7 @@
             '<div class="lang-menu" role="menu">' +
                 langOption("en", "English", "English") +
                 langOption("hi", "\u0939\u093F\u0928\u094D\u0926\u0940", "Hindi") +
+                langOption("mr", "\u092E\u0930\u093E\u0920\u0940", "Marathi") +
                 langOption("ur", "\u0627\u0631\u062F\u0648", "Urdu") +
             '</div>' +
 
@@ -151,6 +153,7 @@
             '<div class="lang-mobile-options">' +
                 langOption("en", "English", "English") +
                 langOption("hi", "\u0939\u093F\u0928\u094D\u0926\u0940", "Hindi") +
+                langOption("mr", "\u092E\u0930\u093E\u0920\u0940", "Marathi") +
                 langOption("ur", "\u0627\u0631\u062F\u0648", "Urdu") +
             '</div>' +
         '</div>';

@@ -92,7 +92,7 @@
     function refreshServer() { if (!SERVER && window.CARE_ASSISTANT_SERVER) SERVER = String(window.CARE_ASSISTANT_SERVER).replace(/\/+$/, ""); }
     var BASE = SCRIPT && SCRIPT.src ? SCRIPT.src.replace(/js\/care-assistant\.js.*$/, "") : "";
     var PHONE = "+919370111449", PHONE_SHOW = "+91 93701 11449", WA = "919370111449";
-    var NAME = { en: "Care Saathi", hi: "केयर साथी", ur: "کیئر ساتھی" };
+    var NAME = { en: "Care Saathi", hi: "केयर साथी", mr: "केअर साथी", ur: "کیئر ساتھی" };
 
     // ------------------------------------------------------------------ small helpers
     var $ = function (s, r) { return (r || document).querySelector(s); };
@@ -103,7 +103,7 @@
         get: function (k, d) { try { var v = localStorage.getItem("care-asst-" + k); return v == null ? d : JSON.parse(v); } catch (e) { return d; } },
         set: function (k, v) { try { localStorage.setItem("care-asst-" + k, JSON.stringify(v)); } catch (e) { /* private mode */ } }
     };
-    function siteLang() { try { var l = window.CARE && window.CARE.i18n && window.CARE.i18n.get(); if (l === "hi" || l === "ur") return l; } catch (e) { /* */ } return "en"; }
+    function siteLang() { try { var l = window.CARE && window.CARE.i18n && window.CARE.i18n.get(); if (l === "hi" || l === "mr" || l === "ur") return l; } catch (e) { /* */ } return "en"; }
     var LANG = "en";   // the language of the current answer
     // the website's own dictionary translates data (doctor degrees, departments …) — unknown words stay as they are
     function tr(s) { if (LANG === "en" || s == null) return s; try { return window.CARE.i18n.t(String(s)) ; } catch (e) { return s; } }
@@ -143,7 +143,7 @@
             bDoneWa: "📝 Your request is ready — it is NOT booked yet. WhatsApp is opening: please press Send there. The reception will call or message you to confirm the time. (In a hurry? Call +91 93701 11449.)", bDone: "Done! 🎉 Your appointment is booked for {d} at {t} with {doc}. Please come 15 minutes early.",
             bDept: "Department", bDoc: "Doctor", bDate: "Date", bTimeL: "Time", bNameL: "Name", bMobL: "Mobile", bProbL: "Problem", today: "Today", tomorrow: "Tomorrow", pickDate: "📅 Another date",
             appIntro: "📲 Our free patient app <b>Care-Connect</b>: your prescriptions, lab reports, appointments, live OPD token, medicine reminders and online consultation — in English, Hindi, Marathi and Urdu.", appDl: "⬇ Download for Android", appHow: "How to install / iPhone", appCode: "You'll need your patient code (printed on your prescription) the first time.",
-            langNote: "🌐 You can talk to me in your own language — English, हिन्दी or اردو (Marathi and Hinglish words are fine too). Tap a language or just type:",
+            langNote: "🌐 You can talk to me in your own language — English, हिन्दी, मराठी or اردو (Hinglish words are fine too). Tap a language or just type:",
             feedbackThanks: "Thank you for the feedback! 🙏", feedbackBad: "Sorry about that. I've noted it so the hospital can improve my answer. You can also call {p}.",
             note: "Virtual assistant · general information only, not medical advice. Please don't share personal health details here."
         },
@@ -178,9 +178,44 @@
             bDoneWa: "📝 आपकी रिक्वेस्ट तैयार है — अभी अपॉइंटमेंट पक्का नहीं हुआ है। WhatsApp खुल रहा है: वहाँ Send दबाएँ। रिसेप्शन आपको कॉल या मैसेज करके समय पक्का करेगा। (जल्दी है? +91 93701 11449 पर कॉल करें।)", bDone: "हो गया! 🎉 आपका अपॉइंटमेंट {d} को {t} बजे {doc} के साथ बुक है। कृपया 15 मिनट पहले आएँ।",
             bDept: "विभाग", bDoc: "डॉक्टर", bDate: "तारीख", bTimeL: "समय", bNameL: "नाम", bMobL: "मोबाइल", bProbL: "तकलीफ़", today: "आज", tomorrow: "कल", pickDate: "📅 दूसरी तारीख",
             appIntro: "📲 हमारा मुफ़्त मरीज़ ऐप <b>Care-Connect</b>: आपके पर्चे, लैब रिपोर्ट, अपॉइंटमेंट, लाइव ओपीडी टोकन, दवा की याद और ऑनलाइन परामर्श — English, हिन्दी, मराठी और اردو में।", appDl: "⬇ Android के लिए डाउनलोड करें", appHow: "इंस्टॉल कैसे करें / iPhone", appCode: "पहली बार आपको अपना Care-Connect कोड चाहिए होगा (पर्चे पर छपा है)।",
-            langNote: "🌐 आप मुझसे अपनी भाषा में बात कर सकते हैं — हिन्दी, English या اردو (मराठी और Hinglish शब्द भी चलेंगे)। भाषा चुनें या सीधे लिखें:",
+            langNote: "🌐 आप मुझसे अपनी भाषा में बात कर सकते हैं — हिन्दी, मराठी, English या اردو (Hinglish शब्द भी चलेंगे)। भाषा चुनें या सीधे लिखें:",
             feedbackThanks: "आपकी राय के लिए धन्यवाद! 🙏", feedbackBad: "माफ़ कीजिए। मैंने नोट कर लिया है ताकि अस्पताल मेरा जवाब बेहतर कर सके। आप {p} पर कॉल भी कर सकते हैं।",
             note: "वर्चुअल सहायक · सिर्फ़ आम जानकारी, डॉक्टरी सलाह नहीं। यहाँ अपनी निजी स्वास्थ्य जानकारी न लिखें।"
+        },
+        mr: {
+            sub: "व्हर्च्युअल सहाय्यक · लगेच उत्तर", type: "हॉस्पिटलबद्दल काहीही विचारा…", send: "पाठवा", call: "कॉल", wa: "व्हॉट्सॲप", typing: "लिहीत आहे",
+            hello: ["नमस्कार! 🙏 मी {n}, CARE हॉस्पिटलची व्हर्च्युअल सहाय्यक. आमचे डॉक्टर, विभाग, उपचार, वेळा याबद्दल विचारा — किंवा मी इथेच तुमची अपॉइंटमेंट बुक करू शकते.", "नमस्कार! 🙏 मी {n}. आज काय मदत करू — डॉक्टर, उपचार, आमच्या वेळा की अपॉइंटमेंट?"],
+            back: "पुन्हा स्वागत, {v}! 😊 आज काय मदत करू?",
+            chips: ["👨‍⚕️ आमचे डॉक्टर", "🏥 विभाग", "🕒 वेळा", "📍 पत्ता", "📅 अपॉइंटमेंट बुक करा", "📲 रुग्ण ॲप", "🔬 संशोधन आणि विकास"],
+            thanks: ["तुमचे स्वागत आहे! 😊 आणखी काही मदत करू?", "मदत करून आनंद झाला! 🙏 आणखी काही?"],
+            bye: ["काळजी घ्या! 🙏 कधीही मला पुन्हा विचारा.", "धन्यवाद! निरोगी राहा. 😊"],
+            who: "मी {n}, CARE ENT क्लिनिक आणि मॅटर्निटी होम, चिखलीची व्हर्च्युअल सहाय्यक. मला आमचे डॉक्टर, विभाग, उपचार, वेळा आणि संशोधन माहिती आहे — आणि मी अपॉइंटमेंट बुक करू शकते. वैद्यकीय सल्ल्यासाठी आमचे डॉक्टरच योग्य. 🙂",
+            emergency: "🚑 हे तातडीचे वाटते. चॅटची वाट पाहू नका — आत्ताच {p} वर कॉल करा, किंवा 108 / 112 वर कॉल करा, किंवा जवळच्या इमर्जन्सी विभागात जा.",
+            medical: "मी वैद्यकीय सल्ला, औषध किंवा डोस सांगू शकत नाही — त्यासाठी डॉक्टरांनी तुम्हाला तपासणे आवश्यक आहे. मी आत्ताच तुमचा सल्ला बुक करू का?",
+            records: "तुमचे रिपोर्ट, प्रिस्क्रिप्शन आणि टोकन Care-Connect रुग्ण ॲपमध्ये आहेत (किंवा रिसेप्शन {p} वर विचारा). मला फक्त हॉस्पिटलची सार्वजनिक माहिती दिसते.",
+            unsure: ["हम्म, याबद्दल मला नक्की माहिती नाही. 🤔 रिसेप्शन नक्की सांगेल — {p} वर कॉल किंवा व्हॉट्सॲप करा.", "चांगला प्रश्न! ही माहिती सध्या माझ्याकडे नाही. कृपया {p} वर कॉल किंवा व्हॉट्सॲप करा — ते लगेच मदत करतील."],
+            didYouMean: "तुम्हाला यापैकी काही विचारायचे होते का?",
+            doctorsIntro: ["CARE मध्ये आमचे {k} तज्ज्ञ आहेत:", "आमचे डॉक्टर:"],
+            yrs: "वर्षांचा अनुभव", patientsTreated: "रुग्णांवर उपचार", speaks: "भाषा", viewProfile: "संपूर्ण प्रोफाइल पाहा",
+            eduTitle: "{d} यांचे शिक्षण आणि यश:", expTitle: "{d} यांचा विशेष अनुभव:", treatTitle: "{d} यांच्याकडील उपचार:", timeTitle: "{d} यांच्या ओपीडी वेळा:", revTitle: "{d} यांच्याबद्दल रुग्ण काय म्हणतात:",
+            deptIntro: "CARE चे विभाग:", deptDoctors: "डॉक्टर", servicesTitle: "सेवा", procIntro: "आमच्या आधुनिक प्रोसिजर:", facIntro: "CARE मधील सुविधा:",
+            rndIntro: "हो! 🔬 रुग्णसेवेसोबतच CARE स्वतःचे आरोग्य सॉफ्टवेअर आणि उपकरणेही बनवते (संशोधन आणि विकास):", rndMore: "कोणत्याही एकाबद्दल माहितीसाठी विचारा.",
+            status: { available: "उपलब्ध", development: "विकसित होत आहे", planned: "नियोजित" },
+            hoursIntro: "🕒 आमच्या वेळा:", addrIntro: "📍 आमचा पत्ता:", mapOpen: "🗺 गूगल मॅप्समध्ये उघडा", contactIntro: "📞 फोन आणि व्हॉट्सॲप:", emailIntro: "✉ ईमेल:",
+            fees: "सल्ला शुल्क भेटीच्या प्रकारानुसार बदलू शकते, कृपया रिसेप्शन {p} वर खात्री करा — ते नेमके सांगतील. 🙂",
+            noReviews: "आम्ही फक्त आमच्या रुग्णांचे खरे रिव्ह्यू दाखवतो. CARE बद्दल रुग्ण Google वर काय म्हणतात ते वाचा, किंवा तुमचा अनुभव सांगा.", revGoogle: "⭐ Google वर आमचे रिव्ह्यू वाचा", revWrite: "✍ रिव्ह्यू लिहा",
+            whyIntro: "रुग्ण CARE का निवडतात:", reviewsIntro: "आमच्या रुग्णांचे काही शब्द:",
+            askBook: "मी तुमची अपॉइंटमेंट बुक करू का?", yesBook: "📅 हो, बुक करा", moreQ: "❓ आणखी प्रश्न",
+            bStart: "नक्की! चला अपॉइंटमेंट बुक करूया. 📅 कोणत्या विभागात दाखवायचे आहे?", bDoctor: "कोणत्या डॉक्टरांना दाखवायचे आहे?", bDay: "कोणता दिवस सोयीचा आहे? (रविवारी फक्त इमर्जन्सी.)",
+            bTime: "{d} रोजी कोणती वेळ सोयीची?", bName: "रुग्णाचे पूर्ण नाव सांगा?", bMobile: "अपॉइंटमेंटच्या पुष्टीसाठी 10 अंकी मोबाइल नंबर?", bProblem: "थोडक्यात, काय त्रास आहे? (किंवा Skip दाबा)",
+            bSkip: "वगळा", bSummary: "कृपया तपासा:", bSend: "✅ व्हॉट्सॲपवर पक्के करा", bBook: "✅ बुकिंग पक्के करा", bEdit: "✏️ बदला", bCancel: "रद्द करा",
+            bSunday: "रविवारी फक्त इमर्जन्सी असते, कृपया दुसरा दिवस निवडा. 🙂", bNoSlots: "त्या दिवशी आणखी वेळ शिल्लक नाही — कृपया दुसरा दिवस निवडा.", bBadMobile: "हा 10 अंकी मोबाइल नंबर वाटत नाही. पुन्हा टाइप कराल का?", bBadName: "कृपया पूर्ण नाव टाइप करा (किमान 3 अक्षरे).",
+            bDoneWa: "📝 तुमची विनंती तयार आहे — अजून अपॉइंटमेंट पक्की झालेली नाही. WhatsApp उघडत आहे: तिथे Send दाबा. रिसेप्शन तुम्हाला कॉल किंवा मेसेज करून वेळ पक्की करेल. (घाई आहे? +91 93701 11449 वर कॉल करा.)", bDone: "झाले! 🎉 तुमची अपॉइंटमेंट {d} रोजी {t} वाजता {doc} यांच्याकडे बुक झाली. कृपया 15 मिनिटे आधी या.",
+            bDept: "विभाग", bDoc: "डॉक्टर", bDate: "तारीख", bTimeL: "वेळ", bNameL: "नाव", bMobL: "मोबाइल", bProbL: "त्रास", today: "आज", tomorrow: "उद्या", pickDate: "📅 दुसरी तारीख",
+            appIntro: "📲 आमचे मोफत रुग्ण ॲप <b>Care-Connect</b>: तुमची प्रिस्क्रिप्शन, लॅब रिपोर्ट, अपॉइंटमेंट, लाइव्ह ओपीडी टोकन, औषधांची आठवण आणि ऑनलाइन सल्ला — English, हिन्दी, मराठी आणि اردو मध्ये.", appDl: "⬇ Android साठी डाउनलोड करा", appHow: "इन्स्टॉल कसे करावे / iPhone", appCode: "पहिल्यांदा तुम्हाला तुमचा रुग्ण कोड लागेल (प्रिस्क्रिप्शनवर छापलेला).",
+            langNote: "🌐 तुम्ही माझ्याशी तुमच्या भाषेत बोलू शकता — मराठी, हिन्दी, English किंवा اردو. भाषा निवडा किंवा थेट टाइप करा:",
+            feedbackThanks: "तुमच्या अभिप्रायाबद्दल धन्यवाद! 🙏", feedbackBad: "क्षमस्व. मी हे नोंदवले आहे जेणेकरून हॉस्पिटल माझे उत्तर सुधारू शकेल. तुम्ही {p} वर कॉलही करू शकता.",
+            note: "व्हर्च्युअल सहाय्यक · फक्त सामान्य माहिती, वैद्यकीय सल्ला नाही. कृपया इथे तुमची वैयक्तिक आरोग्य माहिती लिहू नका."
         },
         ur: {
             sub: "ورچوئل مددگار · فوری جواب", type: "اسپتال کے بارے میں کچھ بھی پوچھیں…", send: "بھیجیں", call: "کال", wa: "واٹس ایپ", typing: "لکھ رہی ہے",
@@ -213,7 +248,7 @@
             bDoneWa: "📝 آپ کی درخواست تیار ہے — ابھی اپائنٹمنٹ پکی نہیں ہوئی۔ WhatsApp کھل رہا ہے: وہاں Send دبائیں۔ ریسیپشن آپ کو کال یا میسج کر کے وقت پکا کرے گا۔ (جلدی ہے؟ +91 93701 11449 پر کال کریں۔)", bDone: "ہو گیا! 🎉 آپ کی اپائنٹمنٹ {d} کو {t} بجے {doc} کے ساتھ بک ہے۔ براہ کرم 15 منٹ پہلے آئیں۔",
             bDept: "شعبہ", bDoc: "ڈاکٹر", bDate: "تاریخ", bTimeL: "وقت", bNameL: "نام", bMobL: "موبائل", bProbL: "تکلیف", today: "آج", tomorrow: "کل", pickDate: "📅 دوسری تاریخ",
             appIntro: "📲 ہماری مفت مریض ایپ <b>Care-Connect</b>: آپ کے نسخے، لیب رپورٹس، اپائنٹمنٹ، لائیو او پی ڈی ٹوکن، دوا کی یاد دہانی اور آن لائن مشورہ — English، हिन्दी، मराठी اور اردو میں۔", appDl: "⬇ Android کے لیے ڈاؤن لوڈ کریں", appHow: "انسٹال کیسے کریں / iPhone", appCode: "پہلی بار آپ کو اپنا Care-Connect کوڈ چاہیے ہوگا (نسخے پر چھپا ہے)۔",
-            langNote: "🌐 آپ مجھ سے اپنی زبان میں بات کر سکتے ہیں — اردو، हिन्दी یا English (مراٹھی اور Hinglish الفاظ بھی چلیں گے)۔ زبان چنیں یا سیدھا لکھیں:",
+            langNote: "🌐 آپ مجھ سے اپنی زبان میں بات کر سکتے ہیں — اردو، हिन्दी، मराठी یا English (Hinglish الفاظ بھی چلیں گے)۔ زبان چنیں یا سیدھا لکھیں:",
             feedbackThanks: "آپ کی رائے کا شکریہ! 🙏", feedbackBad: "معذرت۔ میں نے نوٹ کر لیا ہے تاکہ ہسپتال میرا جواب بہتر کر سکے۔ آپ {p} پر کال بھی کر سکتے ہیں۔",
             note: "ورچوئل مددگار · صرف عمومی معلومات، ڈاکٹری مشورہ نہیں۔ یہاں اپنی ذاتی صحت کی معلومات نہ لکھیں۔"
         }
@@ -434,12 +469,12 @@
         medical: function () { return { html: "<p>" + esc(T("medical")) + "</p>", chips: [T("yesBook"), T("moreQ")] }; },
         records: function () { return { html: "<p>" + esc(T("records")) + "</p>" }; },
         doctors: function () { return { html: "<p>" + esc(T("doctorsIntro", { k: KB.doctors.length })) + "</p>" + KB.doctors.map(docCard).join("<hr>"), chips: KB.doctors.map(function (d) { return "🎓 " + tr(d.name); }).concat([T("yesBook")]) }; },
-        doctor: function (it) { var d = it.doc; CTX.doctor = d; return { html: docCard(d), chips: [LANG === "en" ? "🎓 Education & milestones" : LANG === "hi" ? "🎓 पढ़ाई और उपलब्धियाँ" : "🎓 تعلیم اور کامیابیاں", LANG === "en" ? "🩺 Treatments" : LANG === "hi" ? "🩺 इलाज" : "🩺 علاج", LANG === "en" ? "🕒 Timings" : LANG === "hi" ? "🕒 समय" : "🕒 اوقات", T("yesBook")], ctxDoc: d }; },
+        doctor: function (it) { var d = it.doc; CTX.doctor = d; return { html: docCard(d), chips: [LANG === "en" ? "🎓 Education & milestones" : LANG === "hi" ? "🎓 पढ़ाई और उपलब्धियाँ" : LANG === "mr" ? "🎓 शिक्षण आणि यश" : "🎓 تعلیم اور کامیابیاں", LANG === "en" ? "🩺 Treatments" : LANG === "hi" ? "🩺 इलाज" : LANG === "mr" ? "🩺 उपचार" : "🩺 علاج", LANG === "en" ? "🕒 Timings" : LANG === "hi" ? "🕒 समय" : LANG === "mr" ? "🕒 वेळा" : "🕒 اوقات", T("yesBook")], ctxDoc: d }; },
         "doc-edu": function (it) {
             var d = it.doc; if (!d) return A.doctors(); CTX.doctor = d;
             var edu = (d.education || []).map(function (e) { return "<b>" + esc(tr(e.degree)) + "</b> — " + esc(tr(e.institute)) + (e.year ? " <small>(" + esc(tr(e.year)) + ")</small>" : ""); });
             var hl = (d.highlights || []).map(function (h) { return "⭐ <b>" + esc(tr(h.number)) + "</b> " + esc(tr(h.title)) + " — " + esc(tr(h.text)); });
-            return { html: "<p><b>" + esc(T("eduTitle", { d: tr(d.name) })) + "</b></p>" + ul(edu) + ul(hl), chips: [LANG === "en" ? "🩺 Treatments" : LANG === "hi" ? "🩺 इलाज" : "🩺 علاج", T("yesBook")] };
+            return { html: "<p><b>" + esc(T("eduTitle", { d: tr(d.name) })) + "</b></p>" + ul(edu) + ul(hl), chips: [LANG === "en" ? "🩺 Treatments" : LANG === "hi" ? "🩺 इलाज" : LANG === "mr" ? "🩺 उपचार" : "🩺 علاج", T("yesBook")] };
         },
         "doc-exp": function (it) {
             var d = it.doc; CTX.doctor = d;
@@ -571,7 +606,7 @@
     var BK = null;   // { step, dept, doctor, date, time, name, mobile, problem }
     var SLOTS = (function () { var s = [], h = 11, m = 30; while (h < 21 || (h === 21 && m === 0)) { s.push((h < 10 ? "0" : "") + h + ":" + (m < 10 ? "0" : "") + m); m += 15; if (m >= 60) { m = 0; h++; } } return s; })();
     function isoDay(d) { return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0"); }
-    function niceDate(iso) { var d = new Date(iso + "T12:00:00"); try { return d.toLocaleDateString(LANG === "hi" ? "hi-IN" : LANG === "ur" ? "ur-IN" : "en-IN", { weekday: "long", day: "numeric", month: "long" }); } catch (e) { return iso; } }
+    function niceDate(iso) { var d = new Date(iso + "T12:00:00"); try { return d.toLocaleDateString(LANG === "hi" ? "hi-IN" : LANG === "ur" ? "ur-IN" : LANG === "mr" ? "mr-IN" : "en-IN", { weekday: "long", day: "numeric", month: "long" }); } catch (e) { return iso; } }
     function niceTime(hm) { var p = hm.split(":"), h = +p[0], ap = h >= 12 ? "PM" : "AM"; h = h % 12 || 12; return h + ":" + p[1] + " " + ap; }
     function freeSlots(iso) {
         var now = new Date(), today = isoDay(now);
@@ -631,7 +666,7 @@
     }
     function summary() {
         BK.step = "confirm";
-        var rows = [[T("bDept"), tr(BK.dept)], [T("bDoc"), tr(BK.doctor)], [T("bDate"), niceDate(BK.date)], [T("bTimeL"), niceTime(BK.time)], [T("bNameL"), BK.name], [T("bMobL"), BK.mobile], [T("bProbL"), BK.problem || "—"]];
+        var rows = [[T("bDept"), tr(BK.dept)], [T("bDoc"), tr(BK.doctor)], [T("bDate"), ddmmyyyy(BK.date) + " (" + niceDate(BK.date) + ")"], [T("bTimeL"), niceTime(BK.time)], [T("bNameL"), BK.name], [T("bMobL"), BK.mobile], [T("bProbL"), BK.problem || "—"]];
         var direct = SERVER && SERVER_FEATURES.book;
         return { html: "<p><b>" + esc(T("bSummary")) + "</b></p><table class=\"ca-sum\">" + rows.map(function (r) { return "<tr><td>" + esc(r[0]) + "</td><td><b>" + esc(r[1]) + "</b></td></tr>"; }).join("") + "</table>", chips: [direct ? T("bBook") : T("bSend"), T("bEdit"), T("bCancel")], bk: true };
     }
@@ -686,12 +721,20 @@
         }
         return null;
     }
+    // A6 / A7 (2026-12): a short request from the patient, in the language of the chat; date dd/mm/yyyy
+    function ddmmyyyy(iso) { var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(iso || ""); return m ? m[3] + "/" + m[2] + "/" + m[1] : String(iso || ""); }
+    var WAW = {
+        en: ["Hello CARE Hospital, I would like to book an appointment.", "Name", "Mobile", "Department", "Doctor", "Date", "Time", "Problem", "Please confirm the time. Thank you."],
+        hi: ["नमस्ते CARE हॉस्पिटल, मुझे अपॉइंटमेंट चाहिए।", "नाम", "मोबाइल", "विभाग", "डॉक्टर", "तारीख", "समय", "तकलीफ़", "कृपया समय पक्का करके बताइए। धन्यवाद।"],
+        mr: ["नमस्कार CARE हॉस्पिटल, मला अपॉइंटमेंट हवी आहे.", "नाव", "मोबाइल", "विभाग", "डॉक्टर", "तारीख", "वेळ", "त्रास", "कृपया वेळ पक्की करून कळवा. धन्यवाद."],
+        ur: ["السلام علیکم CARE ہسپتال، مجھے اپائنٹمنٹ چاہیے۔", "نام", "موبائل", "شعبہ", "ڈاکٹر", "تاریخ", "وقت", "تکلیف", "براہ کرم وقت پکا کر کے بتائیں۔ شکریہ۔"]
+    };
     function waMessage(b) {
-        return "====================================\n      CARE HOSPITAL\n   APPOINTMENT REQUEST\n====================================\n\nPatient Name\n-------------\n" + b.name +
-            "\n\nMobile Number\n-------------\n" + b.mobile + "\n\nDepartment\n----------\n" + b.dept + "\n\nDoctor\n------\n" + b.doctor +
-            "\n\nAppointment Date\n----------------\n" + new Date(b.date + "T12:00:00").toLocaleDateString("en-IN", { day: "numeric", month: "long", year: "numeric" }) +
-            "\n\nPreferred Time\n--------------\n" + niceTime(b.time) + "\n\nBrief Problem\n-------------\n" + (b.problem || "Not Mentioned") +
-            "\n\n(booked through the website assistant)\n====================================\nThank you for choosing CARE Hospital.\nWe will contact you shortly to confirm\nyour appointment.\n\nPhone: +91 9370111449\n====================================";
+        var w = WAW[LANG] || WAW.en;
+        var l = [w[0], "", w[1] + ": " + b.name, w[2] + ": " + b.mobile, w[3] + ": " + tr(b.dept), w[4] + ": " + tr(b.doctor), w[5] + ": " + ddmmyyyy(b.date), w[6] + ": " + niceTime(b.time)];
+        if (b.problem) l.push(w[7] + ": " + b.problem);
+        l.push("", w[8]);
+        return l.join("\n");
     }
     function finishBooking() {
         var b = BK; BK = null;
@@ -705,7 +748,7 @@
         // straight into CARE (when the hospital switched on website bookings) — WhatsApp if it does not answer
         return fetch(SERVER + "/api/pt/siteai.book", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ name: b.name, mobile: b.mobile, dept: b.dept, doctor: b.doctor, date: b.date, time: b.time, problem: b.problem, lang: LANG }), credentials: "omit", mode: "cors" })
             .then(function (r) { return r.json(); })
-            .then(function (j) { if (j && j.taken) { BK = b; BK.step = "time"; BK._srv = null; var r = askTime(); return Promise.resolve(r).then(function (x) { x.html = "<p>" + esc(j.error || "") + "</p>" + x.html; return x; }); } if (j && j.ok) return { html: "<p>" + esc(T("bDone", { d: niceDate(b.date), t: niceTime(b.time), doc: tr(b.doctor) })) + "</p>" + (j.ref ? "<p><small>#" + esc(j.ref) + "</small></p>" : ""), chips: [T("moreQ")] }; return wa(); })
+            .then(function (j) { if (j && j.taken) { BK = b; BK.step = "time"; BK._srv = null; var r = askTime(); return Promise.resolve(r).then(function (x) { x.html = "<p>" + esc(j.error || "") + "</p>" + x.html; return x; }); } if (j && j.ok) return { html: "<p>" + esc(T("bDone", { d: niceDate(b.date) + " (" + ddmmyyyy(b.date) + ")", t: niceTime(b.time), doc: tr(b.doctor) })) + "</p>" + (j.ref ? "<p><small>#" + esc(j.ref) + "</small></p>" : ""), chips: [T("moreQ")] }; return wa(); })
             .catch(wa);
     }
 
@@ -754,7 +797,7 @@
                 window.speechSynthesis.cancel();
                 var t = VOICE.clean(html); if (!t) return;
                 var u = new SpeechSynthesisUtterance(t), v = VOICE.pick(LANG);
-                if (v) { u.voice = v; u.lang = v.lang; } else u.lang = LANG === "hi" ? "hi-IN" : LANG === "ur" ? "ur-IN" : "en-IN";
+                if (v) { u.voice = v; u.lang = v.lang; } else u.lang = LANG === "hi" ? "hi-IN" : LANG === "ur" ? "ur-IN" : LANG === "mr" ? "mr-IN" : "en-IN";
                 u.rate = 0.9; u.pitch = 1.15; u.volume = 0.9;   // slow, soft and warm
                 window.speechSynthesis.speak(u);
             } catch (e) { /* no voice on this device */ }
@@ -837,7 +880,7 @@
         if (!REC) return;
         try {
             VOICE.stop();
-            var r = new REC(); r.lang = LANG === "hi" ? "hi-IN" : LANG === "ur" ? "ur-IN" : "en-IN"; r.interimResults = false; r.maxAlternatives = 1;
+            var r = new REC(); r.lang = LANG === "hi" ? "hi-IN" : LANG === "ur" ? "ur-IN" : LANG === "mr" ? "mr-IN" : "en-IN"; r.interimResults = false; r.maxAlternatives = 1;
             btn.classList.add("on");
             r.onresult = function (e) { var q = e.results[0][0].transcript; if (q) send(q); };
             r.onend = r.onerror = function () { btn.classList.remove("on"); };
@@ -876,7 +919,7 @@
         // a gentle hello after a few seconds (once per visit)
         setTimeout(function () {
             if (opened || store.get("teased", 0) > Date.now() - 6 * 3600000) return;
-            var t = $(".ca-teaser", root); t.textContent = LANG === "hi" ? "नमस्ते! 👋 कुछ पूछना है?" : LANG === "ur" ? "السلام علیکم! 👋 کچھ پوچھنا ہے؟" : "Hi! 👋 Need help or an appointment?";
+            var t = $(".ca-teaser", root); t.textContent = LANG === "hi" ? "नमस्ते! 👋 कुछ पूछना है?" : LANG === "mr" ? "नमस्कार! 👋 काही विचारायचे आहे?" : LANG === "ur" ? "السلام علیکم! 👋 کچھ پوچھنا ہے؟" : "Hi! 👋 Need help or an appointment?";
             t.hidden = false; t.onclick = toggle; store.set("teased", Date.now());
             setTimeout(function () { t.hidden = true; }, 9000);
         }, 6000);
@@ -892,8 +935,8 @@
         $(".ca-wa", root).textContent = "💬 " + T("wa");
         $(".ca-note", root).textContent = T("note");
         input.placeholder = T("type");
-        var vb2 = $(".ca-voice", root); if (vb2) vb2.title = LANG === "hi" ? "आवाज़ में जवाब चालू / बंद" : LANG === "ur" ? "آواز میں جواب آن / آف" : "Spoken replies on / off";
-        var mb2 = $(".ca-mic", root); if (mb2) mb2.title = LANG === "hi" ? "बोलकर पूछें" : LANG === "ur" ? "بول کر پوچھیں" : "Ask by speaking";
+        var vb2 = $(".ca-voice", root); if (vb2) vb2.title = LANG === "hi" ? "आवाज़ में जवाब चालू / बंद" : LANG === "mr" ? "आवाजात उत्तर चालू / बंद" : LANG === "ur" ? "آواز میں جواب آن / آف" : "Spoken replies on / off";
+        var mb2 = $(".ca-mic", root); if (mb2) mb2.title = LANG === "hi" ? "बोलकर पूछें" : LANG === "mr" ? "बोलून विचारा" : LANG === "ur" ? "بول کر پوچھیں" : "Ask by speaking";
         if (!BK) chips(TA("chips"));
     }
     function chips(list) {
@@ -924,7 +967,7 @@
         root.classList.toggle("open", opened);
         try { document.documentElement.classList.toggle("care-asst-lock", opened && window.innerWidth <= 600); } catch (e) { /* */ }
         if (!opened) VOICE.stop();
-        if (opened && !logEl.children.length) { LANG = siteLang(); buildKB().then(function () { var r = A.hello(); add("ca-bot", r.html); VOICE.say(r.html); setTimeout(function () { add("ca-bot ca-lang", "<p>" + esc(T("langNote")) + '</p><p class="ca-langs" translate="no" data-no-translate><button type="button" data-lang="en">English</button><button type="button" data-lang="hi">हिन्दी</button><button type="button" data-lang="ur">اردو</button></p>'); }, 700); chips(KB.popular && KB.popular.length ? KB.popular.concat([TA("chips")[4]]) : r.chips); }); }
+        if (opened && !logEl.children.length) { LANG = siteLang(); buildKB().then(function () { var r = A.hello(); add("ca-bot", r.html); VOICE.say(r.html); setTimeout(function () { add("ca-bot ca-lang", "<p>" + esc(T("langNote")) + '</p><p class="ca-langs" translate="no" data-no-translate><button type="button" data-lang="en">English</button><button type="button" data-lang="hi">हिन्दी</button><button type="button" data-lang="mr">मराठी</button><button type="button" data-lang="ur">اردو</button></p>'); }, 700); chips(KB.popular && KB.popular.length ? KB.popular.concat([TA("chips")[4]]) : r.chips); }); }
         if (opened) setTimeout(function () { try { input.focus(); } catch (e) { /* */ } }, 50);
     }
     // the visitor chose a language in the chat: the whole website switches too (its own language menu)

@@ -131,3 +131,7 @@ html.care-asst-lock, html.care-asst-lock body{ overflow:hidden !important; }
   .nav li.nav-app > a::before{ content:"📲 App"; font-size:13px; font-weight:700; line-height:1; display:inline-block; padding:6px 10px; border-radius:999px; background:#0f766e; color:#fff; white-space:nowrap; }
   .nav li.nav-app > a:hover::before, .nav li.nav-app > a.active::before{ background:#115e59; }
 }
+
+/* 2026-12: the greeting bubble keeps its natural width (it was squeezed to the width of the round button) */
+.ca-teaser{ width:max-content; }
+.care-asst[dir="rtl"] .ca-teaser{ left:0; right:auto; }

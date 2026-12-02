@@ -17,6 +17,29 @@ document.addEventListener("DOMContentLoaded", () => {
     const T = (str) => (window.CARE && window.CARE.i18n && window.CARE.i18n.t) ? window.CARE.i18n.t(str) : str;
     // "2026-12-06" from a date box is read as a LOCAL day (new Date("yyyy-mm-dd") would be read as UTC midnight)
     const localDay = (v) => { const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(v || ""); return m ? new Date(+m[1], +m[2] - 1, +m[3]) : new Date(v); };
+    /* A7: every date on the site is written dd/mm/yyyy */
+    const ddmmyyyy = (v) => { const d = localDay(v); if (isNaN(d)) return String(v || ""); const p = (n) => String(n).padStart(2, "0"); return p(d.getDate()) + "/" + p(d.getMonth() + 1) + "/" + d.getFullYear(); };
+    const siteLang = () => { try { return (window.CARE && window.CARE.i18n && window.CARE.i18n.get()) || "en"; } catch (e) { return "en"; } };
+
+    /* A6: the WhatsApp text is a short request from the patient, in the language chosen on the site */
+    const WA = {
+        en: { hi: "Hello CARE Hospital, I would like to book an appointment.", name: "Name", mob: "Mobile", dept: "Department", doc: "Doctor", date: "Date", time: "Time", prob: "Problem", end: "Please confirm the time. Thank you." },
+        hi: { hi: "नमस्ते CARE हॉस्पिटल, मुझे अपॉइंटमेंट चाहिए।", name: "नाम", mob: "मोबाइल", dept: "विभाग", doc: "डॉक्टर", date: "तारीख", time: "समय", prob: "तकलीफ़", end: "कृपया समय पक्का करके बताइए। धन्यवाद।" },
+        mr: { hi: "नमस्कार CARE हॉस्पिटल, मला अपॉइंटमेंट हवी आहे.", name: "नाव", mob: "मोबाइल", dept: "विभाग", doc: "डॉक्टर", date: "तारीख", time: "वेळ", prob: "त्रास", end: "कृपया वेळ पक्की करून कळवा. धन्यवाद." },
+        ur: { hi: "السلام علیکم CARE ہسپتال، مجھے اپائنٹمنٹ چاہیے۔", name: "نام", mob: "موبائل", dept: "شعبہ", doc: "ڈاکٹر", date: "تاریخ", time: "وقت", prob: "تکلیف", end: "براہ کرم وقت پکا کر کے بتائیں۔ شکریہ۔" }
+    };
+    const waMessage = (o) => {
+        const w = WA[siteLang()] || WA.en;
+        return [w.hi, "",
+            w.name + ": " + o.name,
+            w.mob + ": " + o.mobile,
+            w.dept + ": " + T(o.dept),
+            w.doc + ": " + T(o.doctor),
+            w.date + ": " + ddmmyyyy(o.date),
+            w.time + ": " + o.time]
+            .concat(o.problem ? [w.prob + ": " + o.problem] : [])
+            .concat(["", w.end]).join("\n");
+    };
 
     const appointmentForm = document.getElementById("appointmentForm");
     if (!appointmentForm) return;
@@ -234,11 +257,7 @@ document.addEventListener("DOMContentLoaded", () => {
         set("summaryDepartment", departmentSelect?.value || "");
         set("summaryDoctor", doctorSelect?.value || "");
 
-        set("summaryDate", appointmentDate?.value
-            ? localDay(appointmentDate.value).toLocaleDateString("en-IN", {
-                day: "numeric", month: "long", year: "numeric"
-            })
-            : "");
+        set("summaryDate", appointmentDate?.value ? ddmmyyyy(appointmentDate.value) : "");
 
         set("summaryTime", appointmentTime?.options[appointmentTime.selectedIndex]?.text || "");
         set("summaryMobile", document.getElementById("mobileNumber")?.value || "");
@@ -328,58 +347,15 @@ document.addEventListener("DOMContentLoaded", () => {
 
         const problem = document.getElementById("problem")?.value.trim() || "";
 
-        const formattedDate = localDay(date).toLocaleDateString("en-IN", {
-            day: "numeric", month: "long", year: "numeric"
-        });
-
         const [hours, minutes] = time.split(":");
         const timeObject = new Date();
-        timeObject.setHours(hours, minutes);
+        timeObject.setHours(+hours, +minutes, 0, 0);
 
         const formattedTime = timeObject.toLocaleTimeString("en-IN", {
             hour: "numeric", minute: "2-digit", hour12: true
-        });
+        }).toUpperCase();
 
-        const whatsappMessage = `====================================
-      CARE HOSPITAL
-   APPOINTMENT REQUEST
-====================================
-
-Patient Name
--------------
-${patientName}
-
-Mobile Number
--------------
-${mobileNumber}
-
-Department
-----------
-${department}
-
-Doctor
-------
-${doctor}
-
-Appointment Date
-----------------
-${formattedDate}
-
-Preferred Time
---------------
-${formattedTime}
-
-Brief Problem
--------------
-${problem || "Not Mentioned"}
-
-====================================
-Thank you for choosing CARE Hospital.
-We will contact you shortly to confirm
-your appointment.
-
-Phone: +91 9370111449
-====================================`;
+        const whatsappMessage = waMessage({ name: patientName, mobile: mobileNumber, dept: department, doctor, date, time: formattedTime, problem });
 
         const whatsappNumber = "919370111449";
         whatsappURL = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(whatsappMessage)}`;

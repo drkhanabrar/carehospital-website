@@ -67,7 +67,7 @@ document.addEventListener("DOMContentLoaded", () => {
         const img = visibleItems[currentIndex]?.querySelector("img");
         if (!img) return;
 
-        lightboxImage.src = img.src;
+        lightboxImage.src = img.currentSrc || img.src;
         lightboxImage.alt = img.alt || "Gallery image";
     };
 

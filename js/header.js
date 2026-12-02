@@ -180,16 +180,54 @@
            Hidden while the appointment form itself is on screen.
         ================================================================== */
 
-        var floatingBook = document.querySelector(".floating-book");
-        var appointment = document.getElementById("appointment");
+        /* item 150: make the desktop header fit (see css/responsive.css "HEADER FIT") */
+        var root = document.documentElement;
+        function fitHeader() {
+            var row = document.querySelector(".nav-container");
+            root.classList.remove("hdr-tight", "hdr-tighter");
+            root.classList.toggle("has-float-book", !!document.querySelector(".floating-book"));
+            if (!row || window.innerWidth <= 1250) return;
+            var over = function () {
+                var box = row.getBoundingClientRect(), last = row.querySelector(".nav-buttons");
+                return row.scrollWidth > row.clientWidth + 1 || (last && last.getBoundingClientRect().right > box.right + 1);
+            };
+            if (over()) root.classList.add("hdr-tight");
+            if (over()) root.classList.add("hdr-tighter");
+        }
+        var fitTimer = 0;
+        var refit = function () { clearTimeout(fitTimer); fitTimer = setTimeout(fitHeader, 120); };
+        fitHeader();
+        window.addEventListener("resize", refit, { passive: true });
+        window.addEventListener("load", refit);
+        document.addEventListener("care:languagechange", refit);
+        try { new MutationObserver(refit).observe(root, { attributes: true, attributeFilter: ["lang", "dir"] }); } catch (e) { /* old browser */ }
+        if (document.fonts && document.fonts.ready) document.fonts.ready.then(refit);
 
-        if (floatingBook && appointment && "IntersectionObserver" in window) {
+        var stack = document.querySelector(".floating-buttons");
 
-            new IntersectionObserver(function (entries) {
-                entries.forEach(function (entry) {
-                    floatingBook.classList.toggle("hide", entry.isIntersecting);
-                });
-            }, { threshold: 0.15 }).observe(appointment);
+        /* back-to-top belongs to the stack (one neat column, never overlapping) */
+        if (stack && backToTop && backToTop.parentNode !== stack) {
+            stack.insertBefore(backToTop, stack.firstChild);
+        }
+
+        /* A4: hide the whole stack while the booking form or the footer is on
+           screen, so the buttons never cover the form or the contact details */
+        if (stack && "IntersectionObserver" in window) {
+            var seen = [];
+            var targets = [
+                document.getElementById("appointment"),
+                document.querySelector("footer, .footer, #footer")
+            ].filter(Boolean);
+            if (targets.length) {
+                var io = new IntersectionObserver(function (entries) {
+                    entries.forEach(function (entry) {
+                        var i = targets.indexOf(entry.target);
+                        seen[i] = entry.isIntersecting;
+                    });
+                    stack.classList.toggle("fab-hide", seen.some(Boolean));
+                }, { threshold: 0.12 });
+                targets.forEach(function (t) { io.observe(t); });
+            }
         }
 
         /* ==================================================================

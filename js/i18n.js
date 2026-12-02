@@ -31,6 +31,7 @@
     var LANGS = {
         en: { label: "English",  native: "English", dir: "ltr", htmlLang: "en" },
         hi: { label: "Hindi",    native: "हिन्दी",   dir: "ltr", htmlLang: "hi" },
+        mr: { label: "Marathi",  native: "मराठी",    dir: "ltr", htmlLang: "mr" },
         ur: { label: "Urdu",     native: "اردو",     dir: "rtl", htmlLang: "ur" }
     };
 
@@ -57,7 +58,7 @@
        STATE
     ====================================================================== */
 
-    var dict = window.CARE_I18N || { hi: {}, ur: {} };
+    var dict = window.CARE_I18N || { hi: {}, mr: {}, ur: {} };
     var current = DEFAULT_LANG;
 
     /* Original-English caches. WeakMap => no leaks when nodes are replaced. */
@@ -400,6 +401,7 @@
         var nav = (navigator.language || "").toLowerCase();
         if (nav.indexOf("ur") === 0) return "ur";
         if (nav.indexOf("hi") === 0) return "hi";
+        if (nav.indexOf("mr") === 0) return "mr";
 
         return DEFAULT_LANG;
     }

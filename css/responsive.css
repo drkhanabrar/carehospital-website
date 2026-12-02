@@ -511,3 +511,38 @@
         font-size:11px;
     }
 }
+
+
+/* ==========================================================================
+   HEADER FIT  (2026-12, item 150)
+   --------------------------------------------------------------------------
+   Ten nav links (the "📲 App" link was added later) no longer fitted at
+   1280–1440px in English, and "Emergency" was pushed off the right edge.
+   1) Between 1251px and 1599px everything is a little tighter.
+   2) js/header.js measures the real row (real fonts, real language) and,
+      only if it still does not fit, adds:
+        html.hdr-tight   → the language button shows only the 🌐 icon
+        html.hdr-tighter → the header "Book Appointment" is hidden when the
+                           floating Book button is on the page (home page);
+                           on other pages the nav text gets a little smaller.
+   "Emergency" is never hidden.
+   ========================================================================== */
+
+@media (min-width:1251px) and (max-width:1599px){
+    .nav ul{ gap:2px; }
+    .nav a{ padding:11px 6px; font-size:14px; }
+    .nav a::after{ left:6px; right:6px; }
+    .nav-buttons{ gap:10px; }
+    .btn-book,
+    .btn-emergency{ padding:11px 14px; font-size:14px; white-space:nowrap; }
+}
+
+.btn-emergency{ white-space:nowrap; flex-shrink:0; }
+
+html.hdr-tight .lang-toggle [data-lang-current],
+html.hdr-tight .lang-toggle .lang-caret{ display:none; }
+html.hdr-tight .lang-toggle{ width:44px; padding:0; justify-content:center; }
+
+html.hdr-tighter.has-float-book .nav-buttons .btn-book{ display:none; }
+html.hdr-tighter:not(.has-float-book) .nav a{ padding:10px 4px; font-size:13.5px; }
+html.hdr-tighter:not(.has-float-book) .btn-book{ padding:10px 11px; font-size:13.5px; }

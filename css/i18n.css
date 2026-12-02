@@ -138,7 +138,8 @@
 }
 
 /* Hindi / Urdu options render in their own script */
-.lang-option[data-lang-option="hi"] .lang-native{
+.lang-option[data-lang-option="hi"] .lang-native,
+.lang-option[data-lang-option="mr"] .lang-native{
     font-family:"Noto Sans Devanagari","Inter",sans-serif;
 }
 
@@ -155,6 +156,7 @@
 
 /* ---------- Hindi ---------- */
 
+html[data-lang="mr"] body,
 html[data-lang="hi"] body{
     font-family:"Noto Sans Devanagari","Inter",sans-serif;
 }
@@ -162,13 +164,19 @@ html[data-lang="hi"] body{
 html[data-lang="hi"] h1,
 html[data-lang="hi"] h2,
 html[data-lang="hi"] h3,
-html[data-lang="hi"] h4{
+html[data-lang="hi"] h4,
+html[data-lang="mr"] h1,
+html[data-lang="mr"] h2,
+html[data-lang="mr"] h3,
+html[data-lang="mr"] h4{
     line-height:1.4;
     letter-spacing:0;          /* Devanagari must not be letter-spaced */
 }
 
+html[data-lang="mr"] p,
 html[data-lang="hi"] p,
-html[data-lang="hi"] li{
+html[data-lang="hi"] li,
+html[data-lang="mr"] li{
     line-height:1.85;
 }
 
@@ -274,26 +282,8 @@ html[dir="rtl"] .footer-contact ul li::before{
     right:0;
 }
 
-/* ---------- Floating action buttons + back to top ---------- */
+/* ---------- Floating action buttons: they stay bottom-right in Urdu too (Care Saathi is bottom-left) — see css/floating-buttons.css ---------- */
 
-html[dir="rtl"] .floating-buttons,
-html[dir="rtl"] .floating-contact{
-    right:auto;
-    left:15px;
-}
-
-html[dir="rtl"] #backToTop{
-    right:auto;
-    left:25px;
-}
-
-@media (max-width:576px){
-    html[dir="rtl"] .floating-buttons,
-    html[dir="rtl"] .floating-contact{
-        right:auto;
-        left:12px;
-    }
-}
 
 /* ---------- Gallery lightbox ---------- */
 

@@ -418,9 +418,8 @@
                         (p.trial
                             ? '<p class="trial-note">' +
                                   '<i class="fa-solid fa-circle-info" aria-hidden="true"></i>' +
-                                  esc(p.trial.note || "No payment details needed.") +
-                                  ' Full features for ' + esc((p.trial.days || 15)) +
-                                  ' days.</p>'
+                                  '<span>' + esc(p.trial.note || "No payment details needed.") + '</span> ' +
+                                  '<span>Full features for ' + esc((p.trial.days || 15)) + ' days.</span></p>'
                             : '') +
 
                         '<div class="product-platforms">' + platforms + '</div>' +
@@ -651,7 +650,7 @@
                            '<h3>' + esc(o.name) + '</h3>' +
                            '<p>' + esc(o.tagline) + '</p>' +
                            '<a href="product.html?id=' + encodeURIComponent(o.id) + '">' +
-                               'View details &rarr;</a>' +
+                               '<span>View details</span> &rarr;</a>' +
                        '</article>';
             }).join("");
         }

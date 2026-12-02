@@ -1098,7 +1098,9 @@ html[dir="rtl"] .spec-table td:last-child{
    ========================================================================== */
 
 html[data-lang="hi"] .rd-hero h1,
-html[data-lang="hi"] .product-hero h1{ line-height:1.35; letter-spacing:0; }
+html[data-lang="mr"] .rd-hero h1,
+html[data-lang="hi"] .product-hero h1,
+html[data-lang="mr"] .product-hero h1{ line-height:1.35; letter-spacing:0; }
 
 html[data-lang="ur"] .rd-hero h1,
 html[data-lang="ur"] .product-hero h1{ line-height:1.9; letter-spacing:0; }
@@ -1726,4 +1728,27 @@ html[data-lang="ur"] .ai-note{ unicode-bidi:plaintext; }
 html[data-lang="ur"] .ai-fact p,
 html[data-lang="ur"] .ai-point p{ line-height:2.1; }
 html[data-lang="hi"] .ai-fact p,
-html[data-lang="hi"] .ai-point p{ line-height:1.85; }
+html[data-lang="mr"] .ai-fact p,
+html[data-lang="hi"] .ai-point p,
+html[data-lang="mr"] .ai-point p{ line-height:1.85; }
+
+
+/* ==========================================================================
+   A12 (2026-12): FILLED R&D GRID
+   7 products (fewer after a filter) left the last row with one lonely card
+   on the left. Rows are now a centred wrap: equal heights, no holes.
+   ========================================================================== */
+@media (min-width:700px){
+    .rd-grid{
+        display:flex;
+        flex-wrap:wrap;
+        justify-content:center;
+        align-items:stretch;
+        gap:30px;
+    }
+    .rd-grid > *{ flex:0 1 calc((100% - 2 * 30px) / 3); }
+}
+@media (min-width:700px) and (max-width:1199px){
+    .rd-grid{ gap:22px; }
+    .rd-grid > *{ flex-basis:calc((100% - 22px) / 2); }
+}

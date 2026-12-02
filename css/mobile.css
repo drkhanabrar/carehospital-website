@@ -698,57 +698,8 @@
 
 
 /* ==========================================================================
-   4. FLOATING ACTION BUTTONS
-   --------------------------------------------------------------------------
-   The stack measured 235px wide and overlapped the hero's own buttons.
-   On a phone it shrinks to two compact circles pinned to the corner, and
-   the wide "Book Appointment" pill is dropped entirely — the page already
-   has that button in the hero, in every department card and in the CTA.
+   4. FLOATING ACTION BUTTONS — now all in css/floating-buttons.css (2026-12)
    ========================================================================== */
-
-@media (max-width:768px){
-
-    .floating-book{
-        display:none !important;
-    }
-
-    .floating-buttons{
-        right:12px;
-        bottom:calc(12px + env(safe-area-inset-bottom, 0px));
-        gap:10px;
-        width:auto;
-    }
-
-    .floating-buttons a,
-    .float-whatsapp,
-    .float-call{
-        width:52px;
-        height:52px;
-        font-size:22px;
-    }
-
-    /* The WhatsApp + Call stack is 114px tall from the bottom edge, so
-       back-to-top has to clear it or the two overlap and the call button
-       becomes untappable. Measured, not guessed. */
-    #backToTop{
-        right:12px;
-        bottom:calc(138px + env(safe-area-inset-bottom, 0px));
-        width:44px;
-        height:44px;
-        font-size:16px;
-    }
-
-    html[dir="rtl"] .floating-buttons{
-        right:auto;
-        left:12px;
-    }
-
-    html[dir="rtl"] #backToTop{
-        right:auto;
-        left:12px;
-    }
-}
-
 
 /* ==========================================================================
    5. HEADER & DRAWER
@@ -1137,4 +1088,30 @@
     .card-shine{
         display:none;
     }
+}
+
+
+/* ==========================================================================
+   A12 (2026-12): FILLED GRIDS
+   The "On-site services" grid has 7 cards, so a plain grid always left a
+   half-empty last row (4 + 3 with a gap, or 2 + 2 + 2 + 1 hanging left).
+   It is now a centred wrap: rows are equal height, and the last row sits
+   in the middle instead of leaving holes.
+   ========================================================================== */
+@media (min-width:769px){
+    .onsite-grid{
+        display:flex !important;
+        flex-wrap:wrap;
+        justify-content:center;
+        align-items:stretch;
+        gap:24px;
+    }
+    .onsite-grid > *{
+        flex:0 1 calc((100% - 3 * 24px) / 4);
+        min-width:0;
+    }
+}
+@media (min-width:769px) and (max-width:1199px){
+    .onsite-grid{ gap:18px; }
+    .onsite-grid > *{ flex-basis:calc((100% - 2 * 18px) / 3); }
 }

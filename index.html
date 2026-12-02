@@ -59,8 +59,7 @@ content="https://carehospital.in/images/logo.png">
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link href="https://fonts.googleapis.com/css2?family=Noto+Nastaliq+Urdu:wght@400;500;600;700&display=swap" rel="stylesheet">
 
-<link rel="stylesheet"
-href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+<link rel="stylesheet" href="vendor/fontawesome/css/all.min.css">
 
 
 <!-- Base first (variables/reset), then one file per section in page
@@ -187,12 +186,12 @@ HEADER
 
 <a href="#home" class="logo" aria-label="CARE — Home">
 
-<img
+<picture><source srcset="images/logo.webp" type="image/webp"><img
     src="images/logo.png"
     alt="CARE Logo"
     width="72"
     height="72"
-    decoding="async">
+    decoding="async"></picture>
 
 </a>
 
@@ -215,9 +214,9 @@ HEADER
 
 <li><a href="products.html">R&amp;D</a></li>
 
-<li class="nav-app"><a href="app.html" data-nav="app">Patient App</a></li>
-
 <li><a href="#gallery">Gallery</a></li>
+
+<li class="nav-app"><a href="app.html" data-nav="app">Patient App</a></li>
 
 <li><a href="#findus">Visit Us</a></li>
 
@@ -241,6 +240,11 @@ HEADER
     <span class="lang-latin" translate="no">Hindi</span>
 </button>
 <button class="lang-option" type="button" role="menuitemradio"
+        aria-checked="false" data-lang-option="mr" lang="mr">
+    <span class="lang-native" translate="no">मराठी</span>
+    <span class="lang-latin" translate="no">Marathi</span>
+</button>
+<button class="lang-option" type="button" role="menuitemradio"
         aria-checked="false" data-lang-option="ur" lang="ur">
     <span class="lang-native" translate="no">اردو</span>
     <span class="lang-latin" translate="no">Urdu</span>
@@ -261,7 +265,7 @@ HEADER
 
 </button>
 
-<!-- Language switcher: English / Hindi / Urdu -->
+<!-- Language switcher: English / Hindi / Marathi / Urdu -->
 
 <div class="lang-switch">
 
@@ -282,6 +286,11 @@ HEADER
         aria-checked="false" data-lang-option="hi" lang="hi">
     <span class="lang-native" translate="no">हिन्दी</span>
     <span class="lang-latin" translate="no">Hindi</span>
+</button>
+<button class="lang-option" type="button" role="menuitemradio"
+        aria-checked="false" data-lang-option="mr" lang="mr">
+    <span class="lang-native" translate="no">मराठी</span>
+    <span class="lang-latin" translate="no">Marathi</span>
 </button>
 <button class="lang-option" type="button" role="menuitemradio"
         aria-checked="false" data-lang-option="ur" lang="ur">
@@ -459,13 +468,13 @@ Explore Services
 
 <div class="hero-image">
 
-<img
+<picture><source srcset="images/hero.webp" type="image/webp"><img
     src="images/hero.jpg"
     alt="CARE building exterior"
     width="900"
     height="700"
     decoding="async"
-    fetchpriority="high">
+    fetchpriority="high"></picture>
 
 </div>
 
@@ -637,11 +646,11 @@ modern treatment techniques and compassionate care.
 
 <div class="doctor-image">
 
-<img
+<picture><source srcset="images/doctors/doctor1.webp" type="image/webp"><img
     src="images/doctors/doctor1.jpg"
     alt="Portrait of Dr. Abrar Khan, ENT Specialist"
     loading="lazy"
-    decoding="async">
+    decoding="async"></picture>
 
 
 </div>
@@ -721,11 +730,11 @@ for adults and children.
 
 <div class="doctor-image">
 
-<img src="images/doctors/doctor2.jpg"
+<picture><source srcset="images/doctors/doctor2.webp" type="image/webp"><img src="images/doctors/doctor2.jpg"
      alt="Portrait of Dr. Zainab Khan, Women's Health Specialist"
      width="520" height="620"
      loading="lazy"
-     decoding="async">
+     decoding="async"></picture>
 
 </div>
 
@@ -839,11 +848,11 @@ Every department below is available at Chikhli — call or WhatsApp us to book a
 
 <div class="department-image">
 
-<img
+<picture><source srcset="images/departments/ent.webp" type="image/webp"><img
     src="images/departments/ent.jpg"
     alt="ENT specialist performing an ear examination"
     loading="lazy"
-    decoding="async">
+    decoding="async"></picture>
 
 </div>
 
@@ -906,11 +915,11 @@ Complete ear, nose and throat care — from routine hearing tests to endoscopy a
 
 <div class="department-image">
 
-<img
+<picture><source srcset="images/departments/maternity.webp" type="image/webp"><img
     src="images/departments/maternity.jpg"
     alt="Maternity care and antenatal consultation"
     loading="lazy"
-    decoding="async">
+    decoding="async"></picture>
 
 </div>
 
@@ -961,11 +970,11 @@ Antenatal to postnatal — supported care through every stage of pregnancy and d
 
 <div class="department-image">
 
-<img
+<picture><source srcset="images/departments/women.webp" type="image/webp"><img
     src="images/departments/women.jpg"
     alt="Gynaecology consultation room"
     loading="lazy"
-    decoding="async">
+    decoding="async"></picture>
 
 </div>
 
@@ -1024,11 +1033,11 @@ Confidential, judgement-free care for women at every life stage.
 
 <div class="department-image">
 
-<img
+<picture><source srcset="images/departments/lab.webp" type="image/webp"><img
     src="images/departments/lab.jpg"
     alt="On-site diagnostic laboratory"
     loading="lazy"
-    decoding="async">
+    decoding="async"></picture>
 
 </div>
 
@@ -1079,11 +1088,11 @@ On-site diagnostic and complete laboratory testing — results without waiting o
 
 <div class="department-image">
 
-<img
+<picture><source srcset="images/departments/skin.webp" type="image/webp"><img
     src="images/departments/skin.jpg"
     alt="Skin, hair and Unani care consultation"
     loading="lazy"
-    decoding="async">
+    decoding="async"></picture>
 
 </div>
 
@@ -1255,8 +1264,8 @@ modern equipment and evidence-based techniques.
 
     <div class="video-thumb">
 
-        <img src="images/procedures/nasal.jpg"
-             alt="Nasal Endoscopy" loading="lazy" decoding="async">
+        <picture><source srcset="images/procedures/nasal.webp" type="image/webp"><img src="images/procedures/nasal.jpg"
+             alt="Nasal Endoscopy" loading="lazy" decoding="async"></picture>
 
         <div class="play-btn">
 
@@ -1319,14 +1328,14 @@ Examination of the nose and sinuses using a high-definition endoscope.
 
 <!-- Procedure 2 -->
 
-<div class="procedure-card" data-video="videos/ear.mp4" data-poster="images/posters/ear.jpg" data-title="Ear Endoscopy" data-category="ENT • Diagnostic"
+<div class="procedure-card" data-video="videos/wax-removal.mp4" data-poster="images/posters/ear.jpg" data-title="Ear Endoscopy" data-category="ENT • Diagnostic"
      data-subtitle="Detailed examination of the ear canal and eardrum using modern endoscopic equipment for precise diagnosis."
      data-meta="10–15 Minutes|OPD Procedure|High Definition Imaging"
      data-features="Pain Free|Excellent Visualization|Quick Examination">
 
 <div class="video-thumb">
 
-<img src="images/procedures/ear.jpg" alt="Ear Endoscopy Procedure" loading="lazy" decoding="async">
+<picture><source srcset="images/procedures/ear.webp" type="image/webp"><img src="images/procedures/ear.jpg" alt="Ear Endoscopy Procedure" loading="lazy" decoding="async"></picture>
 
 <div class="play-btn">
 <i class="fa-solid fa-play"></i>
@@ -1420,7 +1429,7 @@ hearing problems and eardrum disorders.
 
 <div class="video-thumb">
 
-<img src="images/procedures/foreign.jpg" alt="ENT Foreign Body Removal Procedure" loading="lazy" decoding="async">
+<picture><source srcset="images/procedures/foreign.webp" type="image/webp"><img src="images/procedures/foreign.jpg" alt="ENT Foreign Body Removal Procedure" loading="lazy" decoding="async"></picture>
 
 <div class="play-btn">
 <i class="fa-solid fa-play"></i>
@@ -1518,8 +1527,8 @@ ENT instruments with minimal discomfort.
 
     <div class="video-thumb">
 
-        <img src="images/procedures/wax.jpg"
-             alt="Ear Wax Removal" loading="lazy" decoding="async">
+        <picture><source srcset="images/procedures/wax.webp" type="image/webp"><img src="images/procedures/wax.jpg"
+             alt="Ear Wax Removal" loading="lazy" decoding="async"></picture>
 
         <div class="play-btn">
 
@@ -1616,7 +1625,7 @@ restore hearing and relieve discomfort.
 
 <div class="video-thumb">
 
-<img src="images/procedures/mole.jpg" alt="Mole Removal" loading="lazy" decoding="async">
+<picture><source srcset="images/procedures/mole.webp" type="image/webp"><img src="images/procedures/mole.jpg" alt="Mole Removal" loading="lazy" decoding="async"></picture>
 
 <div class="play-btn">
 <i class="fa-solid fa-play"></i>
@@ -1711,8 +1720,8 @@ provide excellent cosmetic outcomes.
 
     <div class="video-thumb">
 
-        <img src="images/procedures/derma.jpg"
-             alt="Derma Roller Treatment" loading="lazy" decoding="async">
+        <picture><source srcset="images/procedures/derma.webp" type="image/webp"><img src="images/procedures/derma.jpg"
+             alt="Derma Roller Treatment" loading="lazy" decoding="async"></picture>
 
         <div class="play-btn">
 
@@ -1884,7 +1893,7 @@ Hair
 
 <div class="gallery-item large" data-category="hospital">
 
-<img src="images/gallery/hospital.jpg" alt="Hospital" loading="lazy" decoding="async">
+<picture><source srcset="images/gallery/hospital.webp" type="image/webp"><img src="images/gallery/hospital.jpg" alt="Hospital" loading="lazy" decoding="async"></picture>
 
 <div class="gallery-overlay">
 
@@ -1912,7 +1921,7 @@ Hair
 
 <div class="gallery-item" data-category="hospital">
 
-<img src="images/gallery/reception.jpg" alt="Reception" loading="lazy" decoding="async">
+<picture><source srcset="images/gallery/reception.webp" type="image/webp"><img src="images/gallery/reception.jpg" alt="Reception" loading="lazy" decoding="async"></picture>
 
 <div class="gallery-overlay">
 
@@ -1940,7 +1949,7 @@ Hair
 
 <div class="gallery-item" data-category="women">
 
-<img src="images/gallery/women.jpg" alt="Women's Health Care" loading="lazy" decoding="async">
+<picture><source srcset="images/gallery/women.webp" type="image/webp"><img src="images/gallery/women.jpg" alt="Women's Health Care" loading="lazy" decoding="async"></picture>
 
 <div class="gallery-overlay">
 
@@ -1968,7 +1977,7 @@ Hair
 
 <div class="gallery-item" data-category="ent">
 
-<img src="images/gallery/endoscopy.jpg" alt="Endoscopy" loading="lazy" decoding="async">
+<picture><source srcset="images/gallery/endoscopy.webp" type="image/webp"><img src="images/gallery/endoscopy.jpg" alt="Endoscopy" loading="lazy" decoding="async"></picture>
 
 <div class="gallery-overlay">
 
@@ -1997,7 +2006,7 @@ Hair
 
 <div class="gallery-item" data-category="ent">
 
-<img src="images/gallery/opd.jpg" alt="ENT OPD" loading="lazy" decoding="async">
+<picture><source srcset="images/gallery/opd.webp" type="image/webp"><img src="images/gallery/opd.jpg" alt="ENT OPD" loading="lazy" decoding="async"></picture>
 
 <div class="gallery-overlay">
 
@@ -2025,7 +2034,7 @@ Hair
 
 <div class="gallery-item" data-category="dermatology">
 
-<img src="images/gallery/dermatology.jpg" alt="Dermatology" loading="lazy" decoding="async">
+<picture><source srcset="images/gallery/dermatology.webp" type="image/webp"><img src="images/gallery/dermatology.jpg" alt="Dermatology" loading="lazy" decoding="async"></picture>
 
 <div class="gallery-overlay">
 
@@ -2053,7 +2062,7 @@ Hair
 
 <div class="gallery-item" data-category="hair">
 
-<img src="images/gallery/hair.jpg" alt="Hair Clinic" loading="lazy" decoding="async">
+<picture><source srcset="images/gallery/hair.webp" type="image/webp"><img src="images/gallery/hair.jpg" alt="Hair Clinic" loading="lazy" decoding="async"></picture>
 
 <div class="gallery-overlay">
 
@@ -2345,7 +2354,7 @@ comfortable and efficient healthcare.
 
 <div class="facility-large">
 
-<img src="images/facilities/reception.jpg" alt="Reception" loading="lazy" decoding="async">
+<picture><source srcset="images/facilities/reception.webp" type="image/webp"><img src="images/facilities/reception.jpg" alt="Reception" loading="lazy" decoding="async"></picture>
 
 <div class="facility-overlay">
 
@@ -2357,9 +2366,9 @@ comfortable and efficient healthcare.
 
 <div class="facility-small">
 
-<img
+<picture><source srcset="images/facilities/ward.webp" type="image/webp"><img
     src="images/facilities/ward.jpg"
-    alt="Patient Care Ward" loading="lazy" decoding="async">
+    alt="Patient Care Ward" loading="lazy" decoding="async"></picture>
 
 <div class="facility-overlay">
 
@@ -2371,9 +2380,9 @@ comfortable and efficient healthcare.
 
 <div class="facility-small">
 
-<img
+<picture><source srcset="images/facilities/operation.webp" type="image/webp"><img
     src="images/facilities/operation.jpg"
-    alt="Procedure Room" loading="lazy" decoding="async">
+    alt="Procedure Room" loading="lazy" decoding="async"></picture>
 
 <div class="facility-overlay">
 
@@ -2385,9 +2394,9 @@ comfortable and efficient healthcare.
 
 <div class="facility-small">
 
-<img
+<picture><source srcset="images/facilities/lab.webp" type="image/webp"><img
     src="images/facilities/lab.jpg"
-    alt="Diagnostic Laboratory" loading="lazy" decoding="async">
+    alt="Diagnostic Laboratory" loading="lazy" decoding="async"></picture>
 
 <div class="facility-overlay">
 
@@ -2399,9 +2408,9 @@ comfortable and efficient healthcare.
 
 <div class="facility-small">
 
-<img
+<picture><source srcset="images/facilities/equipment.webp" type="image/webp"><img
     src="images/facilities/equipment.jpg"
-    alt="Modern Medical Equipment" loading="lazy" decoding="async">
+    alt="Modern Medical Equipment" loading="lazy" decoding="async"></picture>
 
 <div class="facility-overlay">
 
@@ -2876,7 +2885,7 @@ FOOTER
 
     <div class="card-shine"></div>
 
-<img src="images/logo.png" class="footer-logo" alt="CARE Logo">
+<picture><source srcset="images/logo.webp" type="image/webp"><img src="images/logo.png" class="footer-logo" alt="CARE Logo"></picture>
 
 <p>
 
@@ -3036,6 +3045,7 @@ Emergency :
 <script src="js/gallery.js" defer></script>
 <script src="js/video-modal.js" defer></script>
 <script src="js/search.js" defer></script>
+<script src="js/collapse.js" defer></script>
 <script src="js/appointment.js" defer></script>
 
 <button id="backToTop" type="button" aria-label="Back to top">
@@ -3277,11 +3287,11 @@ Emergency :
                 controls
                 controlslist="nodownload noplaybackrate"
                 disablepictureinpicture
-                preload="metadata"
+                preload="none"
                 playsinline
                 hidden>
 
-                <source src="" type="video/mp4">
+                <source type="video/mp4">
 
                 Your browser does not support HTML5 video.
 
@@ -3360,9 +3370,9 @@ Emergency :
 
             <div class="video-footer-brand">
 
-                <img
+                <picture><source srcset="images/logo.webp" type="image/webp"><img
                     src="images/logo.png"
-                    alt="CARE Logo">
+                    alt="CARE Logo"></picture>
 
                 <div>
 

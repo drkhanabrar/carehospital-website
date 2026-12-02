@@ -13,7 +13,7 @@
    a staging server or production.
 
    The .json files are kept alongside this one as the editable source of
-   truth. After editing them, regenerate this file (see README.md).
+   truth. After editing them, regenerate this file (see the CARE website-update steps).
    ========================================================================== */
 
 window.CARE_DOCTORS = {

@@ -186,3 +186,6 @@ box-shadow:0 15px 35px rgba(0,0,0,.15);
 
 }
 
+
+/* 2026-12 (A10): WebP images are wrapped in <picture>; this keeps the layout exactly as when the <img> stood alone */
+picture{ display:contents; }
