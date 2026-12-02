@@ -393,3 +393,11 @@ transition:.35s ease;
     }
 }
 
+
+
+/* 2026-12 (his request): no underline bar below the selected / hovered menu item.
+   The current page is shown by teal, bold text; the "📲 App" pill turns a darker teal. */
+.nav a::after{ display:none !important; }
+.nav a[aria-current="page"]{ color:var(--primary,#0B7285); font-weight:800; }
+.nav a:hover{ color:var(--primary,#0B7285); }
+.nav li.nav-app > a[aria-current="page"]::before{ background:#0b4f4a; box-shadow:0 0 0 2px rgba(15,118,110,.25); }
