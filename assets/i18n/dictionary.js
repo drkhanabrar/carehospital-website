@@ -1358,3 +1358,15 @@ ur: {
     window.CARE_I18N = window.CARE_I18N || {};
     for (var l in add) { window.CARE_I18N[l] = window.CARE_I18N[l] || {}; for (var k in add[l]) if (!(k in window.CARE_I18N[l])) window.CARE_I18N[l][k] = add[l][k]; }
 })();
+
+/* 2026-12 Hijama photo */
+(function () {
+    var k = "Hijama (cupping) therapy by a female practitioner in a private, clean treatment room";
+    var add = {
+        hi: "निजी, साफ़ कमरे में महिला डॉक्टर द्वारा हिजामा (कपिंग) थेरेपी",
+        mr: "खाजगी, स्वच्छ खोलीत महिला डॉक्टरांकडून हिजामा (कपिंग) थेरपी",
+        ur: "نجی، صاف کمرے میں خاتون ڈاکٹر کے ذریعے حجامہ (کپنگ) تھراپی"
+    };
+    window.CARE_I18N = window.CARE_I18N || {};
+    for (var l in add) { window.CARE_I18N[l] = window.CARE_I18N[l] || {}; if (!(k in window.CARE_I18N[l])) window.CARE_I18N[l][k] = add[l]; }
+})();

@@ -581,3 +581,104 @@ html[data-lang="ur"] .hijama-panel h3{ line-height:1.9; }
 }
 .dept-more:hover{ background:rgba(0,194,181,.16); }
 .dept-more:focus-visible{ outline:3px solid #ffd166; outline-offset:2px; }
+
+
+/* ==========================================================================
+   HIJAMA PANEL — TEAL HIGHLIGHT  (2026-12)
+   Hijama & Regimental Therapy is the hospital's signature service, so its
+   card is the one teal card in the grid, with its own photo on top.
+   Colours were checked for reading: the card is a DEEP teal so white text
+   stays clearly readable (white on #0B7285 ≈ 5.6 : 1, on #075563 ≈ 8 : 1,
+   above the 4.5 : 1 needed for normal text). Accents are white and a warm
+   gold; the buttons are white / dark green so they stand out on teal.
+   ========================================================================== */
+
+.hijama-panel{
+    background:
+        radial-gradient(circle at 100% 0%, rgba(255,255,255,.10) 0, rgba(255,255,255,0) 45%),
+        linear-gradient(150deg, #075563 0%, #0B7285 55%, #0A6B78 100%);
+    border:1px solid rgba(255,255,255,.14);
+    box-shadow:0 14px 36px rgba(7,85,99,.28);
+    color:#FFFFFF;
+}
+
+.hijama-panel:hover{
+    box-shadow:0 24px 54px rgba(7,85,99,.38);
+}
+
+/* photo on top: fills the width, soft fade into the teal below */
+.hijama-panel .department-image{
+    position:relative;
+    background:#075563;
+}
+.hijama-panel .department-image img{
+    object-fit:cover;
+}
+.hijama-panel .department-image::after{
+    content:"";
+    position:absolute;
+    left:0; right:0; bottom:0;
+    height:38%;
+    background:linear-gradient(to bottom, rgba(7,85,99,0), rgba(7,85,99,.55));
+    pointer-events:none;
+}
+
+/* "Signature Service" badge */
+.hijama-badge{
+    background:rgba(255,255,255,.14);
+    border:1px solid rgba(255,255,255,.32);
+    color:#FFFFFF;
+    gap:8px;
+}
+.hijama-badge i{ color:#FFD166; }
+
+/* title, text */
+.hijama-panel h3{ color:#FFFFFF; }
+.hijama-lead{ color:#E3F6F4; }
+.hijama-points strong{ color:#FFFFFF; }
+.hijama-points span{ color:#D6F1EE; }
+
+/* round icons in front of each point */
+.hijama-points i{
+    background:rgba(255,255,255,.14);
+    border:1px solid rgba(255,255,255,.22);
+    color:#FFFFFF;
+}
+.hijama-points li:first-child i{ color:#FFD166; }
+
+/* buttons: white "Book" + dark WhatsApp green, both clear on teal */
+.hijama-panel .doctor-btn,
+.hijama-panel .book-department{
+    background:#FFFFFF;
+    color:#075563;
+    border:2px solid #FFFFFF;
+    box-shadow:0 8px 20px rgba(0,0,0,.18);
+}
+.hijama-panel .doctor-btn:hover,
+.hijama-panel .book-department:hover{
+    background:#FFD166;
+    border-color:#FFD166;
+    color:#073B44;
+}
+
+.hijama-ask{
+    display:inline-flex;
+    align-items:center;
+    gap:8px;
+    padding:14px 24px;
+    border-radius:999px;
+    background:#075E54;
+    border:2px solid rgba(255,255,255,.55);
+    color:#FFFFFF;
+    font-weight:700;
+    text-decoration:none;
+    box-shadow:0 8px 20px rgba(0,0,0,.18);
+    transition:background .3s ease, transform .3s ease;
+}
+.hijama-ask i{ font-size:20px; color:#FFFFFF; }
+.hijama-ask:hover{ background:#0A7A6C; transform:translateY(-2px); }
+
+.hijama-panel a:focus-visible{
+    outline:3px solid #FFD166;
+    outline-offset:3px;
+}
