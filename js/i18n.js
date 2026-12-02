@@ -278,6 +278,14 @@
         if (!("MutationObserver" in window)) return;
 
         observer = new MutationObserver(function (records) {
+            /* 2026-12: a language button added later (the header of the inner pages is built by
+               js/site-chrome.js) shows the CURRENT language's own name at once — it is never translated */
+            for (var a = 0; a < records.length; a++) {
+                var nn = records[a].addedNodes;
+                for (var b = 0; b < nn.length; b++) {
+                    if (nn[b].nodeType === 1 && (nn[b].matches && nn[b].matches("[data-lang-current]") || nn[b].querySelector && nn[b].querySelector("[data-lang-current]"))) { syncSwitcherUI(current); a = records.length; break; }
+                }
+            }
             if (current === "en") return;
             for (var i = 0; i < records.length; i++) {
                 var added = records[i].addedNodes;
