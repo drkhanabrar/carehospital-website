@@ -140,3 +140,12 @@
   html[data-lang="mr"] .nav li.nav-app > a::before{ content:"📲 अ‍ॅप"; font-size:14px; line-height:1.35; padding:5px 12px; }
   html[data-lang="ur"] .nav li.nav-app > a::before{ content:"📲 ایپ"; direction:rtl; unicode-bidi:isolate; font-size:15px; line-height:1.9; padding:2px 14px 4px; }
 }
+
+/* 2026-12: the "📲 App" pill must not look like the selected item — on every other page it is a light outline
+   (white, teal border, teal text); only on the App page itself it turns solid teal (= the page you are on) */
+@media (min-width:1251px){
+  .nav li.nav-app > a::before{ background:#ffffff; color:#0B7285; border:1.5px solid #0B7285; box-shadow:0 2px 8px rgba(11,114,133,.12); transition:background .2s ease, color .2s ease; }
+  .nav li.nav-app > a:hover::before{ background:#e6f6f5; color:#075563; }
+  .nav li.nav-app > a[aria-current="page"]::before,
+  .nav li.nav-app > a.active::before{ background:#0B7285; color:#ffffff; border-color:#0B7285; }
+}
