@@ -1,8 +1,8 @@
-/* Written by CARE Workstation 3.28.0 — 2026-12-02. CARE updates this file by itself. */
+/* Written by CARE Workstation 3.29.0 — 2026-12-07. CARE updates this file by itself. */
 window.CARE_APP = {
     "name": "Care-Connect",
     "apk": "downloads/Care-Connect.apk",
-    "version": "3.28.0",
+    "version": "3.29.0",
     "size": "2.1 MB",
     "address": "https://emr.carehospital.in/p/",
     "ipa": "downloads/Care-Connect-iOS-arm64.ipa"
