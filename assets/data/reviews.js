@@ -1,6 +1,6 @@
-/* Written by CARE Workstation 3.28.0 — ONLY REAL REVIEWS: written by patients (with their permission) or copied from Google, approved by the hospital. */
+/* Written by CARE Workstation 3.29.0 — ONLY REAL REVIEWS: written by patients (with their permission) or copied from Google, approved by the hospital. */
 window.CARE_REVIEWS = {
-  "googleUrl": "https://www.google.com/maps/search/?api=1&query=Care%20ENT%20Clinic%20%26%20Maternity%20Home%2C%20Chikhli",
+  "googleUrl": "https://www.google.com/maps/place/Care+ENT+Hospital+%26+Maternity+Home/@20.3496273,76.2549318,17z/data=!3m1!4b1!4m6!3m5!1s0x3bda119a8c9701d7:0xb469fa2913370d90!8m2!3d20.3496273!4d76.2549318!16s%2Fg%2F11sms4bnkw?entry=ttu&g_ep=EgoyMDI2MDQxOS4wIKXMDSoASAFQAw%3D%3D",
   "writeUrl": "https://search.google.com/local/writereview?placeid=ChIJ1wGXjJoR2jsRkA03Eyn6abQ",
   "rating": null,
   "items": [
