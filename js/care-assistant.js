@@ -103,6 +103,12 @@
         get: function (k, d) { try { var v = localStorage.getItem("care-asst-" + k); return v == null ? d : JSON.parse(v); } catch (e) { return d; } },
         set: function (k, v) { try { localStorage.setItem("care-asst-" + k, JSON.stringify(v)); } catch (e) { /* private mode */ } }
     };
+    // 🙋 2026-12: who is using this browser? On public / shared PCs different people come, so the remembered name
+    // (and mobile) is forgotten after 12 hours without use, and the visitor can say "I'm not X — I'm Y" or "forget me".
+    var VISIT_TTL = 12 * 3600 * 1000;
+    function visitor() { var v = store.get("visitor", null); if (!v || !v.name) return null; if (!v.at || Date.now() - v.at > VISIT_TTL) { forgetVisitor(); return null; } return v; }
+    function setVisitor(name, mobile) { var v = { name: String(name || "").trim().slice(0, 60), at: Date.now() }; if (mobile) v.mobile = mobile; store.set("visitor", v); }
+    function forgetVisitor() { try { localStorage.removeItem("care-asst-visitor"); } catch (e) { /* */ } }
     function siteLang() { try { var l = window.CARE && window.CARE.i18n && window.CARE.i18n.get(); if (l === "hi" || l === "mr" || l === "ur") return l; } catch (e) { /* */ } return "en"; }
     var LANG = "en";   // the language of the current answer
     // the website's own dictionary translates data (doctor degrees, departments …) — unknown words stay as they are
@@ -419,6 +425,7 @@
     function intent(q) {
         var n = norm(q);
         if (/chest pain|can t breathe|cannot breathe|breathless|unconscious|faint|seizure|fits|heavy bleeding|bleeding a lot|poison|suicid|सीने में दर्द|सांस नहीं|बेहोश|ज़हर|सینے میں درد|سانس نہیں|بے ہوش/.test(n + " " + q.toLowerCase())) return { k: "emergency" };
+        if (/\b(not feeling well|feeling (sick|unwell|bad|ill|low|weak)|i am (sick|unwell|ill)|i'?m (sick|unwell|ill)|not well|in pain|having pain|feel (sick|unwell|bad|ill|weak))\b/.test(q.toLowerCase()) || /परेशान|तबीयत|तबियत|बीमार|तकलीफ़|तकलीफ|दर्द|त्रास|बर[ंे]\s*(?:वाटत\s*)?नाही|आजारी|दुखत|پریشان|طبیعت|بیمار|تکلیف|درد/.test(q)) return { k: "unwell" };
         if (/\b(my|meri|mera|मेरी|मेरा|میری|میرا)\b.*\b(report|prescription|token|bill)\b|रिपोर्ट आई|report ready/.test(n)) return { k: "records" };
         if (/(which|what) (medicine|tablet|dose)|should i take|medicine for|tablet for|dose of|दवा बताओ|कौन सी दवा|کون سی دوا|ilaj batao|इलाज बताओ/.test(n + " " + q.toLowerCase())) return { k: "medical" };
         if (/^\s*(hello|good (morning|evening|afternoon))\s*$/.test(n) || /^hello\b/.test(n) && n.split(" ").length <= 3) return { k: "hello" };
@@ -444,7 +451,7 @@
         if (/\btiming|sunday|open|close\b/.test(n)) return { k: "hours" };
         if (/\baddress|direction|reach|map|chikhli|located|location\b/.test(n) || /\bwhere\b/.test(n) && !d) return { k: "address" };
         if (/\bcontact|whatsapp|email|mobile\b/.test(n)) return { k: "contact" };
-        if (/\bfee|price|cost|rate|charge\b/.test(n)) return { k: "fees" };
+        if (/\b(fee|fees|price|prices|cost|costs|rate|rates|charge|charges)\b/.test(n)) return { k: "fees" };
         if (/\bwhy\b.*\b(care|choose)|\bbest\b/.test(n)) return { k: "why" };
         if (/\breview|rating\b/.test(n)) return { k: "reviews" };
         var hp = findProduct(n); if (hp) return { k: "product", prod: hp };
@@ -461,12 +468,13 @@
             "<p>🎓 " + esc(d.experience || "") + " " + esc(T("yrs")) + (d.patients ? " · 👥 " + esc(d.patients) + " " + esc(T("patientsTreated")) : "") + (d.languages ? " · 🗣 " + esc(T("speaks")) + ": " + esc((d.languages || []).map(tr).join(", ")) : "") + "</p>";
     }
     var A = {
-        hello: function () { var v = store.get("visitor", null); return { html: "<p>" + esc(v && v.name ? T("back", { v: v.name.split(" ")[0] }) : T("hello")) + "</p>", chips: TA("chips") }; },
+        hello: function () { var v = visitor(); if (v) v.at = Date.now(), store.set("visitor", v); return { html: "<p>" + esc(v && v.name ? T("back", { v: v.name.split(" ")[0] }) : T("hello")) + "</p>", chips: (v && v.name ? [W2("notYou", { v: v.name.split(" ")[0] })] : []).concat(TA("chips")) }; },
         thanks: function () { return { html: "<p>" + esc(T("thanks")) + "</p>", chips: TA("chips").slice(0, 4) }; },
         bye: function () { return { html: "<p>" + esc(T("bye")) + "</p>" }; },
         who: function () { return { html: "<p>" + esc(T("who")) + "</p>", chips: TA("chips") }; },
         emergency: function () { return { html: '<p class="ca-urgent"><b>' + esc(T("emergency")) + '</b></p><p><a class="ca-btn" href="tel:' + PHONE + '">📞 ' + esc(T("call")) + " " + PHONE_SHOW + "</a></p>", urgent: true }; },
         medical: function () { return { html: "<p>" + esc(T("medical")) + "</p>", chips: [T("yesBook"), T("moreQ")] }; },
+        unwell: function () { return { html: "<p>" + esc(W2("unwell")) + "</p>", chips: [T("yesBook"), "📞 " + PHONE_SHOW], kind: "unwell" }; },
         records: function () { return { html: "<p>" + esc(T("records")) + "</p>" }; },
         doctors: function () { return { html: "<p>" + esc(T("doctorsIntro", { k: KB.doctors.length })) + "</p>" + KB.doctors.map(docCard).join("<hr>"), chips: KB.doctors.map(function (d) { return "🎓 " + tr(d.name); }).concat([T("yesBook")]) }; },
         doctor: function (it) { var d = it.doc; CTX.doctor = d; return { html: docCard(d), chips: [LANG === "en" ? "🎓 Education & milestones" : LANG === "hi" ? "🎓 पढ़ाई और उपलब्धियाँ" : LANG === "mr" ? "🎓 शिक्षण आणि यश" : "🎓 تعلیم اور کامیابیاں", LANG === "en" ? "🩺 Treatments" : LANG === "hi" ? "🩺 इलाज" : LANG === "mr" ? "🩺 उपचार" : "🩺 علاج", LANG === "en" ? "🕒 Timings" : LANG === "hi" ? "🕒 समय" : LANG === "mr" ? "🕒 वेळा" : "🕒 اوقات", T("yesBook")], ctxDoc: d }; },
@@ -537,7 +545,7 @@
     function C(k, v) { var o = (CHAT[LANG] || CHAT.en)[k]; if (o === undefined) o = CHAT.en[k]; if (Object.prototype.toString.call(o) === "[object Array]") o = o[Math.floor(Math.random() * o.length)]; return String(o).replace(/\{(\w+)\}/g, function (m, x) { return v && v[x] != null ? v[x] : ""; }); }
     function joinList(a) { if (a.length <= 1) return a.join(""); return a.slice(0, -1).join(", ") + C("and") + a[a.length - 1]; }
     function plain(html) { var d = document.createElement("div"); d.innerHTML = html || ""; return (d.textContent || "").replace(/\s+/g, " ").trim(); }
-    var NO_CHAT = { hello: 1, thanks: 1, bye: 1, who: 1, emergency: 1, medical: 1, records: 1, none: 1, learned: 1, fees: 1, app: 1 };
+    var NO_CHAT = { unwell: 1, hello: 1, thanks: 1, bye: 1, who: 1, emergency: 1, medical: 1, records: 1, none: 1, learned: 1, fees: 1, app: 1 };
     // a long text (e.g. the address, two lines on the page) is translated piece by piece when it is not in the dictionary as a whole
     function trLong(x) {
         x = String(x || ""); var w = tr(x); if (w !== x || LANG === "en") return w;
@@ -714,8 +722,8 @@
     }
     function deptList() { return KB.depts.length ? KB.depts.map(function (d) { return d.title; }) : ["ENT — Ear, Nose & Throat", "Maternity Care", "Gynaecology", "Skin, Hair & Unani Care", "General Consultation"]; }
     function startBooking(doc) {
-        var v = store.get("visitor", {}) || {};
-        BK = { step: "dept", name: v.name || "", mobile: v.mobile || "" };
+        var v = visitor() || {};
+        BK = { step: "dept", name: v.name || "", mobile: "", _savedMobile: v.mobile || "", _savedName: v.name || "" };
         if (doc) { BK.doctor = doc.name; BK.dept = deptList().filter(function (t) { return deptDoctors(t).indexOf(doc) >= 0; })[0] || doc.specialty; BK.step = "day"; return askDay(); }
         return { html: "<p>" + esc(T("bStart")) + "</p>", chips: deptList().map(tr), bk: true };
     }
@@ -782,7 +790,9 @@
             var nm = q.trim().replace(/\s+/g, " ").replace(/^(my name is|name is|मेरा नाम|میرا نام)\s*/i, "");
             if (nm.replace(/[^A-Za-zऀ-ॿ؀-ۿ]/g, "").length < 3) return { html: "<p>" + esc(T("bBadName")) + "</p>", bk: true };
             BK.name = nm.slice(0, 60); BK.step = "mobile";
-            return BK.mobile ? { html: "<p>" + esc(T("bMobile")) + "</p>", chips: [BK.mobile], bk: true } : { html: "<p>" + esc(T("bMobile")) + "</p>", bk: true };
+            // the saved mobile is offered ONLY to the same person (same name) — never to the next visitor on a shared PC
+            var same = BK._savedMobile && BK._savedName && BK._savedName.toLowerCase() === BK.name.toLowerCase();
+            return same ? { html: "<p>" + esc(T("bMobile")) + "</p>", chips: [BK._savedMobile], bk: true } : { html: "<p>" + esc(T("bMobile")) + "</p>", bk: true };
         }
         if (BK.step === "mobile") {
             var mob = q.replace(/\D/g, "").replace(/^(91|0)(\d{10})$/, "$2");
@@ -815,7 +825,7 @@
     }
     function finishBooking() {
         var b = BK; BK = null;
-        store.set("visitor", { name: b.name, mobile: b.mobile, at: Date.now() });   // filled in next time (this browser only)
+        setVisitor(b.name, b.mobile);   // filled in next time (this browser only, for 12 hours; "I'm not …" / "forget me" clears it)
         var wa = function () {
             // 3.25.1: the request is ALSO kept in CARE (Appointments → 🌐 Website requests) when the CARE server answers
             if (SERVER) { try { fetch(SERVER + "/api/pt/siteai.request", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ name: b.name, mobile: b.mobile, dept: b.dept, doctor: b.doctor, date: b.date, time: b.time, problem: b.problem, lang: LANG }), credentials: "omit", mode: "cors", keepalive: true }).catch(function () {}); } catch (e) { /* WhatsApp is enough */ } }
@@ -850,7 +860,33 @@
             var d = document.createElement("div"); d.innerHTML = html;
             return (d.textContent || "").replace(/[\u{1F300}-\u{1FAFF}☀-➿️]/gu, " ").replace(/https?:\S+/g, "").replace(/\s+/g, " ").trim().slice(0, 900);
         },
-        srv: true, audio: null,
+        srv: true, audio: null, keep: [], el: null, unlocked: false,
+        // 🔓 2026-12 (item 173): phones (iPhone Safari, Android Chrome) only play sound that STARTS from a tap — so on every tap
+        // (send, 🔊, 🎙️) one shared <audio> and the speech engine are "unlocked"; later answers can then speak by themselves
+        unlock: function () {
+            try { if (!VOICE.el && window.Audio) { VOICE.el = new Audio(); VOICE.el.preload = "auto"; } if (VOICE.el && !VOICE.unlocked) { VOICE.el.src = "data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQAAAAA="; var pr = VOICE.el.play(); if (pr && pr.catch) pr.catch(function () {}); } } catch (e) { /* */ }
+            try { if (VOICE.ok && !VOICE.unlocked) { var u = new SpeechSynthesisUtterance(" "); u.volume = 0; window.speechSynthesis.speak(u); } } catch (e) { /* */ }
+            try { if (window.speechSynthesis && window.speechSynthesis.paused) window.speechSynthesis.resume(); } catch (e) { /* */ }
+            VOICE.unlocked = true;
+        },
+        // plays a server voice in the shared (unlocked) audio element; resolves true when it really started
+        play: function (j, onEnd) {
+            var a = VOICE.el || (window.Audio ? new Audio() : null); if (!a) return Promise.resolve(false);
+            VOICE.audio = a; a.onended = a.onerror = null; a.src = "data:" + (j.mime || "audio/mpeg") + ";base64," + j.b64;
+            if (onEnd) { var fired = false; var f = function () { if (fired) return; fired = true; a.onended = a.onerror = null; onEnd(); }; a.onended = f; a.onerror = f; }
+            var pr; try { pr = a.play(); } catch (e) { return Promise.resolve(false); }
+            return pr && pr.then ? pr.then(function () { return true; }, function () { return false; }) : Promise.resolve(true);
+        },
+        // one sentence on the device voice; the utterance is kept (Chrome forgets un-kept ones and never calls onend)
+        utter: function (txt, onEnd) {
+            var v = VOICE.pick(LANG), lc = LANG === "hi" ? "hi-IN" : LANG === "ur" ? "ur-IN" : LANG === "mr" ? "mr-IN" : "en-IN";
+            var u = new SpeechSynthesisUtterance(txt); if (v) { u.voice = v; u.lang = v.lang; } else u.lang = lc;
+            u.rate = v && /natural|online|neural/i.test(v.name) ? 1 : 0.95; u.pitch = 1; u.volume = 1;
+            var done = false, guard = setTimeout(function () { fin(); }, 1500 + txt.length * 120);   // never wait for ever (some phones never say "end")
+            function fin() { if (done) return; done = true; clearTimeout(guard); VOICE.keep.splice(VOICE.keep.indexOf(u) >>> 0, 1); if (onEnd) onEnd(); }
+            u.onend = u.onerror = fin; VOICE.keep.push(u);
+            try { if (window.speechSynthesis.paused) window.speechSynthesis.resume(); window.speechSynthesis.speak(u); } catch (e) { fin(); }
+        },
         // 🔊 3.25.1: the hospital's natural voice (Azure Neerja / Swara / Gul), only when the hospital switched it on; else this device's voice
         sayServer: function (t) {
             if (!SERVER || !VOICE.srv || !window.fetch || !window.Audio) return Promise.resolve(false);
@@ -858,8 +894,7 @@
                 .then(function (r) { return r.ok ? r.json() : null; })
                 .then(function (j) {
                     if (!j || !j.ok || !j.b64) { VOICE.srv = false; return false; }
-                    VOICE.audio = new Audio("data:" + (j.mime || "audio/mpeg") + ";base64," + j.b64);
-                    return VOICE.audio.play().then(function () { return true; }, function () { return false; });
+                    return VOICE.play(j);
                 }, function () { VOICE.srv = false; return false; });
         },
         say: function (html) {
@@ -874,19 +909,13 @@
             try {
                 window.speechSynthesis.cancel();
                 var t = VOICE.clean(html); if (!t) return;
-                var v = VOICE.pick(LANG), lc = LANG === "hi" ? "hi-IN" : LANG === "ur" ? "ur-IN" : LANG === "mr" ? "mr-IN" : "en-IN";
                 // 2026-12: like a person talks — sentence by sentence with small natural pauses, normal pitch, a calm pace
-                var parts = t.match(/[^.!?।؟]+[.!?।؟]*/g) || [t];
-                parts.forEach(function (p, i) {
-                    p = p.trim(); if (!p) return;
-                    var u = new SpeechSynthesisUtterance(p);
-                    if (v) { u.voice = v; u.lang = v.lang; } else u.lang = lc;
-                    u.rate = v && /natural|online|neural/i.test(v.name) ? 1 : 0.95; u.pitch = 1; u.volume = 1;
-                    window.speechSynthesis.speak(u);
-                });
+                var parts = (t.match(/[^.!?।؟]+[.!?।؟]*/g) || [t]).map(function (x) { return x.trim(); }).filter(Boolean), i = 0, my = VOICE.turn = (VOICE.turn || 0) + 1;
+                var next = function () { if (my !== VOICE.turn || i >= parts.length) return; VOICE.utter(parts[i++], function () { setTimeout(next, 180); }); };
+                setTimeout(next, 120);   // Chrome drops a sentence spoken in the same moment as cancel()
             } catch (e) { /* no voice on this device */ }
         },
-        stop: function () { try { if (VOICE.audio) { VOICE.audio.pause(); VOICE.audio = null; } } catch (e) { /* */ } try { window.speechSynthesis.cancel(); } catch (e) { /* */ } }
+        stop: function () { VOICE.turn = (VOICE.turn || 0) + 1; try { if (VOICE.audio) { var a = VOICE.audio; a.onended = a.onerror = a.onpause = null; a.pause(); VOICE.audio = null; } } catch (e) { /* */ } try { window.speechSynthesis.cancel(); } catch (e) { /* */ } }
     };
     if (VOICE.ok) { VOICE.load(); try { window.speechSynthesis.onvoiceschanged = VOICE.load; } catch (e) { /* */ } }
     // 🔗 3.27.0 (item 142): the website's own booking FORM also books straight into CARE's appointments (reception sees it
@@ -916,7 +945,7 @@
     function talkGet(t) {
         if (!SERVER || !VOICE.srv || !window.fetch) return Promise.resolve(null);
         return fetch(SERVER + "/api/pt/siteai.voice", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ text: t, lang: LANG === "hi" ? "hi-IN" : LANG === "ur" ? "ur-IN" : LANG === "mr" ? "mr-IN" : "en-IN" }) })
-            .then(function (r) { return r.ok ? r.json() : null; }).then(function (j) { return j && j.ok && j.b64 ? j : null; }, function () { return null; });
+            .then(function (r) { return r.ok ? r.json() : null; }).then(function (j) { if (!(j && j.ok && j.b64)) { VOICE.srv = false; return null; } return j; }, function () { return null; });
     }
     function talkLevel(onLoud) {
         if (!TALK.stream) return function () {};
@@ -926,17 +955,20 @@
         var iv = setInterval(function () { an.getFloatTimeDomainData(buf); var sm = 0; for (var i = 0; i < buf.length; i++) sm += buf[i] * buf[i]; var r = Math.sqrt(sm / buf.length); if (++n < 8) { floor = Math.max(floor, r); return; } if (r > Math.max(0.05, floor * 3.2)) { if (++loud >= 3) onLoud(); } else loud = 0; }, 80);
         return function () { clearInterval(iv); try { ac.close(); } catch (e) { /* */ } };
     }
+    // 2026-12 (item 173): Saathi's OWN voice from the speakers was heard by the microphone and stopped it at once (so it seemed
+    // silent). Now nothing listens while Saathi talks; tap 🎙️ (or the answer) to interrupt, then she listens again.
     function talkSpeak(html, done) {
-        var parts = talkParts(html), i = 0; TALK.cut = false; VOICE.stop();
-        var stopW = talkLevel(function () { TALK.cut = true; VOICE.stop(); });
+        var parts = talkParts(html), i = 0, my; TALK.cut = false; VOICE.stop(); my = VOICE.turn;
+        var fin = false, end = function () { if (fin) return; fin = true; TALK.speaking = false; done(); };
+        TALK.speaking = true; TALK.interrupt = function () { TALK.cut = true; VOICE.stop(); end(); };
         var next = parts.length ? talkGet(parts[0]) : null;
         function step() {
-            if (i >= parts.length || TALK.cut || !TALK.on) { stopW(); return done(); }
+            if (i >= parts.length || TALK.cut || !TALK.on || my !== VOICE.turn) return end();
             var curP = next, txt = parts[i]; i++; next = i < parts.length ? talkGet(parts[i]) : null;
             curP.then(function (j) {
-                if (TALK.cut || !TALK.on) { stopW(); return done(); }
-                if (j) { VOICE.audio = new Audio("data:" + (j.mime || "audio/mpeg") + ";base64," + j.b64); VOICE.audio.onended = VOICE.audio.onerror = VOICE.audio.onpause = step; VOICE.audio.play().catch(step); return; }
-                try { var u = new SpeechSynthesisUtterance(txt), v = VOICE.pick(LANG); if (v) { u.voice = v; u.lang = v.lang; } u.rate = 0.95; u.onend = u.onerror = step; window.speechSynthesis.speak(u); } catch (e) { step(); }
+                if (TALK.cut || !TALK.on || my !== VOICE.turn) return end();
+                if (j) { VOICE.play(j, step).then(function (ok) { if (!ok) { VOICE.audio = null; if (VOICE.ok) VOICE.utter(txt, step); else step(); } }); return; }
+                if (VOICE.ok) setTimeout(function () { VOICE.utter(txt, step); }, 60); else step();
             });
         }
         step();
@@ -947,16 +979,18 @@
             var r = TALK.rec = new REC(); r.lang = LANG === "hi" ? "hi-IN" : LANG === "ur" ? "ur-IN" : LANG === "mr" ? "mr-IN" : "en-IN"; r.interimResults = false; r.maxAlternatives = 1;
             var got = false;
             r.onresult = function (e) { got = true; var q = e.results[0][0].transcript; if (!q) return talkListen(); if (/^(stop|bas|band karo|thamba)\b/i.test(q)) return talkStop(); send(q); };
-            r.onerror = r.onend = function () { TALK.rec = null; if (TALK.on && !got) setTimeout(talkListen, 250); };
+            var denied = false;
+            r.onerror = function (e) { if (e && /not-allowed|service-not-allowed|audio-capture/.test(e.error || "")) { denied = true; talkStop(); try { add("ca-bot", "<p>🎙️ " + esc(LANG === "hi" ? "माइक की अनुमति नहीं मिली — ब्राउज़र में माइक्रोफ़ोन चालू करें, या लिखकर पूछें।" : LANG === "mr" ? "माइकची परवानगी मिळाली नाही — ब्राउझरमध्ये मायक्रोफोन चालू करा, किंवा लिहून विचारा." : LANG === "ur" ? "مائیک کی اجازت نہیں ملی — براؤزر میں مائیکروفون آن کریں، یا لکھ کر پوچھیں۔" : "The microphone is not allowed — allow it in the browser, or type your question.") + "</p>"); } catch (x) { /* */ } } };
+            r.onend = function () { TALK.rec = null; if (TALK.on && !got && !denied) setTimeout(talkListen, 300); };
             r.start();
         } catch (e) { setTimeout(talkListen, 600); }
     }
     function talkStop() { TALK.on = false; VOICE.stop(); try { if (TALK.rec) TALK.rec.abort(); } catch (e) { /* */ } if (TALK.stream) { TALK.stream.getTracks().forEach(function (t) { t.stop(); }); TALK.stream = null; } var b = root && $(".ca-talk", root); if (b) b.classList.remove("on"); }
     function talkStart(btn) {
+        if (TALK.on && TALK.speaking && TALK.interrupt) { TALK.interrupt(); return; }   // tap while Saathi talks = "let me speak"
         if (TALK.on) return talkStop();
-        TALK.on = true; btn.classList.add("on"); VOICE.on = true;
-        var go = function () { talkListen(); };
-        if (navigator.mediaDevices && navigator.mediaDevices.getUserMedia) navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: true, noiseSuppression: true } }).then(function (st) { TALK.stream = st; go(); }, go); else go();
+        TALK.on = true; btn.classList.add("on"); VOICE.on = true; VOICE.unlock();
+        talkListen();
     }
     // 🎤 speak the question (Chrome / Edge / Android; the browser asks the visitor first)
     var REC = window.SpeechRecognition || window.webkitSpeechRecognition;
@@ -992,7 +1026,7 @@
         $(".care-asst-fab", root).onclick = toggle;
         $(".care-asst-x", root).onclick = toggle;
         var vb = $(".ca-voice", root), mb = $(".ca-mic", root);
-        if (VOICE.ok) { vb.hidden = false; vb.textContent = VOICE.on ? "🔊" : "🔈"; vb.onclick = function () { VOICE.on = !VOICE.on; store.set("voice", VOICE.on); vb.textContent = VOICE.on ? "🔊" : "🔈"; vb.classList.toggle("on", VOICE.on); if (VOICE.on) { var last = logEl.querySelector(".ca-bot:last-of-type"); VOICE.say(last ? last.innerHTML.replace(/<div class="ca-fb">[\s\S]*$/, "") : T("hello")); } else VOICE.stop(); }; vb.classList.toggle("on", VOICE.on); }
+        if (VOICE.ok) { vb.hidden = false; vb.textContent = VOICE.on ? "🔊" : "🔈"; vb.onclick = function () { VOICE.unlock(); VOICE.on = !VOICE.on; store.set("voice", VOICE.on); vb.textContent = VOICE.on ? "🔊" : "🔈"; vb.classList.toggle("on", VOICE.on); if (VOICE.on) { var last = logEl.querySelector(".ca-bot:last-of-type"); VOICE.say(last ? last.innerHTML.replace(/<div class="ca-fb">[\s\S]*$/, "") : T("hello")); } else VOICE.stop(); }; vb.classList.toggle("on", VOICE.on); }
         if (REC) { mb.hidden = false; mb.onclick = function () { listen(mb); }; var tb = $(".ca-talk", root); if (tb) { tb.hidden = false; tb.onclick = function () { talkStart(tb); }; } }
         $("form", root).onsubmit = function (e) { e.preventDefault(); send(input.value); };
         logEl.addEventListener("click", onLogClick);
@@ -1078,6 +1112,7 @@
         return careMrOrHi(q, l);
     }
     function send(q, label) {
+        if (VOICE.on || TALK.on) VOICE.unlock();   // the tap that sends also lets the answer speak (phones)
         q = String(q || "").trim().slice(0, 500);
         if (!q || busy) return;
         input.value = ""; busy = true;
@@ -1099,13 +1134,70 @@
             }, delay);
         }).catch(function () { dots.remove(); add("ca-bot", "<p>" + esc(T("unsure")) + "</p>"); busy = false; if (TALK.on) setTimeout(talkListen, 300); });
     }
+    // ---- 🙋 who am I talking to (public PCs): "I'm not X, I'm Y" · "my name is Y" · "forget me" — in 4 languages
+    var W2S = {
+        en: { unwell: "Oh, I'm sorry you're not feeling well. 🙏 I can't check you myself, but our doctor can see you — shall I book a visit? If it feels serious, please call {p} or 108 right away.", notYou: "🙋 I'm not {v}", gone: "Oh, sorry about that! 🙏 I've forgotten that name. What should I call you?", hi: "Nice to meet you, {v}! 😊 How can I help you today?", forgot: "Done — I've forgotten your name and number on this computer. 🙂 How can I help?" },
+        hi: { unwell: "अरे, सुनकर बुरा लगा कि आपकी तबीयत ठीक नहीं है। 🙏 मैं खुद जाँच नहीं कर सकती, लेकिन हमारे डॉक्टर आपको देख सकते हैं — अपॉइंटमेंट बुक कर दूँ? अगर ज़्यादा तकलीफ़ है तो तुरंत {p} या 108 पर कॉल कीजिए।", notYou: "🙋 मैं {v} नहीं हूँ", gone: "अरे, माफ़ कीजिए! 🙏 वो नाम भूल गई। आपको किस नाम से बुलाऊँ?", hi: "आपसे मिलकर अच्छा लगा, {v}! 😊 आज क्या मदद करूँ?", forgot: "हो गया — इस कंप्यूटर से आपका नाम और नंबर हटा दिया। 🙂 बताइए, क्या मदद करूँ?" },
+        mr: { unwell: "अरे, तुम्हाला बरं वाटत नाही हे ऐकून वाईट वाटलं. 🙏 मी स्वतः तपासू शकत नाही, पण आमचे डॉक्टर तुम्हाला पाहू शकतात — अपॉइंटमेंट बुक करू का? जास्त त्रास होत असेल तर लगेच {p} किंवा 108 वर कॉल करा.", notYou: "🙋 मी {v} नाही", gone: "अरे, माफ करा! 🙏 ते नाव विसरले. तुम्हाला कोणत्या नावाने हाक मारू?", hi: "तुम्हाला भेटून आनंद झाला, {v}! 😊 आज काय मदत करू?", forgot: "झाले — या कॉम्प्युटरवरून तुमचे नाव आणि नंबर काढून टाकला. 🙂 सांगा, काय मदत करू?" },
+        ur: { unwell: "ارے، سن کر افسوس ہوا کہ آپ کی طبیعت ٹھیک نہیں۔ 🙏 میں خود معائنہ نہیں کر سکتی، لیکن ہمارے ڈاکٹر آپ کو دیکھ سکتے ہیں — اپائنٹمنٹ بک کر دوں؟ اگر زیادہ تکلیف ہے تو فوراً {p} یا 108 پر کال کریں۔", notYou: "🙋 میں {v} نہیں ہوں", gone: "ارے، معاف کیجیے! 🙏 وہ نام بھول گئی۔ آپ کو کس نام سے بلاؤں؟", hi: "آپ سے مل کر خوشی ہوئی، {v}! 😊 آج کیا مدد کروں؟", forgot: "ہو گیا — اس کمپیوٹر سے آپ کا نام اور نمبر ہٹا دیا۔ 🙂 بتائیے، کیا مدد کروں؟" }
+    };
+    function W2(k, v) { var o = (W2S[LANG] || W2S.en)[k] || W2S.en[k]; v = v || {}; if (v.p == null) v.p = PHONE_SHOW; return String(o).replace(/\{(\w+)\}/g, function (m, x) { return v[x] != null ? v[x] : ""; }); }
+    // words that follow "I am / मैं / मी" but are NOT names
+    var NOT_NAME = /^(not|having|feeling|looking|pregnant|sick|ill|fine|ok|okay|good|well|here|from|in|at|a|an|the|very|so|also|going|coming|trying|able|unable|interested|worried|new|old|patient|very|bit|really|just|now|today|ठीक|बीमार|परेशान|यहाँ|यहां|वहाँ|वहां|आपका|मरीज़|मरीज|बहुत|थोड़ा|थोडा|अभी|आज|कल|घर|इतना|खुद|बरा|आजारी|इथे|तिथे|रुग्ण|खूप|फार|आता|उद्या|घरी|ٹھیک|بیمار|یہاں|وہاں|مریض|بہت|ابھی|آج|کل|گھر)$/i;
+    function cleanName(n) {
+        n = String(n || "").replace(/^[\s,.:;!-]+|[\s,.:;!?।-]+$/g, "").replace(/\s+/g, " ").trim();
+        var w = n.split(" ");
+        if (!n || w.length > 3 || NOT_NAME.test(w[0]) || /\d|@/.test(n)) return "";
+        return n.replace(/\b[a-z]/g, function (c) { return c.toUpperCase(); }).slice(0, 60);
+    }
+    function newNameIn(q) {
+        var m, pats = [
+            /(?:my name is|my name's|call me|this is)\s+([A-Za-z][\w.'-]*(?:\s+[A-Za-z][\w.'-]*){0,2})/i,
+            /(?:^|[,.;!]\s*|\bbut\s+|\band\s+)(?:i am|i'm|im)\s+([A-Za-z][\w.'-]*(?:\s+[A-Za-z][\w.'-]*){0,2})\s*$/i,
+            /(?:मेरा नाम|मेरा नाम है)\s+(.{1,30}?)\s*(?:है|हैं)?\s*$/, /मैं\s+([^\s,।]{1,20}(?:\s+[^\s,।]{1,20})?)\s+(?:हूँ|हूं|हु)\s*$/,
+            /(?:माझे नाव|माझं नाव)\s+(.{1,30}?)\s*(?:आहे)?\s*$/, /मी\s+([^\s,।]{1,20}(?:\s+[^\s,।]{1,20})?)\s+(?:आहे)\s*$/,
+            /(?:میرا نام)\s+(.{1,30}?)\s*(?:ہے)?\s*$/, /میں\s+([^\s,۔]{1,20}(?:\s+[^\s,۔]{1,20})?)\s+(?:ہوں)\s*$/
+        ];
+        for (var i = 0; i < pats.length; i++) { m = pats[i].exec(q); if (m) { var n = cleanName(m[1]); if (n) return n; } }
+        return "";
+    }
+    function identity(q) {
+        var v = visitor(), t = String(q || "").trim();
+        // "forget me / my name"
+        if (/\b(forget (me|my name|my details)|clear my (name|details)|delete my (name|details))\b|मुझे भूल जाओ|मेरा नाम (हटा|भूल)|मला विसर|माझे नाव (काढ|विसर)|مجھے بھول جاؤ|میرا نام (ہٹا|بھول)/i.test(t)) {
+            forgetVisitor(); CTX.askName = false; return { html: "<p>" + esc(W2("forgot")) + "</p>", chips: TA("chips").slice(0, 4), kind: "who" };
+        }
+        // "I'm not X" (also the chip) — X is the remembered name, or any short name
+        var nm = /(?:^|\b)(?:i am not|i'm not|im not|i am no|not)\s+([A-Za-z][\w.'-]*)/i.exec(t) || /मैं\s+([^\s,।]{1,20})\s+नहीं/.exec(t) || /मी\s+([^\s,।]{1,20})\s+नाही/.exec(t) || /میں\s+([^\s,۔]{1,20})\s+نہیں/.exec(t);
+        if (nm && v && v.name) {
+            var said = nm[1].toLowerCase(), first = v.name.split(" ")[0].toLowerCase();
+            var isMe = said === first || said === v.name.toLowerCase() || (!/^[a-z]/i.test(said) && !NOT_NAME.test(said));   // a name typed in Devanagari / Urdu script
+            if (isMe) {
+                forgetVisitor(); if (BK) { BK.name = ""; BK.mobile = ""; BK._savedMobile = ""; BK._savedName = ""; }
+                var nn = newNameIn(t.slice(nm.index + nm[0].length));
+                if (nn) { setVisitor(nn); CTX.askName = false; return { html: "<p>" + esc(W2("hi", { v: nn.split(" ")[0] })) + "</p>", chips: TA("chips").slice(0, 4), kind: "who" }; }
+                CTX.askName = true; return { html: "<p>" + esc(W2("gone")) + "</p>", kind: "who" };
+            }
+        }
+        if (BK) return null;   // during a booking the name / mobile steps take the reply as it is
+        // "my name is Y" / "I'm Y" (short message) → remember Y instead
+        var n2 = newNameIn(t);
+        if (n2 && (/my name|call me|मेरा नाम|माझे नाव|माझं नाव|میرا نام/i.test(t) || t.split(/\s+/).length <= 4)) {
+            if (!v || v.name.toLowerCase() !== n2.toLowerCase()) { setVisitor(n2); if (BK) { BK._savedMobile = ""; BK._savedName = ""; } }
+            CTX.askName = false; return { html: "<p>" + esc(W2("hi", { v: n2.split(" ")[0] })) + "</p>", chips: TA("chips").slice(0, 4), kind: "who" };
+        }
+        // after "What should I call you?" a short reply is the name
+        if (CTX.askName && !BK) { CTX.askName = false; var n3 = cleanName(t.replace(/^(it'?s|i am|i'm|मैं|मी|میں)\s+/i, "").replace(/\s+(हूँ|हूं|आहे|ہوں)$/, "")); if (n3 && !/[?؟]/.test(t)) { setVisitor(n3); return { html: "<p>" + esc(W2("hi", { v: n3.split(" ")[0] })) + "</p>", chips: TA("chips").slice(0, 4), kind: "who" }; } }
+        return null;
+    }
     function answer(q) {
+        var who = identity(q); if (who) return Promise.resolve(who);
         if (BK) { var b = bookingStep(q); if (b) return Promise.resolve(b); }
         var yes = String(T("yesBook")).replace(/^[^\wऀ-ॿ؀-ۿ]+/, "").toLowerCase();
         if (q.toLowerCase() === yes || /^(yes|haan|हाँ|हां|ہاں)\b/i.test(q) && history.length && /book|बुक|بک/.test(history[history.length - 1].text)) return Promise.resolve(startBooking(CTX.doctor));
         var r = localAnswer(q);
         if (r.book) return Promise.resolve(startBooking(r.doc));
-        if (r.kind === "emergency" || r.kind === "medical" || r.kind === "records") return Promise.resolve(r);
+        if (r.kind === "emergency" || r.kind === "unwell" || r.kind === "medical" || r.kind === "records") return Promise.resolve(r);
         // a clear answer from the website's own data: show it (fast, exact). Otherwise ask the hospital's AI with the best passages.
         // the website's own data first — instant and exact (doctors, departments, timings …). Only questions the website
         // cannot answer well go to the hospital's AI (with the best website passages), and never wait more than 10 s.
