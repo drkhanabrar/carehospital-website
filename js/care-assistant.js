@@ -642,6 +642,7 @@
             if (j && Array.isArray(j.items)) KB.learned = j.items.filter(function (x) { return x && x.q && x.a; }).map(function (x) { return { q: String(x.q), a: String(x.a), lang: x.lang || "en", tr: x.tr && typeof x.tr === "object" ? x.tr : null, tok: tokens(x.q + " " + (x.keys || "")) }; });
             if (j && Array.isArray(j.popular) && j.popular.length) KB.popular = j.popular.slice(0, 4);
             SERVER_FEATURES = j && j.features || {};
+            if (j && j.voice && typeof j.voice === "object") VOICE.tune = j.voice;   // 🗣️ speed / pitch chosen by the hospital (AI centre → Voice & talk)
         }).catch(function () { /* the hospital's server is not reachable — the website answers alone */ });
     }
     var SERVER_FEATURES = {};
@@ -860,7 +861,7 @@
             var d = document.createElement("div"); d.innerHTML = html;
             return (d.textContent || "").replace(/[\u{1F300}-\u{1FAFF}☀-➿️]/gu, " ").replace(/https?:\S+/g, "").replace(/\s+/g, " ").trim().slice(0, 900);
         },
-        srv: true, audio: null, keep: [], el: null, unlocked: false,
+        srv: true, audio: null, keep: [], el: null, unlocked: false, tune: null,
         // 🔓 2026-12 (item 173): phones (iPhone Safari, Android Chrome) only play sound that STARTS from a tap — so on every tap
         // (send, 🔊, 🎙️) one shared <audio> and the speech engine are "unlocked"; later answers can then speak by themselves
         unlock: function () {
@@ -881,8 +882,9 @@
         utter: function (txt, onEnd) {
             var v = VOICE.pick(LANG), lc = LANG === "hi" ? "hi-IN" : LANG === "ur" ? "ur-IN" : LANG === "mr" ? "mr-IN" : "en-IN";
             var u = new SpeechSynthesisUtterance(txt); if (v) { u.voice = v; u.lang = v.lang; } else u.lang = lc;
-            u.rate = v && /natural|online|neural/i.test(v.name) ? 1 : 0.95; u.pitch = 1; u.volume = 1;
-            var done = false, guard = setTimeout(function () { fin(); }, 1500 + txt.length * 120);   // never wait for ever (some phones never say "end")
+            var tn = (VOICE.tune && (VOICE.tune[LANG] || VOICE.tune.en)) || {}, tr = +tn.rate > 0 ? Math.min(1.6, Math.max(0.6, +tn.rate)) : 1, tp = +tn.pitch > 0 ? Math.min(1.4, Math.max(0.6, +tn.pitch)) : 1;
+            u.rate = (v && /natural|online|neural/i.test(v.name) ? 1 : 0.95) * tr; u.pitch = tp; u.volume = 1;
+            var done = false, guard = setTimeout(function () { fin(); }, 1500 + txt.length * 120 / Math.min(1, tr));   // never wait for ever (some phones never say "end")
             function fin() { if (done) return; done = true; clearTimeout(guard); VOICE.keep.splice(VOICE.keep.indexOf(u) >>> 0, 1); if (onEnd) onEnd(); }
             u.onend = u.onerror = fin; VOICE.keep.push(u);
             try { if (window.speechSynthesis.paused) window.speechSynthesis.resume(); window.speechSynthesis.speak(u); } catch (e) { fin(); }
