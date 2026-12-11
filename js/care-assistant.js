@@ -647,6 +647,7 @@
             if (j && Array.isArray(j.popular) && j.popular.length) KB.popular = j.popular.slice(0, 4);
             if (j && j.names && typeof j.names === "object") { ["en", "hi", "mr", "ur"].forEach(function (l) { if (j.names[l]) NAME[l] = String(j.names[l]).slice(0, 40); }); try { var tt = root && $(".ca-title", root); if (tt) tt.textContent = NAME[LANG]; } catch (e) { /* later */ } }
             if (j && Array.isArray(j.handbook)) KB.handbook = j.handbook.filter(function (x) { return x && x.id && x.a; }).map(function (x) { var set = {}; tokens(String(x.t || "")).forEach(function (w) { set[w] = 1; }); return { id: x.id, g: x.g, a: x.a, set: set }; });
+            if (j && j.icons && window.CareIcons) window.CareIcons.setStyle(j.icons);   // 🎨 the hospital's icon style (CARE → Settings → 🎨 Look → Icons)
             SERVER_FEATURES = j && j.features || {};
             if (j && j.voice && typeof j.voice === "object") VOICE.tune = j.voice;   // 🗣️ speed / pitch chosen by the hospital (AI centre → Voice & talk)
         }).catch(function () { /* the hospital's server is not reachable — the website answers alone */ });
@@ -676,7 +677,7 @@
         return new Promise(function (resolve) {
             if (!SERVER || !window.fetch) return resolve(null);
             var done = false, timer = setTimeout(function () { if (!done) { done = true; resolve(null); } }, 10000);
-            fetch(SERVER + "/api/pt/siteai", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ question: q, talk: TALK.on, history: history.slice(-6), lang: LANG, context: (ctxText || []).slice(0, 6) }), credentials: "omit", mode: "cors" })
+            fetch(SERVER + "/api/pt/siteai", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ question: q, talk: TALK.on || VOICE.on || VOICE.once, history: history.slice(-6), lang: LANG, context: (ctxText || []).slice(0, 6) }), credentials: "omit", mode: "cors" })
                 .then(function (r) { return r.json(); })
                 .then(function (j) { if (done) return; done = true; clearTimeout(timer); resolve(j && j.ok && j.answer ? j.answer : null); })
                 .catch(function () { if (done) return; done = true; clearTimeout(timer); resolve(null); });
@@ -1009,8 +1010,11 @@
         },
         hasUrdu: function () { var L = VOICE.list; if (!L.length) VOICE.load(); L = VOICE.list; for (var i = 0; i < L.length; i++) if (/^ur/i.test(L[i].lang || "")) return true; return false; },
         clean: function (html) {
-            var d = document.createElement("div"); d.innerHTML = html;
-            return (d.textContent || "").replace(/[\u{1F300}-\u{1FAFF}☀-➿️]/gu, " ").replace(/https?:\S+/g, "").replace(/\s+/g, " ").trim().slice(0, 900);
+            var d = document.createElement("div"); d.innerHTML = String(html || "").replace(/<br\s*\/?>|<\/(p|li|div|tr|h\d)>/gi, "\n$&");
+            var t = (d.textContent || "").replace(/[\u{1F300}-\u{1FAFF}☀-➿️]/gu, " ").replace(/https?:\S+/g, "");
+            // 🗣️ 11 Dec: said like a person — Dr. → Doctor (no pause), ENT → E N T, ₹500 → 500 rupees, lists → one flowing sentence (js/urdu-dev.js)
+            if (window.careSpeakText) t = window.careSpeakText(t, LANG); else t = t.replace(/\s+/g, " ").trim();
+            return t.slice(0, 900);
         },
         srv: true, audio: null, keep: [], el: null, unlocked: false, tune: null,
         // 🔓 2026-12 (item 173): phones (iPhone Safari, Android Chrome) only play sound that STARTS from a tap — so on every tap
@@ -1025,6 +1029,7 @@
         play: function (j, onEnd) {
             var a = VOICE.el || (window.Audio ? new Audio() : null); if (!a) return Promise.resolve(false);
             VOICE.audio = a; a.onended = a.onerror = null; a.src = "data:" + (j.mime || "audio/mpeg") + ";base64," + j.b64;
+            try { a.preservesPitch = true; a.webkitPreservesPitch = true; a.playbackRate = j.playRate > 0 ? Math.min(1.6, Math.max(0.6, +j.playRate)) : 1; a.defaultPlaybackRate = a.playbackRate; } catch (e) { /* old phone */ }   // the speed set in CARE (AI voices have none of their own)
             if (onEnd) { var fired = false; var f = function () { if (fired) return; fired = true; a.onended = a.onerror = null; onEnd(); }; a.onended = f; a.onerror = f; }
             var pr; try { pr = a.play(); } catch (e) { return Promise.resolve(false); }
             return pr && pr.then ? pr.then(function () { return true; }, function () { return false; }) : Promise.resolve(true);
@@ -1066,8 +1071,9 @@
                 window.speechSynthesis.cancel();
                 var t = VOICE.clean(html); if (!t) return;
                 // 2026-12: like a person talks — sentence by sentence with small natural pauses, normal pitch, a calm pace
-                var parts = (t.match(/[^.!?।؟]+[.!?।؟]*/g) || [t]).map(function (x) { return x.trim(); }).filter(Boolean), i = 0, my = VOICE.turn = (VOICE.turn || 0) + 1;
-                var next = function () { if (my !== VOICE.turn || i >= parts.length) return; VOICE.utter(parts[i++], function () { setTimeout(next, 180); }); };
+                // whole sentences in one breath (~200 letters) — the phone voice then sounds like a person, not word-stop-word-stop
+                var parts = window.careSpeakParts ? window.careSpeakParts(t, LANG, 200) : (t.match(/[^.!?।؟]+[.!?।؟]*/g) || [t]).map(function (x) { return x.trim(); }).filter(Boolean), i = 0, my = VOICE.turn = (VOICE.turn || 0) + 1;
+                var next = function () { if (my !== VOICE.turn || i >= parts.length) return; VOICE.utter(parts[i++], function () { setTimeout(next, 90); }); };
                 setTimeout(next, 120);   // Chrome drops a sentence spoken in the same moment as cancel()
             } catch (e) { /* no voice on this device */ }
         },
@@ -1097,7 +1103,7 @@
     // 🎙️ 3.27.0 (item 139): TALK MODE — tap 🎙️ once and talk: Saathi answers aloud sentence by sentence (the next one is made
     // while one plays), stops the moment the visitor speaks (barge-in) and listens again. Tap again to end.
     var TALK = { on: false, stream: null, rec: null, cut: false };
-    function talkParts(html) { var x = VOICE.clean(html) || ""; var a = x.match(/[^.!?।؟]+[.!?।؟]+|[^.!?।؟]+$/g) || [x], m = []; for (var i = 0; i < a.length; i++) { var p = a[i].trim(); if (!p) continue; if (m.length && m[m.length - 1].length < 25) m[m.length - 1] += " " + p; else m.push(p); } return m.slice(0, 10); }
+    function talkParts(html) { var x = VOICE.clean(html) || ""; if (window.careSpeakParts) return window.careSpeakParts(x, LANG, 160).slice(0, 8); var a = x.match(/[^.!?।؟]+[.!?।؟]+|[^.!?।؟]+$/g) || [x], m = []; for (var i = 0; i < a.length; i++) { var p = a[i].trim(); if (!p) continue; if (m.length && m[m.length - 1].length < 25) m[m.length - 1] += " " + p; else m.push(p); } return m.slice(0, 10); }
     function talkGet(t) {
         if (!SERVER || !VOICE.srv || !window.fetch) return Promise.resolve(null);
         return fetch(SERVER + "/api/pt/siteai.voice", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ text: t, lang: LANG === "hi" ? "hi-IN" : LANG === "ur" ? "ur-IN" : LANG === "mr" ? "mr-IN" : "en-IN" }) })
