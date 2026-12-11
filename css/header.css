@@ -23,13 +23,14 @@ align-items:center;
 
 z-index:9999;
 
-background:rgba(255,255,255,.82);
+/* 10 Dec: more see-through frosted glass, the same as the CARE Doctor app's top bar */
+background:rgba(255,255,255,.52);
 
-backdrop-filter:blur(20px);
+backdrop-filter:blur(20px) saturate(185%);
 
--webkit-backdrop-filter:blur(20px);
+-webkit-backdrop-filter:blur(20px) saturate(185%);
 
-border-bottom:1px solid rgba(255,255,255,.18);
+border-bottom:1px solid rgba(255,255,255,.72);
 
 transition:.35s ease;
 
@@ -37,13 +38,9 @@ transition:.35s ease;
 
 .header.scrolled{
 
-    background:rgba(255,255,255,.96);
+    background:rgba(255,255,255,.6);
 
-    box-shadow:
-
-        0 10px 25px rgba(0,0,0,.05),
-
-        0 25px 60px rgba(0,0,0,.08);
+    box-shadow:0 4px 18px rgba(16,42,72,.1), inset 0 -1px 0 rgba(255,255,255,.5);
 
     border-bottom:
 
@@ -327,7 +324,8 @@ transition:.35s ease;
 
     font-weight:700;
 
-    box-shadow:0 15px 30px rgba(0,167,160,.25);
+    /* no shadow — the same flat look as the other tabs in the bar (10 Dec) */
+    box-shadow:none;
 
     transition:.35s;
 
@@ -335,13 +333,9 @@ transition:.35s ease;
 
 .btn-book:hover{
 
-    transform:
+    background:#008F89;
 
-        translateY(-4px);
-
-    box-shadow:
-
-        0 22px 45px rgba(0,194,181,.30);
+    box-shadow:none;
 
 }
 

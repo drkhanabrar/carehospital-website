@@ -216,7 +216,7 @@ html[data-lang="ur"] .section-heading h2{ font-size:clamp(26px,3.4vw,42px); }
 html[data-lang="ur"] .nav a{ font-size:15px; padding:12px 8px; }
 html[data-lang="ur"] .nav ul{ gap:6px; }
 html[data-lang="ur"] .btn-book,
-html[data-lang="ur"] .btn-emergency{ padding:12px 24px; font-size:14px; }
+html[data-lang="ur"] .btn-emergency{ padding:4px 22px; font-size:14px; line-height:1.6; min-height:44px; display:inline-flex; align-items:center; justify-content:center; }   /* 10 Dec: Nastaliq's tall lines made these two much taller than the rest of the bar */
 
 /* Numerals stay Latin so phone numbers, times and dates remain scannable */
 html[data-lang="ur"] .counter,
