@@ -233,8 +233,9 @@ html[dir="rtl"] a[href^="tel:"],
 html[dir="rtl"] a[href^="mailto:"],
 html[dir="rtl"] a[href^="https://wa.me"]{
     direction:ltr;
-    unicode-bidi:embed;
-    display:inline-block;
+    unicode-bidi:isolate;
+    /* 11 Dec: no "display" here — it turned every round call / WhatsApp button (display:flex) into a plain block in Urdu,
+       so their icons slid to the left edge and were cut by the circle */
 }
 
 
