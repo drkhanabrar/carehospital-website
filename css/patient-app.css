@@ -55,7 +55,7 @@
 @media (min-width:1251px){
   .nav li.nav-app{ display:list-item !important; }
   .nav li.nav-app > a{ font-size:0 !important; padding-left:6px !important; padding-right:6px !important; letter-spacing:0 !important; }
-  .nav li.nav-app > a::before{ content:"📲 App"; font-size:13px; font-weight:700; line-height:1; display:inline-block; padding:6px 10px; border-radius:999px; background:#0f766e; color:#fff; white-space:nowrap; }
+  .nav li.nav-app > a::before{ content:"App"; font-size:13px; font-weight:700; line-height:1; display:inline-block; padding:6px 10px; border-radius:999px; background:#0f766e; color:#fff; white-space:nowrap; }
   .nav li.nav-app > a:hover::before, .nav li.nav-app > a.active::before{ background:#115e59; }
 }
 
@@ -136,9 +136,9 @@
 /* 2026-12: the "📲 App" pill in each site language; in Urdu (right-to-left) the icon sits on the right and the
    taller Nastaliq letters get room, so nothing is clipped */
 @media (min-width:1251px){
-  html[data-lang="hi"] .nav li.nav-app > a::before{ content:"📲 ऐप"; font-size:14px; line-height:1.35; padding:5px 12px; }
-  html[data-lang="mr"] .nav li.nav-app > a::before{ content:"📲 अ‍ॅप"; font-size:14px; line-height:1.35; padding:5px 12px; }
-  html[data-lang="ur"] .nav li.nav-app > a::before{ content:"📲 ایپ"; direction:rtl; unicode-bidi:isolate; font-size:15px; line-height:1.9; padding:2px 14px 4px; }
+  html[data-lang="hi"] .nav li.nav-app > a::before{ content:"ऐप"; font-size:14px; line-height:1.35; padding:5px 12px; }
+  html[data-lang="mr"] .nav li.nav-app > a::before{ content:"अ‍ॅप"; font-size:14px; line-height:1.35; padding:5px 12px; }
+  html[data-lang="ur"] .nav li.nav-app > a::before{ content:"ایپ"; direction:rtl; unicode-bidi:isolate; font-size:15px; line-height:1.9; padding:2px 14px 4px; }
 }
 
 /* 2026-12: the "📲 App" pill must not look like the selected item — on every other page it is a light outline
@@ -148,4 +148,11 @@
   .nav li.nav-app > a:hover::before{ background:#e6f6f5; color:#075563; }
   .nav li.nav-app > a[aria-current="page"]::before,
   .nav li.nav-app > a.active::before{ background:#0B7285; color:#ffffff; border-color:#0B7285; }
+}
+
+/* next update: the App pill shows a DRAWN phone icon (no emoji) — teal on the light pill, white on the solid one; on the right in Urdu */
+@media (min-width:1251px){
+  .nav li.nav-app > a::before{ background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230B7285' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='6' y='2' width='12' height='20' rx='2' ry='2' /%3E %3Cpath d='M12 18h.01' /%3E%3C/svg%3E") !important; background-repeat:no-repeat !important; background-size:15px 15px !important; background-position:left 10px center !important; padding-left:30px !important; }
+  .nav li.nav-app > a[aria-current="page"]::before, .nav li.nav-app > a.active::before{ background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23ffffff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='6' y='2' width='12' height='20' rx='2' ry='2' /%3E %3Cpath d='M12 18h.01' /%3E%3C/svg%3E") !important; }
+  html[data-lang="ur"] .nav li.nav-app > a::before{ background-position:right 12px center !important; padding-left:14px !important; padding-right:34px !important; }
 }
