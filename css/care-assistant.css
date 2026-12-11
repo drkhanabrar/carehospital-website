@@ -84,8 +84,20 @@
 .care-asst-form input{ flex:1; min-width:0; border:1px solid var(--ca-chip-line); border-radius:12px; padding:10px 12px; font:inherit; font-size:16px; background:var(--ca-input); color:var(--ca-text); }
 .care-asst-form input::placeholder{ color:var(--ca-muted); opacity:1; }
 .care-asst-form button{ flex:none; border:0; border-radius:12px; min-width:44px; padding:0 14px; background:var(--ca-me); color:#fff; font:inherit; font-weight:700; cursor:pointer; }
-.care-asst-form .ca-mic{ background:var(--ca-soft); color:var(--ca-chip-text); padding:0 11px; font-size:17px; }
-.care-asst-form .ca-mic.on{ background:#fde2e2; animation:caPulse 1.2s infinite; }
+.care-asst-form .ca-mic{ background:var(--ca-soft); color:var(--ca-chip-text); padding:0; width:44px; display:inline-grid; place-items:center; touch-action:none; -webkit-user-select:none; user-select:none; transition:background .15s, color .15s, transform .15s; }
+/* 🎙️ one microphone: tap = one question (soft red while listening) · slide up / hold = Talk (filled, with a ring) */
+.ca-mic-wrap{ position:relative; display:flex; flex:none; }
+.ca-mic-i{ width:21px; height:21px; display:block; }
+.care-asst-form .ca-mic:hover{ filter:brightness(.96); }
+.care-asst-form .ca-mic.on{ background:#fde2e2; color:#b42318; animation:caMicRing 1.3s infinite; }
+.care-asst-form .ca-mic.arm{ transform:translateY(-3px) scale(1.06); background:var(--ca-me); color:#fff; }
+.care-asst-form .ca-mic.talk{ background:var(--ca-me); color:#fff; animation:caTalkRing 1.6s infinite; }
+@keyframes caMicRing{ 0%{ box-shadow:0 0 0 0 rgba(220,38,38,.45);} 70%{ box-shadow:0 0 0 10px rgba(220,38,38,0);} 100%{ box-shadow:0 0 0 0 rgba(220,38,38,0);} }
+@keyframes caTalkRing{ 0%{ box-shadow:0 0 0 0 rgba(14,124,143,.5);} 70%{ box-shadow:0 0 0 12px rgba(14,124,143,0);} 100%{ box-shadow:0 0 0 0 rgba(14,124,143,0);} }
+.care-asst .ca-mic-tip{ position:absolute; bottom:calc(100% + 8px); left:0; white-space:nowrap; background:#1f2937; color:#fff !important; font-size:12.5px; font-weight:600; padding:6px 10px; border-radius:10px; box-shadow:0 4px 14px rgba(0,0,0,.2); pointer-events:none; z-index:2; }
+.care-asst .ca-mic-tip.go{ background:var(--ca-me); }
+.care-asst .ca-mic-tip[hidden]{ display:none; }
+.care-asst[dir="rtl"] .ca-mic-tip{ left:auto; right:0; }
 .care-asst[dir="rtl"] .ca-send{ transform:scaleX(-1); }
 .care-asst-foot{ flex:none; display:flex; flex-wrap:wrap; align-items:center; gap:8px; padding:0 10px 10px; }
 .care-asst-foot a{ font-size:13px; font-weight:700; text-decoration:none; color:var(--ca-chip-text); border:1px solid var(--ca-chip-line); border-radius:14px; padding:5px 10px; background:var(--ca-chip); }
@@ -102,7 +114,7 @@
     --ca-soft:#203a41; --ca-input:#1a2e35; --ca-urgent-bg:#3a1515; --ca-urgent:#ffb4b4; --ca-tag:#1f4a4c; --ca-tag-text:#c9f4f2;
     color-scheme:dark;
   }
-  .care-asst-form .ca-mic.on{ background:#5b1d1d; }
+  .care-asst-form .ca-mic.on{ background:#5b1d1d; color:#ffd5d5; }
 }
 
 /* 📱 phones and small tablets: a full-screen chat that follows the visible screen */
@@ -128,7 +140,7 @@ html.care-asst-lock, html.care-asst-lock body{ overflow:hidden !important; }
 @media (min-width:1251px){
   .nav li.nav-app{ display:list-item !important; }
   .nav li.nav-app > a{ font-size:0 !important; padding-left:6px !important; padding-right:6px !important; letter-spacing:0 !important; }
-  .nav li.nav-app > a::before{ content:"📲 App"; font-size:13px; font-weight:700; line-height:1; display:inline-block; padding:6px 10px; border-radius:999px; background:#0f766e; color:#fff; white-space:nowrap; }
+  .nav li.nav-app > a::before{ content:"App"; font-size:13px; font-weight:700; line-height:1; display:inline-block; padding:6px 10px; border-radius:999px; background:#0f766e; color:#fff; white-space:nowrap; }
   .nav li.nav-app > a:hover::before, .nav li.nav-app > a.active::before{ background:#115e59; }
 }
 
@@ -139,9 +151,9 @@ html.care-asst-lock, html.care-asst-lock body{ overflow:hidden !important; }
 /* 2026-12: the "📲 App" pill in each site language; in Urdu (right-to-left) the icon sits on the right and the
    taller Nastaliq letters get room, so nothing is clipped */
 @media (min-width:1251px){
-  html[data-lang="hi"] .nav li.nav-app > a::before{ content:"📲 ऐप"; font-size:14px; line-height:1.35; padding:5px 12px; }
-  html[data-lang="mr"] .nav li.nav-app > a::before{ content:"📲 अ‍ॅप"; font-size:14px; line-height:1.35; padding:5px 12px; }
-  html[data-lang="ur"] .nav li.nav-app > a::before{ content:"📲 ایپ"; direction:rtl; unicode-bidi:isolate; font-size:15px; line-height:1.9; padding:2px 14px 4px; }
+  html[data-lang="hi"] .nav li.nav-app > a::before{ content:"ऐप"; font-size:14px; line-height:1.35; padding:5px 12px; }
+  html[data-lang="mr"] .nav li.nav-app > a::before{ content:"अ‍ॅप"; font-size:14px; line-height:1.35; padding:5px 12px; }
+  html[data-lang="ur"] .nav li.nav-app > a::before{ content:"ایپ"; direction:rtl; unicode-bidi:isolate; font-size:15px; line-height:1.9; padding:2px 14px 4px; }
 }
 
 /* 2026-12: the "📲 App" pill must not look like the selected item — on every other page it is a light outline
@@ -151,4 +163,11 @@ html.care-asst-lock, html.care-asst-lock body{ overflow:hidden !important; }
   .nav li.nav-app > a:hover::before{ background:#e6f6f5; color:#075563; }
   .nav li.nav-app > a[aria-current="page"]::before,
   .nav li.nav-app > a.active::before{ background:#0B7285; color:#ffffff; border-color:#0B7285; }
+}
+
+/* next update: the App pill shows a DRAWN phone icon (no emoji) — teal on the light pill, white on the solid one; on the right in Urdu */
+@media (min-width:1251px){
+  .nav li.nav-app > a::before{ background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230B7285' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='6' y='2' width='12' height='20' rx='2' ry='2' /%3E %3Cpath d='M12 18h.01' /%3E%3C/svg%3E") !important; background-repeat:no-repeat !important; background-size:15px 15px !important; background-position:left 10px center !important; padding-left:30px !important; }
+  .nav li.nav-app > a[aria-current="page"]::before, .nav li.nav-app > a.active::before{ background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23ffffff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='6' y='2' width='12' height='20' rx='2' ry='2' /%3E %3Cpath d='M12 18h.01' /%3E%3C/svg%3E") !important; }
+  html[data-lang="ur"] .nav li.nav-app > a::before{ background-position:right 12px center !important; padding-left:14px !important; padding-right:34px !important; }
 }
