@@ -93,6 +93,7 @@
                     '<li><a href="' + link("treatments") + '">Treatments</a></li>' +
                     '<li><a href="products.html" data-nav="products">R&amp;D</a></li>' +
                     '<li><a href="' + link("gallery") + '">Gallery</a></li>' +
+                    '<li><a href="news.html" data-nav="news">News</a></li>' +
                     '<li class="nav-app"><a href="app.html" data-nav="app">Patient App</a></li>' +
                     '<li><a href="' + link("findus") + '">Visit Us</a></li>' +
                     '<li><a href="' + link("contact") + '">Contact</a></li>' +
@@ -198,6 +199,7 @@
                         '<li><a href="' + link("departments") + '">Departments</a></li>' +
                         '<li><a href="' + link("gallery") + '">Gallery</a></li>' +
                         '<li><a href="products.html">Research &amp; Development</a></li>' +
+                        '<li><a href="news.html">News &amp; Updates</a></li>' +
                         '<li><a href="' + link("contact") + '">Contact</a></li>' +
                     '</ul>' +
                 '</div>' +

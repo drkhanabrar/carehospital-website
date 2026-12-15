@@ -1752,3 +1752,18 @@ html[data-lang="mr"] .ai-point p{ line-height:1.85; }
     .rd-grid{ gap:22px; }
     .rd-grid > *{ flex-basis:calc((100% - 22px) / 2); }
 }
+
+/* 💡 14 Dec — "Have an idea for a tool?" bar under the enquiry box (opens suggest-tool.html) */
+.enquire-idea{
+    position:relative; z-index:2;
+    display:flex; align-items:center; gap:16px; flex-wrap:wrap;
+    margin-top:30px; padding:18px 22px; border-radius:18px;
+    background:rgba(255,255,255,.10); border:1px solid rgba(255,255,255,.22);
+    color:#fff; text-decoration:none; transition:background .25s;
+}
+.enquire-idea:hover{ background:rgba(255,255,255,.16); }
+.enquire-idea > i{ font-size:26px; color:#FFE08A; flex-shrink:0; }
+.enquire-idea > span:first-of-type{ flex:1; min-width:200px; display:grid; gap:2px; }
+.enquire-idea b{ font-size:17px; }
+.enquire-idea > span:first-of-type > span{ color:rgba(255,255,255,.85); font-size:14.5px; line-height:1.5; }
+.enquire-idea-go{ display:inline-flex; align-items:center; gap:8px; padding:10px 18px; border-radius:12px; background:#fff; color:#0B7285; font-weight:800; white-space:nowrap; }

@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Suggest a tool | CARE R&amp;D, Chikhli</title>
+
+<meta name="description"
+      content="Tell CARE Hospital's R&amp;D team about a software tool your clinic or hospital needs. Doctors, nurses, technicians and administrators welcome.">
+
+<meta name="theme-color" content="#0B7285">
+<meta name="robots" content="index, follow">
+
+<link rel="canonical" href="https://carehospital.in/suggest-tool.html">
+
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="CARE">
+<meta property="og:title" content="Suggest a tool — CARE R&amp;D">
+<meta property="og:description" content="Tell us what software would help your clinic.">
+<meta property="og:image" content="https://carehospital.in/images/logo.png">
+<meta name="twitter:card" content="summary_large_image">
+
+<link rel="icon" href="images/logo/favicon.png">
+<link rel="apple-touch-icon" href="images/logo.png">
+<link rel="manifest" href="site.webmanifest">
+
+<!-- Fonts -->
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Nastaliq+Urdu:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<!-- Icons -->
+
+<link rel="stylesheet" href="vendor/fontawesome/css/all.min.css">
+
+<!-- Styles -->
+
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/header.css">
+<link rel="stylesheet" href="css/doctors.css">
+<link rel="stylesheet" href="css/footer.css">
+<link rel="stylesheet" href="css/floating-buttons.css">
+<link rel="stylesheet" href="css/care-assistant.css">
+<link rel="stylesheet" href="css/suggest.css">
+<link rel="stylesheet" href="css/i18n.css">
+<link rel="stylesheet" href="css/animations.css">
+<link rel="stylesheet" href="css/responsive.css">
+
+<link rel="stylesheet" href="css/mobile.css">
+
+</head>
+
+<body data-page="suggest">
+
+<a class="skip-link" href="#sg-main">Skip to main content</a>
+
+<header id="header"></header>
+
+<main id="sg-main">
+
+<section class="sg-hero" aria-labelledby="sg-title">
+    <div class="container">
+        <span class="section-tag">R&amp;D</span>
+        <h1 id="sg-title">Suggest a tool</h1>
+        <p>We build software because our own clinic needed it. Tell us what would help yours — what slows you down today and what a tool should do. We read every idea and reply by email.</p>
+    </div>
+</section>
+
+<section class="sg-sec">
+    <div class="container">
+        <form class="sg-form" id="sgForm" novalidate>
+
+        <div class="sg-card">
+            <h2><span class="sg-n">1</span><span>About you</span></h2>
+            <div class="sg-grid">
+            <label class="sg-f"><span>Your name <i>*</i></span><input name="name" autocomplete="name" maxlength="80" required></label>
+            <label class="sg-f"><span>Age</span><input name="age" type="number" inputmode="numeric" min="16" max="100"></label>
+            <label class="sg-f"><span>Designation / role <i>*</i></span><input name="role" list="sgRoles" maxlength="80" required placeholder="e.g. ENT surgeon, nurse, lab technician"></label>
+            <datalist id="sgRoles"><option value="Doctor (MBBS)"><option value="Specialist doctor (MD / MS)"><option value="Surgeon"><option value="Dentist"><option value="Nurse"><option value="Lab technician"><option value="Pharmacist"><option value="Radiographer"><option value="Hospital administrator"><option value="Clinic owner"><option value="Receptionist"><option value="Medical student"><option value="Teacher / professor"><option value="Software developer"></datalist>
+            <label class="sg-f"><span>Email <i>*</i></span><input name="email" type="email" autocomplete="email" maxlength="120" required><small>We reply here.</small></label>
+            <label class="sg-f"><span>Mobile / WhatsApp</span><input name="mobile" type="tel" inputmode="tel" autocomplete="tel" maxlength="16" placeholder="optional"></label>
+            <label class="sg-f"><span>Hospital / clinic</span><input name="org" autocomplete="organization" maxlength="120" placeholder="optional"></label>
+            <label class="sg-f"><span>Town / city</span><input name="city" autocomplete="address-level2" maxlength="80" placeholder="optional"></label>
+            </div>
+        </div>
+
+        <div class="sg-card">
+            <h2><span class="sg-n">2</span><span>The tool</span></h2>
+            <div class="sg-grid">
+            <label class="sg-f sg-wide"><span>A short name for the tool <i>*</i></span><input name="tool" maxlength="120" required placeholder="e.g. Audiogram report maker, OT scheduler"></label>
+            <label class="sg-f sg-wide"><span>Why do you need it? <i>*</i></span><textarea name="why" maxlength="2000" required placeholder="What is the problem today? What takes too long, goes wrong or is missing?"></textarea></label>
+            <label class="sg-f"><span>Who will use it?</span><select name="scope"><option value="">Choose…</option><option>Just me</option><option>My clinic (1–3 people)</option><option>My hospital (many departments)</option><option>Many hospitals / a chain</option><option>Patients</option><option>Students / teaching</option></select></label>
+            <label class="sg-f"><span>How soon do you need it?</span><select name="when"><option value="">Choose…</option><option>Urgently</option><option>In the next 3 months</option><option>Some day</option></select></label>
+            <div class="sg-f sg-wide"><span>Where would it be used?</span><div class="sg-chips" id="sgAreas"><label><input type="checkbox" value="OPD">OPD</label><label><input type="checkbox" value="IPD / wards">IPD / wards</label><label><input type="checkbox" value="Operation theatre">Operation theatre</label><label><input type="checkbox" value="Laboratory">Laboratory</label><label><input type="checkbox" value="Radiology / imaging">Radiology / imaging</label><label><input type="checkbox" value="Pharmacy">Pharmacy</label><label><input type="checkbox" value="Billing / accounts">Billing / accounts</label><label><input type="checkbox" value="Reception / appointments">Reception / appointments</label><label><input type="checkbox" value="Teaching / research">Teaching / research</label><label><input type="checkbox" value="Patients at home">Patients at home</label></div></div>
+            <label class="sg-f sg-wide"><span>Describe the tool in detail <i>*</i></span><textarea class="sg-big" name="desc" maxlength="6000" required placeholder="What should it do, step by step? What goes in, what comes out (report, print, message …)? Any example you like?"></textarea></label>
+            <label class="sg-f sg-wide"><span>Things it must have</span><textarea name="must" maxlength="2000" placeholder="optional — e.g. works offline, Hindi / Marathi, prints on A5, WhatsApp, works on a phone"></textarea></label>
+            <label class="sg-f sg-wide"><span>What do you use today?</span><input name="now" maxlength="600" placeholder="optional — paper, Excel, another software …"></label>
+            </div>
+        </div>
+
+        <div class="sg-card">
+            <label class="sg-check"><input type="checkbox" name="tryEarly"><span>I would like to try an early version and tell you what works.</span></label>
+            <label class="sg-check" style="margin-top:10px"><input type="checkbox" name="noPatient" required><span><span>I have not written any patient's name or details in this form.</span> <i style="color:#D62828;font-style:normal">*</i></span></label>
+            <label class="sg-hp" aria-hidden="true">Website <input name="website" tabindex="-1" autocomplete="off"></label>
+            <div class="sg-send" style="margin-top:18px">
+                <button type="submit" class="sg-btn sg-btn-main" id="sgSend"><i class="fa-solid fa-paper-plane" aria-hidden="true"></i><span>Send my idea</span></button>
+                <a class="sg-btn sg-btn-alt" href="products.html"><span>Back to R&amp;D</span></a>
+            </div>
+            <div id="sgMsg" aria-live="polite"></div>
+        </div>
+
+        </form>
+    </div>
+</section>
+
+</main>
+
+<footer id="footer"></footer>
+
+<div class="floating-buttons"></div>
+
+<!-- ==========================================================
+     SCRIPTS
+========================================================== -->
+
+<script src="assets/i18n/dictionary.js" defer></script>
+<script src="assets/i18n/dictionary-doctors.js" defer></script>
+<script src="assets/i18n/dictionary-products.js" defer></script>
+<script src="assets/i18n/dictionary-app.js" defer></script>
+<script src="js/i18n.js" defer></script>
+
+<script src="js/site-chrome.js" defer></script>
+<script src="js/header.js" defer></script>
+
+<!-- 💡 the idea goes to the hospital's CARE server (or by email / WhatsApp if it does not answer) -->
+<script src="assets/data/patient-app.js" defer></script>
+<script src="js/suggest-tool.js" defer></script>
+
+<!-- 💬 website assistant -->
+<script src="js/urdu-dev.js" defer></script>
+<script src="js/care-assistant.js" data-server="" defer></script>
+<script src="js/care-icons.js" defer></script>
+</body>
+
+</html>

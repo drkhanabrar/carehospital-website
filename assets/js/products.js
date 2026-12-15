@@ -172,6 +172,13 @@
                 '</div>' +
 
             '</div>' +
+            /* 💡 14 Dec: an idea for a new tool → its own page with a proper form */
+            '<a class="enquire-idea" href="suggest-tool.html">' +
+                '<i class="fa-solid fa-lightbulb" aria-hidden="true"></i>' +
+                '<span><b>Have an idea for a tool?</b>' +
+                '<span>Tell us what would help your clinic — we read every idea.</span></span>' +
+                '<span class="enquire-idea-go">Suggest a tool <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span>' +
+            '</a>' +
         '</div>';
     }
 
@@ -262,7 +269,7 @@
             '<p>We build these tools because our own clinic needed them. New ' +
                'projects are added here as they become usable by other ' +
                'practices. Tell us what would help in yours.</p>' +
-            '<a class="doctor-outline" href="#enquire">Suggest a tool</a>' +
+            '<a class="doctor-outline" href="suggest-tool.html">Suggest a tool</a>' +
         '</article>';
     }
 
