@@ -34,9 +34,16 @@
    ========================================================================== */
 (function () {
     "use strict";
+    // 🧹 14 Dec (Dr Khan: "so many glitches … very bad impression"): the header and send buttons draw their own icons (ci-no) —
+    // they never depend on the page's emoji → icon conversion (which showed "◁)", "XX" and "➤➤" when the two files did not match)
+    var SPK_ON = '<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H3v6h3l5 4z" fill="currentColor"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></svg>';
+    var SPK_OFF = '<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H3v6h3l5 4z" fill="currentColor"/><path d="m16 9 6 6M22 9l-6 6"/></svg>';
+    var SVG_X = '<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg>';
+    var SVG_SEND = '<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M3.4 20.4 21 12 3.4 3.6 3.4 10.1 15 12 3.4 13.9z" fill="currentColor"/></svg>';
 
     var SCRIPT = document.currentScript || (function () { var s = document.getElementsByTagName("script"); for (var i = s.length - 1; i >= 0; i--) if (/care-assistant\.js/.test(s[i].src)) return s[i]; return null; })();
     var SERVER = ((SCRIPT && SCRIPT.getAttribute("data-server")) || window.CARE_ASSISTANT_SERVER || "").replace(/\/+$/, "");
+    var SID = "w" + Math.random().toString(36).slice(2, 10);   // 🤖 15 Dec: one chat = one conversation in CARE's review list (no personal data)
     // 🎬 3.27.0 (item 144): procedure video cards added in CARE (window.CARE_PROCEDURES, from assets/data/patient-app.js).
     // Runs NOW (before the page's DOMContentLoaded) so the video player, search and translation see the new cards like the built-in ones.
     (function () {
@@ -677,7 +684,7 @@
         return new Promise(function (resolve) {
             if (!SERVER || !window.fetch) return resolve(null);
             var done = false, timer = setTimeout(function () { if (!done) { done = true; resolve(null); } }, 10000);
-            fetch(SERVER + "/api/pt/siteai", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ question: q, talk: TALK.on || VOICE.on || VOICE.once, history: history.slice(-6), lang: LANG, context: (ctxText || []).slice(0, 6) }), credentials: "omit", mode: "cors" })
+            fetch(SERVER + "/api/pt/siteai", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ question: q, sid: SID, talk: TALK.on || VOICE.on || VOICE.once, history: history.slice(-6), lang: LANG, context: (ctxText || []).slice(0, 6) }), credentials: "omit", mode: "cors" })
                 .then(function (r) { return r.json(); })
                 .then(function (j) { if (done) return; done = true; clearTimeout(timer); resolve(j && j.ok && j.answer ? j.answer : null); })
                 .catch(function () { if (done) return; done = true; clearTimeout(timer); resolve(null); });
@@ -824,7 +831,28 @@
             BK.sex = sx; BK.step = "addr"; return { html: "<p>" + esc(B2("addr")) + "</p>", chips: [T("bSkip")], bk: true };
         }
         if (BK.step === "addr") { BK.address = skip ? "" : q.trim().slice(0, 120); BK.step = "problem"; return { html: "<p>" + esc(B2("prob")) + "</p>", chips: BK.problem ? [BK.problem, T("bSkip")] : [T("bSkip")], bk: true }; }
-        if (BK.step === "problem") { BK.problem = skip ? "" : q.trim().slice(0, 300); if (!BK.problem) { BK.step = "hist"; return { html: "<p>" + esc(B2("hist")) + "</p>", chips: [B2("none"), T("bSkip")], bk: true }; } BK.step = "since"; return { html: "<p>" + esc(B2("since")) + "</p>", chips: [T("bSkip")], bk: true }; }
+        if (BK.step === "problem") {
+            BK.problem = skip ? "" : q.trim().slice(0, 300); if (!BK.problem) { BK.step = "hist"; return { html: "<p>" + esc(B2("hist")) + "</p>", chips: [B2("none"), T("bSkip")], bk: true }; }
+            BK.step = "since";
+            var nextQ = { html: "<p>" + esc(B2("since")) + "</p>", chips: [T("bSkip")], bk: true };
+            // 🩺 15 Dec (EkaAgents 3): how soon should the doctor see this? (the hospital's 5-level check — same as WhatsApp and Care-Connect)
+            if (!SERVER) return nextQ;
+            var ctl = window.AbortController ? new AbortController() : null, tm = setTimeout(function () { if (ctl) ctl.abort(); }, 6000);
+            return fetch(SERVER + "/api/pt/siteai.triage", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ text: BK.problem, ageYears: parseFloat(BK.age) || undefined, lang: LANG, sid: SID }), credentials: "omit", mode: "cors", signal: ctl ? ctl.signal : undefined })
+                .then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; })
+                .then(function (x) {
+                    clearTimeout(tm);
+                    if (!x || !x.ok || !x.level) return nextQ;
+                    BK.urgency = x.key;
+                    var box = "<div class=\"ca-urg\" style=\"border-left:5px solid " + esc(x.color || "#0f766e") + ";padding:8px 10px;margin:4px 0 8px;background:rgba(255,255,255,.6);border-radius:8px\"><b>" + esc(x.label) + "</b><br>" + esc(x.advice) + "</div>";
+                    if (x.level === 1) { BK = null; return { html: box, chips: TA("chips").slice(0, 3), kind: "emergency" }; }
+                    // the day and time are already chosen here → instead of "I can show you today's times": reception sees the urgency
+                    var URGN = { en: "Reception will see this and may call you to come earlier.", hi: "रिसेप्शन यह देखेगा और आपको पहले आने के लिए कॉल कर सकता है।", mr: "रिसेप्शन हे पाहील आणि तुम्हाला लवकर येण्यासाठी कॉल करू शकेल.", ur: "ریسپشن یہ دیکھے گا اور آپ کو پہلے آنے کے لیے کال کر سکتا ہے۔" };
+                    if (x.level <= 3) box = box.replace(esc(x.advice), esc(URGN[LANG] || URGN.en));
+                    if (x.level <= 3 || x.level === 5) nextQ.html = box + nextQ.html;
+                    return nextQ;
+                });
+        }
         if (BK.step === "since") { BK.since = skip ? "" : q.trim().slice(0, 60); BK.step = "hist"; return { html: "<p>" + esc(B2("hist")) + "</p>", chips: [B2("none"), T("bSkip")], bk: true }; }
         if (BK.step === "hist") { BK.history = skip || none ? (none ? "None" : "") : q.trim().slice(0, 300); BK.step = "allergy"; return { html: "<p>" + esc(B2("allergy")) + "</p>", chips: [B2("none"), T("bSkip")], bk: true }; }
         if (BK.step === "allergy") { BK.allergies = skip || none ? (none ? "None" : "") : q.trim().slice(0, 200); BK.step = "meds"; return { html: "<p>" + esc(B2("meds")) + "</p>", chips: [B2("none"), T("bSkip")], bk: true }; }
@@ -984,7 +1012,7 @@
         };
         if (!(SERVER && SERVER_FEATURES.book)) return wa();
         // straight into CARE (when the hospital switched on website bookings) — WhatsApp if it does not answer
-        return fetch(SERVER + "/api/pt/siteai.book", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ name: b.name, mobile: b.mobile, dept: b.dept, doctor: b.doctor, date: b.date, time: b.time, problem: b.problem, age: b.age, sex: b.sex, intake: bkIntake(b), lang: LANG }), credentials: "omit", mode: "cors" })
+        return fetch(SERVER + "/api/pt/siteai.book", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ name: b.name, mobile: b.mobile, dept: b.dept, doctor: b.doctor, date: b.date, time: b.time, problem: b.problem, age: b.age, sex: b.sex, intake: bkIntake(b), urgency: b.urgency || "", lang: LANG }), credentials: "omit", mode: "cors" })
             .then(function (r) { return r.json(); })
             .then(function (j) { if (j && j.taken) { BK = b; BK.step = "time"; BK._srv = null; var r = askTime(); return Promise.resolve(r).then(function (x) { x.html = "<p>" + esc(j.error || "") + "</p>" + x.html; return x; }); } if (j && j.ok) return { html: "<p>" + esc(T("bDone", { d: niceDate(b.date) + " (" + ddmmyyyy(b.date) + ")", t: niceTime(b.time), doc: tr(b.doctor) })) + "</p>" + (j.ref ? "<p><small>#" + esc(j.ref) + "</small></p>" : ""), chips: [T("moreQ")], booked: true }; return wa(); })
             .catch(wa);
@@ -1049,11 +1077,12 @@
             try { if (window.speechSynthesis.paused) window.speechSynthesis.resume(); window.speechSynthesis.speak(u); } catch (e) { fin(); }
         },
         // 🔊 3.25.1: the hospital's natural voice (Azure Neerja / Swara / Gul), only when the hospital switched it on; else this device's voice
-        sayServer: function (t) {
+        sayServer: function (t, my) {
             if (!SERVER || !VOICE.srv || !window.fetch || !window.Audio) return Promise.resolve(false);
             return fetch(SERVER + "/api/pt/siteai.voice", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ text: t, lang: LANG === "hi" ? "hi-IN" : LANG === "ur" ? "ur-IN" : LANG === "mr" ? "mr-IN" : "en-IN", where: "site" }), credentials: "omit", mode: "cors" })
                 .then(function (r) { return r.ok ? r.json() : null; })
                 .then(function (j) {
+                    if (my !== undefined && my !== VOICE.turn) return true;   // 11 Dec: something newer is being said — this late clip is dropped (no two voices at once)
                     if (!j || !j.ok || !j.b64) { VOICE.srv = false; return false; }
                     return VOICE.play(j);
                 }, function () { VOICE.srv = false; return false; });
@@ -1062,8 +1091,37 @@
             if (!VOICE.on && !VOICE.once) return; VOICE.once = false;   // VOICE.once: a question asked by voice is answered aloud
             var t0 = VOICE.clean(html); if (!t0) return;
             VOICE.stop();
-            if (VOICE.srv && SERVER) { VOICE.sayServer(t0).then(function (done) { if (!done) VOICE.sayDevice(html); }); return; }
+            var my = VOICE.turn;
+            if (VOICE.srv && SERVER) { VOICE.chain(t0, my); return; }
             VOICE.sayDevice(html);
+        },
+        // ⚡ 13 Dec (Dr Khan: "Care Sathi sometimes takes a long time to talk. make it in real time"): the answer is said piece by piece —
+        // the FIRST short sentence is asked from the server alone (so it is ready in about a second) and starts at once, the next piece
+        // is made while she is speaking. A piece that is not ready in 3.5 s is said by the phone's own voice instead (no waiting).
+        chain: function (t, my) {
+            var parts = window.careSpeakParts ? window.careSpeakParts(t, LANG, 170) : [t];
+            if (parts.length && parts[0].length > 120) { var c = parts[0].search(/[,،;]\s/); if (c > 25 && c < 120) parts.splice(0, 1, parts[0].slice(0, c + 1), parts[0].slice(c + 2)); }
+            parts = parts.slice(0, 8);
+            var i = 0, usedDevice = false;
+            var get = function (txt) {
+                var done = false;
+                return new Promise(function (res) {
+                    var tm = setTimeout(function () { if (!done) { done = true; res(null); } }, 3500);
+                    talkGet(txt).then(function (j) { if (!done) { done = true; clearTimeout(tm); res(j); } });
+                });
+            };
+            var next = parts.length ? get(parts[0]) : null;
+            var step = function () {
+                if (i >= parts.length || my !== VOICE.turn) return;
+                var cur = next, txt = parts[i]; i++; next = i < parts.length ? get(parts[i]) : null;
+                cur.then(function (j) {
+                    if (my !== VOICE.turn) return;
+                    if (j && !usedDevice) { VOICE.play(j, step).then(function (ok) { if (!ok && my === VOICE.turn) { VOICE.audio = null; if (VOICE.ok) VOICE.utter(txt, step); else step(); } }); return; }
+                    // not ready in time (or the server has no voice): this piece and the rest by the phone's voice, without a pause
+                    if (VOICE.ok) { usedDevice = true; VOICE.utter(txt, function () { setTimeout(step, 60); }); } else step();
+                });
+            };
+            step();
         },
         sayDevice: function (html) {
             if (!VOICE.ok) return;
@@ -1201,10 +1259,10 @@
             '<button type="button" class="care-asst-fab" aria-label="Chat"><span class="ca-fab-ic" aria-hidden="true">💬</span><span class="ca-fab-dot" aria-hidden="true"></span></button>' +
             '<div class="ca-teaser" hidden></div>' +
             '<div class="care-asst-panel" role="dialog" aria-modal="false" hidden>' +
-            '<div class="care-asst-head"><div class="ca-avatar" aria-hidden="true">🩺</div><div class="ca-who"><b class="ca-title"></b><small class="ca-sub"><span class="ca-online"></span><span class="ca-subt"></span></small></div><button type="button" class="ca-voice" aria-label="Voice" hidden>🔈</button><button type="button" class="care-asst-x" aria-label="Close">✕</button></div>' +
+            '<div class="care-asst-head"><div class="ca-avatar" aria-hidden="true">🩺</div><div class="ca-who"><b class="ca-title"></b><small class="ca-sub"><span class="ca-online"></span><span class="ca-subt"></span></small></div><button type="button" class="ca-voice ci-no" aria-label="Voice" hidden>' + SPK_OFF + '</button><button type="button" class="care-asst-x ci-no" aria-label="Close">' + SVG_X + '</button></div>' +
             '<div class="care-asst-log" aria-live="polite"></div>' +
             '<div class="care-asst-chips"></div>' +
-            '<form class="care-asst-form"><span class="ca-mic-wrap"><button type="button" class="ca-mic ca-talk" aria-label="Speak" hidden><svg class="ca-mic-i" viewBox="0 0 24 24" aria-hidden="true"><rect x="8.5" y="2.5" width="7" height="12" rx="3.5" fill="currentColor"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3.2M8.8 21.2h6.4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button><span class="ca-mic-tip" hidden></span></span><input type="text" maxlength="500" autocomplete="off"><button type="submit" class="ca-send" aria-label="Send">➤</button></form>' +
+            '<form class="care-asst-form"><span class="ca-mic-wrap"><button type="button" class="ca-mic ca-talk" aria-label="Speak" hidden><svg class="ca-mic-i" viewBox="0 0 24 24" aria-hidden="true"><rect x="8.5" y="2.5" width="7" height="12" rx="3.5" fill="currentColor"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3.2M8.8 21.2h6.4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button><span class="ca-mic-tip" hidden></span></span><input type="text" maxlength="500" autocomplete="off"><button type="submit" class="ca-send ci-no" aria-label="Send">' + SVG_SEND + '</button></form>' +
             '<div class="care-asst-foot"><a class="ca-call" href="tel:' + PHONE + '"></a><a class="ca-wa" href="https://wa.me/' + WA + '" target="_blank" rel="noopener"></a><small class="ca-note"></small></div>' +
             "</div>";
         document.body.appendChild(root);
@@ -1212,7 +1270,7 @@
         $(".care-asst-fab", root).onclick = toggle;
         $(".care-asst-x", root).onclick = toggle;
         var vb = $(".ca-voice", root), mb = $(".ca-mic", root);
-        if (VOICE.ok) { vb.hidden = false; vb.textContent = VOICE.on ? "🔊" : "🔈"; vb.onclick = function () { VOICE.unlock(); VOICE.on = !VOICE.on; store.set("voice", VOICE.on); vb.textContent = VOICE.on ? "🔊" : "🔈"; vb.classList.toggle("on", VOICE.on); if (VOICE.on) { var last = logEl.querySelector(".ca-bot:last-of-type"); VOICE.say(last ? last.innerHTML.replace(/<div class="ca-fb">[\s\S]*$/, "") : T("hello")); } else VOICE.stop(); }; vb.classList.toggle("on", VOICE.on); }
+        if (VOICE.ok) { vb.hidden = false; vb.innerHTML = VOICE.on ? SPK_ON : SPK_OFF; vb.onclick = function () { VOICE.unlock(); VOICE.on = !VOICE.on; store.set("voice", VOICE.on); vb.innerHTML = VOICE.on ? SPK_ON : SPK_OFF; vb.classList.toggle("on", VOICE.on); if (VOICE.on) { var last = logEl.querySelector(".ca-bot:last-of-type"); VOICE.say(last ? last.innerHTML.replace(/<div class="ca-fb">[\s\S]*$/, "") : T("hello")); } else VOICE.stop(); }; vb.classList.toggle("on", VOICE.on); }
         // next update: ONE speak button (🎙️) — before there were two (🎤 ask once, 🎙️ talk); 🎙️ listens, answers aloud and listens again
         if (REC && mb) { mb.hidden = false; micWire(mb); }
         $("form", root).onsubmit = function (e) { e.preventDefault(); send(input.value); };
@@ -1250,7 +1308,7 @@
     }
     var msgId = 0;
     function add(cls, html, opts) {
-        var d = document.createElement("div"); d.className = "ca-msg " + cls; d.innerHTML = html;
+        var d = document.createElement("div"); d.className = "ca-msg " + cls; d.innerHTML = html; d.setAttribute("dir", "auto");   // 14 Dec: an English bubble in the Urdu panel reads left to right (no "?timings")
         if (opts && opts.fb) { var id = "m" + (++msgId); d.setAttribute("data-mid", id); d.insertAdjacentHTML("beforeend", '<div class="ca-fb"><button type="button" data-fb="up" aria-label="Good answer">👍</button><button type="button" data-fb="down" aria-label="Not helpful">👎</button></div>'); d._q = opts.q; d._kind = opts.kind; }
         logEl.appendChild(d); logEl.scrollTop = logEl.scrollHeight; return d;
     }
@@ -1274,11 +1332,16 @@
         if (opened && mbh && !mbh.hidden && !store.get("micHint")) { store.set("micHint", 1); setTimeout(function () { if (opened && !TALK.on && !ONE) { micTip(mbh, 0); setTimeout(function () { if (!TALK.on) micTip(mbh, -1); }, 4000); } }, 1500); }
         try { document.documentElement.classList.toggle("care-asst-lock", opened && window.innerWidth <= 600); } catch (e) { /* */ }
         if (!opened) VOICE.stop();
-        if (opened && !logEl.children.length) { LANG = siteLang(); buildKB().then(function () { var r = A.hello(); add("ca-bot", r.html); VOICE.say(r.html); setTimeout(function () { add("ca-bot ca-lang", "<p>" + esc(T("langNote")) + '</p><p class="ca-langs" translate="no" data-no-translate><button type="button" data-lang="en">English</button><button type="button" data-lang="hi">हिन्दी</button><button type="button" data-lang="mr">मराठी</button><button type="button" data-lang="ur">اردو</button></p>'); }, 700); chips(KB.popular && KB.popular.length ? KB.popular.concat([TA("chips")[4]]) : r.chips); }); }
+        if (opened && !logEl.children.length && !GREETED) { GREETED = true; LANG = siteLang(); buildKB().then(function () { if (logEl.children.length) return; var r = A.hello(); add("ca-bot", r.html); VOICE.say(r.html); setTimeout(function () { add("ca-bot ca-lang", "<p>" + esc(T("langNote")) + '</p><p class="ca-langs" translate="no" data-no-translate><button type="button" data-lang="en">English</button><button type="button" data-lang="hi">हिन्दी</button><button type="button" data-lang="mr">मराठी</button><button type="button" data-lang="ur">اردو</button></p>'); }, 700); chips(KB.popular && KB.popular.length ? KB.popular.concat([TA("chips")[4]]) : r.chips); }); }
         if (opened) setTimeout(function () { try { input.focus(); } catch (e) { /* */ } }, 50);
     }
     // the visitor chose a language in the chat: the whole website switches too (its own language menu)
+    var GREETED = false, LANG_AT = 0;
     function setLang(l) {
+        // 11 Dec (Dr Khan: "after clicking … again and again, it repeats the default msg again and again"): the same language again,
+        // or a second click within 2 s, does nothing — the welcome is said once per language
+        if (l === LANG || Date.now() - LANG_AT < 2000) { try { input.focus(); } catch (e) { /* */ } return; }
+        LANG_AT = Date.now();
         try { if (window.CARE && window.CARE.i18n && window.CARE.i18n.set) window.CARE.i18n.set(l); } catch (e) { /* */ }
         LANG = l; paintText();
         var r = A.hello(); add("ca-bot", r.html); VOICE.say(r.html); chips(r.chips);
