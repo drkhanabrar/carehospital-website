@@ -1,13 +1,13 @@
-CARE website — files changed for 3.32.0 (since 3.31.0)
+CARE website — files changed for 3.33.0 (since 3.32.0)
 
 Copy these files over the same paths in your website (or use CARE → Settings → 🌐 Website → Publish).
 
-New pages: news.html (News & Updates), suggest-tool.html (Suggest a tool).
-Changed: index.html, sitemap.xml, js/site-chrome.js (News link in the menu and footer),
-js/care-assistant.js + css/care-assistant.css (Care Saathi: no repeated welcome, one voice at a time,
-real-time voice, drawn icons, urgency check before booking), assets/js/products.js + css/products.css
-("Have an idea for a tool?"), assets/i18n/dictionary.js (Hindi / Marathi / Urdu words),
-css/news.css, js/news.js, assets/data/news.js, css/suggest.css, js/suggest-tool.js.
-downloads/: Care-Connect 3.32.0 for Android and iPhone.
+Changed:
+ js/i18n.js           — the Care Saathi button no longer shows 2–3 chat icons after changing the language
+                        (every drawn icon on every page stays single); icon buttons still get Hindi / Marathi / Urdu words.
+ js/care-assistant.js — Saathi button icon marked "do not translate".
+ js/news.js           — News page shows each post in the visitor's language (English / हिंदी / मराठी / اردو)
+                        with "Translated automatically · Show original"; Urdu right-to-left, links readable.
+downloads/: Care-Connect 3.33.0 for Android and iPhone.
 
-After this upload, CARE keeps assets/data/news.js and the news pictures up to date by itself.
+The translations themselves are made by CARE when a news post is posted (it updates assets/data/news.js by itself).

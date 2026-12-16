@@ -1256,7 +1256,7 @@
         root = document.createElement("div");
         root.className = "care-asst";
         root.innerHTML =
-            '<button type="button" class="care-asst-fab" aria-label="Chat"><span class="ca-fab-ic" aria-hidden="true">💬</span><span class="ca-fab-dot" aria-hidden="true"></span></button>' +
+            '<button type="button" class="care-asst-fab" aria-label="Chat"><span class="ca-fab-ic" aria-hidden="true" translate="no" data-no-translate>💬</span><span class="ca-fab-dot" aria-hidden="true"></span></button>' +
             '<div class="ca-teaser" hidden></div>' +
             '<div class="care-asst-panel" role="dialog" aria-modal="false" hidden>' +
             '<div class="care-asst-head"><div class="ca-avatar" aria-hidden="true">🩺</div><div class="ca-who"><b class="ca-title"></b><small class="ca-sub"><span class="ca-online"></span><span class="ca-subt"></span></small></div><button type="button" class="ca-voice ci-no" aria-label="Voice" hidden>' + SPK_OFF + '</button><button type="button" class="care-asst-x ci-no" aria-label="Close">' + SVG_X + '</button></div>' +

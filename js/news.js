@@ -13,7 +13,9 @@
 
     function esc(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
     // links in the text become links (only https / http; everything else stays text)
-    function linkify(t) { return esc(t).replace(/(https?:\/\/[^\s<]+[^\s<.,;:!?)\]"'])/g, function (u) { return '<a href="' + u + '" target="_blank" rel="noopener nofollow">' + u + "</a>"; }); }
+    function linkify(t) { return esc(t).replace(/(https?:\/\/[^\s<]+[^\s<.,;:!?)\]"'])/g, function (u) { return '<a href="' + u + '" target="_blank" rel="noopener nofollow" dir="ltr" style="unicode-bidi:isolate;word-break:break-all">' + u + "</a>"; }); }
+    // each line in its own direction (an English source line stays left-to-right inside an Urdu post)
+    function lines(t) { return String(t || "").split("\n").map(function (l) { return l.trim() ? '<span dir="auto" style="display:block">' + linkify(l) + "</span>" : "<br>"; }).join(""); }
     function lang() { return document.documentElement.getAttribute("lang") || "en"; }
     function day(ms) {
         var loc = { hi: "hi-IN", mr: "mr-IN", ur: "ur-IN" }[lang()] || "en-IN";
@@ -23,20 +25,35 @@
         if (!/^images\/news\/care-news-[a-z0-9-]+\.jpg$/.test(rel)) return "";
         return fromLive && SERVER ? SERVER + "/api/pt/news.img?f=" + encodeURIComponent(rel) : rel;
     }
+    // 🌐 15 Dec: each post in the visitor's language (CARE translates it into English / हिंदी / मराठी / اردو); "Show original" any time
+    var ORIG = {}, LN = { en: "English", hi: "हिंदी", mr: "मराठी", ur: "اردو" };
+    var TRW = { en: ["Translated automatically", "Show original"], hi: ["अपने आप अनुवादित", "मूल देखें"], mr: ["आपोआप भाषांतरित", "मूळ पाहा"], ur: ["خودکار ترجمہ", "اصل دیکھیں"] };
+    function trw(i) { return (TRW[lang()] || TRW.en)[i]; }
+    (function () { if (document.getElementById("nw-tr-css")) return; var st = document.createElement("style"); st.id = "nw-tr-css";
+        st.textContent = ".nw-tr{margin:-4px 0 8px;font-size:.82rem;color:#64748b;display:flex;align-items:center;gap:6px;flex-wrap:wrap}.nw-link{background:none;border:0;padding:0;color:#0f766e;font:inherit;font-weight:600;cursor:pointer;text-decoration:underline;text-underline-offset:2px;display:inline-flex;align-items:center;gap:5px}";
+        document.head.appendChild(st); })();
+    function view(x) {
+        var L = lang(), t = x.tr && x.tr[L];
+        if (t && t.title && L !== x.lang && !ORIG[x.id]) return { title: t.title, text: t.text || "", tr: true };
+        return { title: x.title, text: x.text || "", tr: false, could: !!(t && t.title && L !== x.lang) };
+    }
     function card(x) {
+        var v = view(x);
         var pics = (x.pics || []).map(function (r) { return picUrl(r, x._live); }).filter(Boolean).slice(0, 6);
-        var n = pics.length, long = String(x.text || "").length > 520 || String(x.text || "").split("\n").length > 8;
+        var n = pics.length, long = String(v.text).length > 520 || String(v.text).split("\n").length > 8;
         var url = location.origin + location.pathname + "#" + encodeURIComponent(x.id);
         return '<article class="nw-card" id="' + esc(x.id) + '">' +
             (n ? '<div class="nw-pics n' + n + '">' + pics.map(function (p, i) { return '<button type="button" data-pic="' + i + '" aria-label="Open the picture"><img src="' + esc(p) + '" alt="" loading="lazy" decoding="async"></button>'; }).join("") + "</div>" : "") +
             '<div class="nw-body">' +
                 '<div class="nw-meta"><span><i class="fa-regular fa-calendar" aria-hidden="true"></i> <span data-no-translate translate="no">' + esc(day(x.at)) + "</span></span>" + (x.pinned ? '<span class="nw-pin"><i class="fa-solid fa-thumbtack" aria-hidden="true"></i> <span>Important</span></span>' : "") + "</div>" +
-                '<h2 dir="auto" data-no-translate translate="no">' + esc(x.title) + "</h2>" +
-                (x.text ? '<div class="nw-text' + (long ? " nw-clamp" : "") + '" dir="auto" data-no-translate translate="no">' + linkify(x.text) + "</div>" : "") +
+                '<h2 dir="auto" data-no-translate translate="no">' + esc(v.title) + "</h2>" +
+                (v.tr ? '<p class="nw-tr" data-no-translate translate="no"><i class="fa-solid fa-language" aria-hidden="true"></i> <span>' + esc(trw(0)) + '</span> · <button type="button" class="nw-link" data-orig><span>' + esc(trw(1)) + "</span></button></p>"
+                      : v.could ? '<p class="nw-tr" data-no-translate translate="no"><button type="button" class="nw-link" data-orig><i class="fa-solid fa-language" aria-hidden="true"></i> <span data-no-translate translate="no">' + esc(LN[lang()] || "") + "</span></button></p>" : "") +
+                (v.text ? '<div class="nw-text' + (long ? " nw-clamp" : "") + '" dir="auto" data-no-translate translate="no">' + lines(v.text) + "</div>" : "") +
                 '<div class="nw-act">' +
                     (long ? '<button type="button" class="nw-btn" data-more><span>Read more</span></button>' : "") +
                     (x.link ? '<a class="nw-btn" href="' + esc(x.link) + '" target="_blank" rel="noopener"><i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i><span>Open the link</span></a>' : "") +
-                    '<a class="nw-btn nw-wa" href="https://wa.me/?text=' + encodeURIComponent(x.title + "\n" + url) + '" target="_blank" rel="noopener"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i><span>Share</span></a>' +
+                    '<a class="nw-btn nw-wa" href="https://wa.me/?text=' + encodeURIComponent(v.title + "\n" + url) + '" target="_blank" rel="noopener"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i><span>Share</span></a>' +
                 "</div>" +
             "</div></article>";
     }
@@ -51,7 +68,8 @@
     }
     box.addEventListener("click", function (e) {
         var t = e.target.closest ? e.target : null; if (!t) return;
-        var more = t.closest("[data-more]"), older = t.closest("[data-older]"), pic = t.closest("[data-pic]");
+        var more = t.closest("[data-more]"), older = t.closest("[data-older]"), pic = t.closest("[data-pic]"), orig = t.closest("[data-orig]");
+        if (orig) { var id = orig.closest(".nw-card").id; ORIG[id] = !ORIG[id]; paint(); return; }
         if (more) { var tx = more.closest(".nw-card").querySelector(".nw-text"); var open = tx.classList.toggle("nw-clamp"); more.querySelector("span").textContent = open ? "Read more" : "Show less"; }
         else if (older) { shown += PAGE; paint(); }
         else if (pic) { var imgs = [].map.call(pic.closest(".nw-pics").querySelectorAll("img"), function (i) { return i.src; }); viewer(imgs, +pic.getAttribute("data-pic")); }

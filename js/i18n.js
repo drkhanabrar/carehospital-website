@@ -110,6 +110,21 @@
        APPLY TO A SINGLE TEXT NODE
     ====================================================================== */
 
+    /* 15 Dec 2026 (Dr Khan: "after changing language the Care Saathi icon behaves weirdly" — 3 chat icons):
+       js/care-icons.js swaps a leading emoji (💬 …) for a drawn icon and keeps the emoji in a hidden <span class="ci-t">.
+       If this translator had remembered the text WITH the emoji, every language change wrote the emoji back and the
+       icon script drew one more icon (1 → 2 → 3 …). Now: text that is only emoji / symbols is never touched, and when
+       the icon script has taken the leading emoji, the emoji is never written back. */
+    var EMOJI_LEAD;
+    try { EMOJI_LEAD = new RegExp("^(\\s*)(?:[\\p{Extended_Pictographic}\\u2190-\\u21ff\\u2700-\\u27bf\\u2600-\\u26ff\\u2b00-\\u2bff]\\ufe0f?|\\u200d)+", "u"); }
+    catch (e) { EMOJI_LEAD = /^(\s*)(?:[\ud83c-\ud83e][\udc00-\udfff]|[\u2190-\u21ff\u2600-\u27bf\u2b00-\u2bff]\ufe0f?|\u200d)+/; }   // older browsers
+    var HAS_WORD;
+    try { HAS_WORD = new RegExp("[\\p{L}\\p{N}]", "u"); } catch (e) { HAS_WORD = /[A-Za-z0-9\u00c0-\u024f\u0600-\u06ff\u0900-\u097f]/; }
+    function iconTookEmoji(node) {
+        var p = node.previousSibling;
+        return !!(p && p.nodeType === 1 && p.classList && p.classList.contains("ci-t"));
+    }
+
     function applyText(node, lang) {
 
         var original = textCache.get(node);
@@ -119,21 +134,26 @@
                English source of truth. */
             original = node.nodeValue;
             if (!normalise(original)) return;      // whitespace only
+            if (!HAS_WORD.test(original)) return;  // only emoji / symbols — nothing to translate (never written back)
             textCache.set(node, original);
         }
+        if (!HAS_WORD.test(original)) return;
 
         var hit = lookup(original, lang);
+        var next;
 
         /* Preserve the node's original leading/trailing whitespace so inline
            layout (e.g. "Emergency :" followed by a link) doesn't collapse. */
         if (hit === null) {
-            if (node.nodeValue !== original) node.nodeValue = original;
-            return;
+            next = original;
+        } else {
+            var lead = (original.match(/^\s*/) || [""])[0];
+            var tail = (original.match(/\s*$/) || [""])[0];
+            next = lead + hit + tail;
         }
 
-        var lead = (original.match(/^\s*/) || [""])[0];
-        var tail = (original.match(/\s*$/) || [""])[0];
-        var next = lead + hit + tail;
+        /* the drawn icon already shows the emoji → write the words only */
+        if (iconTookEmoji(node)) next = next.replace(EMOJI_LEAD, "$1");
 
         if (node.nodeValue !== next) node.nodeValue = next;
     }
