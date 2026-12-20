@@ -772,9 +772,13 @@
         var direct = SERVER && SERVER_FEATURES.book;
         return { html: "<p><b>" + esc(T("bSummary")) + "</b></p><table class=\"ca-sum\">" + rows.map(function (r) { return "<tr><td>" + esc(r[0]) + "</td><td><b>" + esc(r[1]) + "</b></td></tr>"; }).join("") + "</table>", chips: [direct ? T("bBook") : T("bSend"), T("bEdit"), T("bCancel")], bk: true };
     }
+    // 18 Dec (Dr Khan: "after pressing बुकिंग पक्की करें / बदलें / रद्द करें it only repeats the message"): a tapped button arrives
+    // without its ✅ / ✏️, and a Hindi tap could be read as Marathi — so a button matches its words in ANY language, with or without the symbol
+    function bareBtn(x) { return String(x || "").replace(/^[^\w\u0900-\u097F\u0600-\u06FF]+/, "").replace(/\s+/g, " ").trim().toLowerCase(); }
+    function isBtn(n, key) { var b = bareBtn(n); for (var l in W) { if (W[l] && W[l][key] != null && bareBtn(W[l][key]) === b) return true; } return false; }
     function bookingStep(q) {
         var n = q.toLowerCase().trim();
-        if (n === String(T("bCancel")).toLowerCase() || /^(cancel|stop|रद्द|منسوخ|nahi|नहीं)$/.test(n)) { BK = null; return { html: "<p>" + esc(T("thanks")) + "</p>", chips: TA("chips").slice(0, 4) }; }
+        if (isBtn(n, "bCancel") || n === String(T("bCancel")).toLowerCase() || /^(cancel|stop|रद्द|منسوخ|nahi|नहीं)$/.test(n)) { BK = null; return { html: "<p>" + esc(T("thanks")) + "</p>", chips: TA("chips").slice(0, 4) }; }
         if (BK.step === "dept") {
             var list = deptList(), hit = list.filter(function (t) { return tr(t).toLowerCase() === n || t.toLowerCase() === n; })[0];
             if (!hit) { var nn = norm(q); hit = list.filter(function (t) { var tt = t.toLowerCase(); return /ent|ear|nose|throat|hearing/.test(nn) && /ent/.test(tt) || /pregnan|matern|delivery/.test(nn) && /matern/.test(tt) || /gyn|period|infert/.test(nn) && /gyn/.test(tt) || /skin|hair|hijama|unani/.test(nn) && /skin/.test(tt) || /general|fever|bukhar|बुखार/.test(nn) && /general/.test(tt); })[0]; }
@@ -818,7 +822,7 @@
             return { html: "<p>" + esc(B2("age")) + "</p>", bk: true };
         }
         // 🗂️ next update: the front-desk intake — ready on the doctor's pad on the visit day
-        var skip = n === String(T("bSkip")).toLowerCase(), none = n === String(B2("none")).toLowerCase() || /^(none|no|nil|nothing|kuch nahi|कुछ नहीं|नहीं|काही नाही|नाही|کچھ نہیں|نہیں)$/.test(n);
+        var skip = isBtn(n, "bSkip") || n === String(T("bSkip")).toLowerCase(), none = n === String(B2("none")).toLowerCase() || /^(none|no|nil|nothing|kuch nahi|कुछ नहीं|नहीं|काही नाही|नाही|کچھ نہیں|نہیں)$/.test(n);
         if (BK.step === "age") {
             var ag = (q.match(/\d{1,3}/) || [])[0];
             if (ag == null || +ag > 120) return { html: "<p>" + esc(B2("badAge")) + "</p>", bk: true };
@@ -858,8 +862,8 @@
         if (BK.step === "allergy") { BK.allergies = skip || none ? (none ? "None" : "") : q.trim().slice(0, 200); BK.step = "meds"; return { html: "<p>" + esc(B2("meds")) + "</p>", chips: [B2("none"), T("bSkip")], bk: true }; }
         if (BK.step === "meds") { BK.meds = skip || none ? (none ? "None" : "") : q.trim().slice(0, 300); return summary(); }
         if (BK.step === "confirm") {
-            if (n === String(T("bEdit")).toLowerCase()) { BK.step = "dept"; return { html: "<p>" + esc(T("bStart")) + "</p>", chips: deptList().map(tr), bk: true }; }
-            if (n === String(T("bSend")).toLowerCase() || n === String(T("bBook")).toLowerCase() || /^(yes|ok|haan|हाँ|हां|جی|ہاں|confirm)/.test(n)) return finishBooking();
+            if (isBtn(n, "bEdit") || n === String(T("bEdit")).toLowerCase()) { BK.step = "dept"; return { html: "<p>" + esc(T("bStart")) + "</p>", chips: deptList().map(tr), bk: true }; }
+            if (isBtn(n, "bSend") || isBtn(n, "bBook") || n === String(T("bSend")).toLowerCase() || n === String(T("bBook")).toLowerCase() || /^(yes|ok|haan|हाँ|हां|جی|ہاں|confirm)/.test(n)) return finishBooking();
             return summary();
         }
         return null;
@@ -1369,7 +1373,7 @@
         if (!q || busy) return;
         input.value = ""; busy = true;
         add("ca-me", esc(label || q));
-        LANG = detectLang(q);
+        if (!label || !BK) LANG = detectLang(q);   // a tapped booking button keeps the panel's language (its words could look Marathi)
         var dots = typing();
         buildKB().then(function () { return answer(q); }).then(function (r) {
             var delay = Math.min(1400, 350 + String(r.html || "").replace(/<[^>]+>/g, "").length * 4);   // a short "typing…" like a person
