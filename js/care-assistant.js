@@ -99,6 +99,10 @@
     function refreshServer() { if (!SERVER && window.CARE_ASSISTANT_SERVER) SERVER = String(window.CARE_ASSISTANT_SERVER).replace(/\/+$/, ""); }
     var BASE = SCRIPT && SCRIPT.src ? SCRIPT.src.replace(/js\/care-assistant\.js.*$/, "") : "";
     var PHONE = "+919370111449", PHONE_SHOW = "+91 93701 11449", WA = "919370111449";
+    // the hospital's official pages (21 Dec 2026) — Care Saathi gives them when asked, and with the contact details
+    var SOCIAL = [["Instagram", "@carehospital_in", "https://www.instagram.com/carehospital_in/"], ["Facebook", "facebook.com/carehospital.in", "https://www.facebook.com/carehospital.in/"], ["YouTube", "@CareHospital_in", "https://www.youtube.com/@CareHospital_in"], ["Website", "carehospital.in", "https://carehospital.in/"]];
+    var FOLLOW = { en: "Follow us:", hi: "हमें फ़ॉलो करें:", mr: "आम्हाला फॉलो करा:", ur: "ہمیں فالو کریں:" };
+    function socialHtml() { return "<p><b>" + esc(FOLLOW[LANG] || FOLLOW.en) + "</b></p><p>" + SOCIAL.map(function (x) { return '<a href="' + x[2] + '" target="_blank" rel="noopener" dir="ltr">' + esc(x[0]) + " — " + esc(x[1]) + "</a>"; }).join("<br>") + "</p>"; }
     var NAME = { en: "CARE Help Desk", hi: "CARE हेल्प डेस्क", mr: "CARE हेल्प डेस्क", ur: "CARE ہیلپ ڈیسک" };   // next update: a standard, hospital-grade name (CARE → Settings → 🤖 AI assistants can change it)
 
     // ------------------------------------------------------------------ small helpers
@@ -457,6 +461,7 @@
         if (/\b(facility|facilities)\b/.test(n) && !specific) return { k: "facil" };
         if (/\btiming|sunday|open|close\b/.test(n)) return { k: "hours" };
         if (/\baddress|direction|reach|map|chikhli|located|location\b/.test(n) || /\bwhere\b/.test(n) && !d) return { k: "address" };
+        if (/\b(instagram|insta|facebook|fb|youtube|social|follow|channel|reels?)\b/.test(n) || /इंस्टा|इन्स्टा|फेसबुक|फ़ेसबुक|यूट्यूब|युट्यूब|फॉलो|انسٹا|فیس بک|یوٹیوب|فالو/.test(String(q || ""))) return { k: "social" };
         if (/\bcontact|whatsapp|email|mobile\b/.test(n)) return { k: "contact" };
         if (/\b(fee|fees|price|prices|cost|costs|rate|rates|charge|charges)\b/.test(n)) return { k: "fees" };
         if (/\bwhy\b.*\b(care|choose)|\bbest\b/.test(n)) return { k: "why" };
@@ -516,7 +521,8 @@
         },
         hours: function () { return { html: "<p><b>" + esc(T("hoursIntro")) + "</b></p>" + ul(KB.hours.map(function (h) { return esc(tr(h[0])) + ": <b>" + esc(tr(h[1])) + "</b>"; })), chips: [T("yesBook")] }; },
         address: function () { return { html: "<p><b>" + esc(T("addrIntro")) + "</b> " + esc(tr(KB.address)) + '</p><p><a class="ca-btn" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&destination=20.3496273%2C76.2549318">' + esc(T("mapOpen")) + "</a></p>" }; },
-        contact: function () { return { html: "<p><b>" + esc(T("contactIntro")) + '</b> <a href="tel:' + PHONE + '">' + PHONE_SHOW + "</a></p>" + (KB.emails.length ? "<p><b>" + esc(T("emailIntro")) + "</b> " + KB.emails.map(function (e) { return '<a href="mailto:' + esc(e) + '">' + esc(e) + "</a>"; }).join(", ") + "</p>" : "") }; },
+        contact: function () { return { html: "<p><b>" + esc(T("contactIntro")) + '</b> <a href="tel:' + PHONE + '">' + PHONE_SHOW + "</a></p>" + (KB.emails.length ? "<p><b>" + esc(T("emailIntro")) + "</b> " + KB.emails.map(function (e) { return '<a href="mailto:' + esc(e) + '">' + esc(e) + "</a>"; }).join(", ") + "</p>" : "") + socialHtml() }; },
+        social: function () { return { html: socialHtml(), kind: "social" }; },
         fees: function () { return { html: "<p>" + esc(T("fees")) + "</p>", chips: [T("yesBook")] }; },
         faq: function (it) { var f = it.faq; return { html: "<p><b>" + esc(tr(f.q)) + "</b></p><p>" + esc(tr(f.a)) + "</p>" + (f.doc ? "<p><small>— " + docLink(f.doc) + "</small></p>" : "") }; },
         app: function () {

@@ -8,7 +8,7 @@
     var box = document.getElementById("nw-list");
     if (!box) return;
     var SERVER = String(window.CARE_ASSISTANT_SERVER || "").replace(/\/+$/, "");
-    var FB = "https://www.facebook.com/carehospital.in";
+    var FB = "https://www.facebook.com/carehospital.in/", IG = "https://www.instagram.com/carehospital_in/", YT = "https://www.youtube.com/@CareHospital_in";
     var PAGE = 20, shown = PAGE, items = [], live = false;
 
     function esc(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
@@ -59,7 +59,7 @@
     }
     function paint() {
         if (!items.length) {
-            box.innerHTML = '<div class="nw-empty"><p><span>No news yet.</span> <span>Follow us on Facebook for updates.</span></p><p><a href="' + FB + '" target="_blank" rel="noopener"><i class="fa-brands fa-facebook" aria-hidden="true"></i> <span>CARE on Facebook</span></a></p></div>';
+            box.innerHTML = '<div class="nw-empty"><p><span>No news yet.</span> <span>Follow us for updates.</span></p><p class="nw-follow"><a href="' + FB + '" target="_blank" rel="noopener"><i class="fa-brands fa-facebook" aria-hidden="true"></i> <span>Facebook</span></a> &nbsp; <a href="' + IG + '" target="_blank" rel="noopener"><i class="fa-brands fa-instagram" aria-hidden="true"></i> <span>Instagram</span></a> &nbsp; <a href="' + YT + '" target="_blank" rel="noopener"><i class="fa-brands fa-youtube" aria-hidden="true"></i> <span>YouTube</span></a></p></div>';
             return;
         }
         box.innerHTML = items.slice(0, shown).map(card).join("") + (items.length > shown ? '<div class="nw-more"><button type="button" class="nw-btn" data-older><span>Show older news</span></button></div>' : "");

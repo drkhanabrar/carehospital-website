@@ -30,21 +30,20 @@
     var EMAIL_ALT = "dr.khanabrar@gmail.com";
 
     /* --------------------------------------------------------------------
-       SOCIAL LINKS — PLACEHOLDERS
-       Replace the "#" values with the real page URLs when the accounts are
-       live. A link left as "#" is rendered but marked so it is obvious it
-       is not yet wired up; set `enabled:false` to hide one entirely.
+       SOCIAL LINKS — the hospital's official pages (21 Dec 2026)
+       Instagram @carehospital_in · Facebook carehospital.in · YouTube @CareHospital_in
+       Set `enabled:false` to hide one.
        -------------------------------------------------------------------- */
 
     var SOCIAL = [
         { key: "facebook",  icon: "fab fa-facebook-f",  label: "Facebook",
-          url: "https://www.facebook.com/carehospital.in", enabled: true  },
+          url: "https://www.facebook.com/carehospital.in/", enabled: true  },
 
         { key: "instagram", icon: "fab fa-instagram",   label: "Instagram",
-          url: "#", enabled: true  },          /* TODO: paste Instagram URL */
+          url: "https://www.instagram.com/carehospital_in/", enabled: true  },
 
         { key: "youtube",   icon: "fab fa-youtube",     label: "YouTube",
-          url: "#", enabled: true  },          /* TODO: paste YouTube URL   */
+          url: "https://www.youtube.com/@CareHospital_in", enabled: true  },
 
         { key: "linkedin",  icon: "fab fa-linkedin-in", label: "LinkedIn",
           url: "#", enabled: false }           /* hidden until it exists    */
