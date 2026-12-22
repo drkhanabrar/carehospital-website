@@ -58,6 +58,51 @@ var CARE_SAY = {
 };
 // words in capitals that are said as a word, not letter by letter
 var CARE_WORDS = { AM: 2, PM: 2, CARE: 1, OK: 1, COVID: 1, NOVA: 1, LASIK: 1, AIIMS: 1, NEET: 1, PIN: 1, OTP: 0, SMS: 0, WHO: 0, AIDS: 1, UNICEF: 1, ICU: 0, NICU: 1, PICU: 1, LED: 0 };
+/* 🔢 22 Dec (Dr Khan: "count numbers, money should not be spoken like phone numbers — 100 should be hundred, not one zero zero"):
+   amounts and counts are written out as WORDS before any voice reads them (Indian style: हज़ार, लाख, करोड़ / thousand, lakh, crore),
+   so every voice — also the offline and PC voices — says them like a person. Phone numbers, long ID numbers and numbers that
+   start with 0 stay digit by digit. Hindi, Marathi and English (Urdu voices already read numbers well). */
+var NUM_W = {
+  hi: { u: 'शून्य एक दो तीन चार पाँच छह सात आठ नौ दस ग्यारह बारह तेरह चौदह पंद्रह सोलह सत्रह अठारह उन्नीस बीस इक्कीस बाईस तेईस चौबीस पच्चीस छब्बीस सत्ताईस अट्ठाईस उनतीस तीस इकतीस बत्तीस तैंतीस चौंतीस पैंतीस छत्तीस सैंतीस अड़तीस उनतालीस चालीस इकतालीस बयालीस तैंतालीस चवालीस पैंतालीस छियालीस सैंतालीस अड़तालीस उनचास पचास इक्यावन बावन तिरपन चौवन पचपन छप्पन सत्तावन अट्ठावन उनसठ साठ इकसठ बासठ तिरसठ चौंसठ पैंसठ छियासठ सड़सठ अड़सठ उनहत्तर सत्तर इकहत्तर बहत्तर तिहत्तर चौहत्तर पचहत्तर छिहत्तर सतहत्तर अठहत्तर उन्यासी अस्सी इक्यासी बयासी तिरासी चौरासी पचासी छियासी सत्तासी अट्ठासी नवासी नब्बे इक्यानवे बानवे तिरानवे चौरानवे पंचानवे छियानवे सत्तानवे अट्ठानवे निन्यानवे'.split(' '),
+    h: function (n, w) { return (n === 1 ? 'एक' : w[n]) + ' सौ'; }, k: 'हज़ार', l: 'लाख', c: 'करोड़', pt: 'पॉइंट', pc: 'प्रतिशत', z: 'ज़ीरो' },
+  mr: { u: 'शून्य एक दोन तीन चार पाच सहा सात आठ नऊ दहा अकरा बारा तेरा चौदा पंधरा सोळा सतरा अठरा एकोणीस वीस एकवीस बावीस तेवीस चोवीस पंचवीस सव्वीस सत्तावीस अठ्ठावीस एकोणतीस तीस एकतीस बत्तीस तेहतीस चौतीस पस्तीस छत्तीस सदतीस अडतीस एकोणचाळीस चाळीस एक्केचाळीस बेचाळीस त्रेचाळीस चव्वेचाळीस पंचेचाळीस सेहेचाळीस सत्तेचाळीस अठ्ठेचाळीस एकोणपन्नास पन्नास एक्कावन्न बावन्न त्रेपन्न चोपन्न पंचावन्न छप्पन्न सत्तावन्न अठ्ठावन्न एकोणसाठ साठ एकसष्ट बासष्ट त्रेसष्ट चौसष्ट पासष्ट सहासष्ट सदुसष्ट अडुसष्ट एकोणसत्तर सत्तर एकाहत्तर बाहत्तर त्र्याहत्तर चौऱ्याहत्तर पंच्याहत्तर शहात्तर सत्त्याहत्तर अठ्ठ्याहत्तर एकोणऐंशी ऐंशी एक्याऐंशी ब्याऐंशी त्र्याऐंशी चौऱ्याऐंशी पंच्याऐंशी शहाऐंशी सत्त्याऐंशी अठ्ठ्याऐंशी एकोणनव्वद नव्वद एक्याण्णव ब्याण्णव त्र्याण्णव चौऱ्याण्णव पंच्याण्णव शहाण्णव सत्त्याण्णव अठ्ठ्याण्णव नव्व्याण्णव'.split(' '),
+    h: function (n, w) { return n === 1 ? 'शंभर' : w[n] + 'शे'; }, k: 'हजार', l: 'लाख', c: 'कोटी', pt: 'पॉइंट', pc: 'टक्के' },
+  en: { u: (function () { var o = 'zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen seventeen eighteen nineteen'.split(' '), T = ['', '', 'twenty', 'thirty', 'forty', 'fifty', 'sixty', 'seventy', 'eighty', 'ninety']; for (var i = 20; i < 100; i++) o[i] = T[Math.floor(i / 10)] + (i % 10 ? '-' + o[i % 10] : ''); return o; })(),
+    h: function (n, w) { return w[n] + ' hundred'; }, k: 'thousand', l: 'lakh', c: 'crore', pt: 'point', pc: 'percent', and: ' and ' }
+};
+function careNumWords(n, L) {
+  var W = NUM_W[L] || NUM_W.en, w = W.u, out = [];
+  n = Math.floor(+n); if (!isFinite(n) || n < 0) return String(n);
+  if (n < 100) return w[n];
+  var c = Math.floor(n / 10000000); n %= 10000000;
+  var l = Math.floor(n / 100000); n %= 100000;
+  var k = Math.floor(n / 1000); n %= 1000;
+  var h = Math.floor(n / 100), r = n % 100;
+  if (c) out.push(careNumWords(c, L) + ' ' + W.c);
+  if (l) out.push(w[l] + ' ' + W.l);
+  if (k) out.push(w[k] + ' ' + W.k);
+  if (h) out.push(W.h(h, w));
+  if (r) out.push((W.and && out.length ? 'and ' : '') + w[r]);
+  return out.join(' ');
+}
+function careSayNumbers(t, L) {
+  if (!NUM_W[L]) return t;
+  var W = NUM_W[L];
+  var digitWise = function (d) { return d.split('').map(function (x) { return x === '0' && W.z ? W.z : W.u[+x]; }).join(' '); };
+  t = t.replace(/(\d)\s*%/g, '$1 ' + W.pc);
+  // 1,25,000 / 125,000 → 125000 (only real thousand-groups)
+  t = t.replace(/\b\d{1,3}(?:,\d{2})*,\d{3}\b/g, function (m) { return m.replace(/,/g, ''); });
+  // (no look-behind: old phones) — a number not glued to letters or other digits
+  return t.replace(/(^|[^\d.,A-Za-z\u0900-\u097f])(\d+)(?:\.(\d+))?(?![\d])/g, function (m, pre, a, dec) {
+    var s;
+    if (a.length > 1 && a.charAt(0) === '0') s = digitWise(a);          // 007, 0712… → digit by digit
+    else if (a.length > 9) s = digitWise(a);                              // IDs, phone numbers
+    else if (a === '0' && W.z) s = W.z;                                    // (Hindi) 0 → ज़ीरो, as people say it
+    else s = careNumWords(+a, L);
+    if (dec) s += ' ' + W.pt + ' ' + digitWise(dec);
+    return pre + s;
+  });
+}
 function careSpeakText(text, lang) {
   var L = String(lang || 'en').slice(0, 2).toLowerCase(); if (!CARE_SAY[L]) L = 'en';
   var W = CARE_SAY[L], LT = CARE_LETTERS[L === 'mr' ? 'hi' : L];
@@ -85,12 +130,13 @@ function careSpeakText(text, lang) {
   t = t.replace(/\b([01]?\d|2[0-3]):([0-5]\d)(?:\s*(AM|PM|am|pm)\b)?/g, function (m, h, mm, ap) {
     var H = +h, h12 = H % 12 || 12, part = ap ? ap.toUpperCase() : (H >= 12 ? 'PM' : 'AM'), min = mm === '00' ? '' : ' ' + mm;
     if (L === 'en') return h12 + min + ' ' + part;
-    return h12 + min + ' ' + (L === 'ur' ? 'بجے' : 'बजे');
+    return h12 + min + ' ' + (L === 'ur' ? 'بجے' : L === 'mr' ? 'वाजता' : 'बजे');
   });
-  t = t.replace(/(बजे|بجے)(\s+(?:बजे|بجے))+/g, '$1').replace(/\b(am|pm)(\s+(?:am|pm))+/gi, '$1');
+  t = t.replace(/(बजे|بجے|वाजता)(\s+(?:बजे|بجے|वाजता))+/g, '$1').replace(/\b(am|pm)(\s+(?:am|pm))+/gi, '$1');
   t = t.replace(/[→←⇒➜▶►•·▪◦]/g, ', ').replace(/[“”"«»]/g, '').replace(/\s*[(\[]\s*/g, ', ').replace(/\s*[)\]]\s*/g, ', ');
   // phone numbers: digit by digit, in two groups (like a person reads them)
   t = t.replace(/(?:\+?91[\s-]?)?\b(\d{5})[\s-]?(\d{5})\b/g, function (m, a, b) { return a.split('').join(' ') + ', ' + b.split('').join(' '); });
+  t = careSayNumbers(t, L);   // 🔢 counts and money as words (100 → सौ / hundred); phone numbers stay digit by digit
   // short forms in capitals → letter by letter (ENT → E N T / ई एन टी / ای این ٹی); the hospital's name stays a word
   t = t.replace(/\b([A-Z]{2,6})(s?)\b/g, function (m, w, pl) {
     if (w === 'CARE') return W.care === 'Care' ? 'Care' : (L === 'en' ? 'Care' : W.care);
