@@ -40,7 +40,7 @@
                 return '<div class="testimonial-card">' +
                     '<div class="quote-icon">❝</div>' +
                     '<div class="stars" aria-label="' + n + ' / 5">' + "★★★★★".slice(0, n) + '<span style="opacity:.25">' + "★★★★★".slice(n) + "</span></div>" +
-                    "<p>" + esc(r.text) + "</p>" +
+                    '<p dir="auto">' + esc(r.text) + "</p>" +
                     '<div class="patient"><div class="patient-avatar">' + esc(ini(r.name)) + "</div>" +
                     '<div class="patient-info"><h4>' + esc(r.name) + "</h4>" +
                     '<span class="verified">' + (r.source === "Google" ? "Google review" : "✓ Care-Connect patient") + "</span>" +

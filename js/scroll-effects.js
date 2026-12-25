@@ -61,7 +61,7 @@ document.addEventListener("DOMContentLoaded", () => {
                     current += increment;
 
                     if (current >= target) {
-                        counter.textContent = target.toLocaleString() + "+";
+                        counter.textContent = target.toLocaleString() + (counter.dataset.suffix || "+");
                         return;
                     }
 

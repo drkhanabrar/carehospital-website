@@ -177,39 +177,11 @@
             "time": "Emergency Only"
         }
     ],
-    "testimonials": [
-        {
-            "name": "Mr. Rahul P.",
-            "rating": 5,
-            "comment": "Dr. Abrar Khan explained my condition very clearly and the treatment worked perfectly."
-        },
-        {
-            "name": "Mrs. Farzana S.",
-            "rating": 5,
-            "comment": "Very caring doctor. My child's ear infection was treated quickly."
-        },
-        {
-            "name": "Mr. Imran K.",
-            "rating": 5,
-            "comment": "Excellent diagnosis and modern ENT care."
-        }
-    ],
+    "testimonials": [],
     "faq": [
         {
             "question": "Do I need an appointment?",
             "answer": "Appointments are recommended, but walk-in patients are accommodated whenever possible."
-        },
-        {
-            "question": "Do you treat children?",
-            "answer": "Yes. Pediatric ENT consultations are available."
-        },
-        {
-            "question": "Is nasal endoscopy painful?",
-            "answer": "It is generally well tolerated and performed with appropriate precautions to minimize discomfort."
-        },
-        {
-            "question": "Do you remove foreign bodies from the ear and nose?",
-            "answer": "Yes. Emergency foreign body removal is one of our routine ENT procedures."
         }
     ]
 }

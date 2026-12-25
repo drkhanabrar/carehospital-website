@@ -1115,3 +1115,57 @@
     .onsite-grid{ gap:18px; }
     .onsite-grid > *{ flex-basis:calc((100% - 2 * 18px) / 3); }
 }
+
+
+/* ==========================================================================
+   MOBILE CHECK (25 Dec 2026)
+   ========================================================================== */
+
+@media (max-width:768px){
+
+    /* -2px is right for 42px desktop headings; at 23px the words fused */
+    .section-heading h2{ letter-spacing:-.3px; }
+
+    /* The photo is 340px tall here but its box stayed 520px, which left a
+       blank band under each doctor; the text had 60px of padding a side */
+    .doctor-card .doctor-image{ height:auto; }
+    .doctor-card .doctor-info{ padding:30px 22px; }
+
+    /* One link per line; they were running together as "HomeAboutDoctors" */
+    .footer .footer-links ul li{
+        display:block;
+        margin-bottom:0;
+        padding-top:0;
+        padding-bottom:0;
+    }
+    .footer .footer-links ul li a{ display:block; padding:9px 0; }
+    .footer .footer-contact ul li{ margin-bottom:6px; }
+
+    /* Buttons were touching the text above them */
+    .procedure-card .watch-procedure,
+    .department-card .doctor-btn{ margin-top:16px; }
+
+    .rd-breadcrumb a{ display:inline-block; padding:8px 0; }
+}
+
+/* Icon and label inside the profile buttons were touching (all sizes) */
+.profile-buttons a,
+.cta-buttons a{ gap:9px; }
+
+/* The share row was white on a white card, so nobody could see it */
+.cta-box .share-profile{ border-top-color:rgba(11,114,133,.18); }
+.cta-box .share-label{ color:#4A5F69; }
+.cta-box .share-btn{ color:#0B7285; background:#E8F4F6; border-color:rgba(11,114,133,.22); }
+.cta-box .share-btn:hover{ color:#fff; background:#0B7285; }
+.cta-box .share-feedback{ color:#0B7285; }
+
+/* Contact icons follow the content: pages with two e-mail lines had the
+   clock beside the second address and nothing beside the hours */
+.footer-contact ul li:has(a[href^="mailto:"])::before{ content:"\f0e0"; }
+.footer-contact ul li:nth-child(n+4):not(:has(a))::before{ content:"\f017"; }
+
+/* Was a default blue browser link */
+.reviews-more{ grid-column:1/-1; flex-basis:100%; text-align:center; margin:14px 0 0; }
+.reviews-more a{ display:inline-block; padding:10px; color:#0B7285; font-weight:700; }
+
+.enquire-contact .ec-label{ font-size:11.5px; }

@@ -207,7 +207,8 @@
         transform:translateX(-100%);
     }
 
-    .nav.active{
+    .nav.active,
+    html[dir="rtl"] .nav.active{   /* without the RTL line the Urdu menu stayed off-screen */
         transform:translateX(0);
         visibility:visible;
     }

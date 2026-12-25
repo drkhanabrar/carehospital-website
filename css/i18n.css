@@ -218,6 +218,21 @@ html[data-lang="ur"] .nav ul{ gap:6px; }
 html[data-lang="ur"] .btn-book,
 html[data-lang="ur"] .btn-emergency{ padding:4px 22px; font-size:14px; line-height:1.6; min-height:44px; display:inline-flex; align-items:center; justify-content:center; }   /* 10 Dec: Nastaliq's tall lines made these two much taller than the rest of the bar */
 
+/* The rule above also un-hid "Book Appointment" on phones, which pushed the
+   menu button off the screen. The floating Book button covers it there. */
+@media (max-width:768px){
+    html[data-lang="ur"] .nav-buttons .btn-book{ display:none; }
+}
+
+/* WhatsApp links whose label is an Urdu sentence, not a number */
+html[dir="rtl"] .findus a[href^="https://wa.me"]{ direction:rtl; }
+
+/* 20,000+ and 24/7 must not turn into +20,000 and 7/24 */
+html[dir="rtl"] .counter,
+html[dir="rtl"] .stat-card h3,
+html[dir="rtl"] .highlight-number,
+html[dir="rtl"] .doctor-meta strong{ unicode-bidi:plaintext; }
+
 /* Numerals stay Latin so phone numbers, times and dates remain scannable */
 html[data-lang="ur"] .counter,
 html[data-lang="ur"] .stat-card h3,

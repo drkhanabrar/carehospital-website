@@ -207,6 +207,8 @@
             {
                 acceptNode: function (node) {
                     var el = node.nodeType === 3 ? node.parentElement : node;
+                    /* a text box: translate its placeholder, never what was typed */
+                    if (node.nodeType === 1 && node.tagName === "TEXTAREA" && !isSkipped(node.parentElement)) return NodeFilter.FILTER_ACCEPT;
                     if (el && SKIP_TAGS[el.tagName]) return NodeFilter.FILTER_REJECT;
                     if (el && el.nodeType === 1 &&
                         (el.hasAttribute("data-no-translate") ||
