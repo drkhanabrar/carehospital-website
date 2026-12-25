@@ -106,9 +106,28 @@
        WHICH DOCTOR?
     ====================================================================== */
 
+    /* Each doctor has a page of their own (dr-<id>.html) carrying fixed
+       link-preview tags, because WhatsApp and Facebook never run this script.
+       Those pages name the doctor in <html data-doctor-id="...">.
+       Old doctor.html?id=... links keep working.
+       A NEW doctor needs a dr-<id>.html page and an entry here. */
+    var PAGE_DOCTOR = document.documentElement.getAttribute("data-doctor-id");
+    var DOCTOR_PAGES = {
+        "abrar-khan": "dr-abrar-khan.html",
+        "zainab-khan": "dr-zainab-khan.html"
+    };
+
+    function profilePath(id) {
+        return DOCTOR_PAGES[id] || "doctor.html?id=" + encodeURIComponent(id);
+    }
+
+    function profileUrl(id) {
+        return new URL(profilePath(id), window.location.href).href;
+    }
+
     function resolveId() {
 
-        var raw = new URLSearchParams(window.location.search).get("id");
+        var raw = PAGE_DOCTOR || new URLSearchParams(window.location.search).get("id");
 
         if (!raw) return null;
 
@@ -485,8 +504,8 @@
                            '<span class="designation">' + escapeHTML(other.specialty) + '</span>' +
                            '<p>' + escapeHTML(truncate(t(other.shortDescription), 150)) + '</p>' +
                            '<div class="related-actions">' +
-                               '<a class="doctor-btn" href="doctor.html?id=' +
-                                   encodeURIComponent(other.id) + '">View Profile</a>' +
+                               '<a class="doctor-btn" href="' +
+                                   escapeHTML(profilePath(other.id)) + '">View Profile</a>' +
                                '<a class="doctor-outline" href="index.html#appointment">Book Consultation</a>' +
                            '</div>' +
                        '</div>' +
@@ -501,7 +520,7 @@
         var box = $("shareProfile");
         if (!box) return;
 
-        var url = window.location.href;
+        var url = profileUrl(doctor.id);
         var text = doctor.name + " — " + doctor.designation + ", CARE";
 
         box.className = "share-profile";
@@ -575,7 +594,7 @@
             "medicalSpecialty": doctor.specialty,
             "description": doctor.shortDescription,
             "image": new URL(doctor.photo, window.location.href).href,
-            "url": window.location.href,
+            "url": profileUrl(doctor.id),
             "telephone": doctor.phone,
             "knowsLanguage": doctor.languages,
             "address": {
@@ -612,6 +631,9 @@
 
     function renderMeta(doctor) {
 
+        /* dr-<id>.html already carries the right title and tags */
+        if (PAGE_DOCTOR) return;
+
         document.title = doctor.name + " | " + doctor.specialty + " | CARE";
 
         var meta = document.querySelector('meta[name="description"]');
@@ -625,7 +647,7 @@
         if (crumb) crumb.textContent = doctor.name;
 
         var canonical = document.querySelector('link[rel="canonical"]');
-        if (canonical) canonical.setAttribute("href", window.location.href);
+        if (canonical) canonical.setAttribute("href", profileUrl(doctor.id));
 
         var ogTitle = document.querySelector('meta[property="og:title"]');
         if (ogTitle) ogTitle.setAttribute("content", doctor.name + " | CARE");

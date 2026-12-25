@@ -1,8 +1,7 @@
 User-agent: *
 Allow: /
 
-# Nothing here is private, but there is no value in indexing raw data files
-Disallow: /assets/data/
-Disallow: /data/
+# Do NOT block /assets/data/. The doctor, product, news and review text is
+# loaded from there, so blocking it makes those pages look empty to Google.
 
 Sitemap: https://carehospital.in/sitemap.xml

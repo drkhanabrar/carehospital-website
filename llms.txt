@@ -1,0 +1,40 @@
+# CARE Hospital (Care ENT Clinic & Maternity Home), Chikhli
+
+> CARE is a clinic in Chikhli, Buldhana District, Maharashtra, India, offering ENT, maternity, gynaecology, skin and hair care, Unani therapy and on-site diagnostics.
+
+- Address: Police Station Road, near Bagban Pura Noor Chowk, Chikhli, Buldhana District, Maharashtra 443201, India
+- Phone and WhatsApp: +91 93701 11449
+- Email: admin@carehospital.in
+- Hours: Monday to Saturday, 11:30 AM to 9:00 PM. Sunday: emergency only.
+- Emergency care: 24/7. Call the number above; do not rely on online messages in an emergency.
+- Languages spoken: English, Hindi, Marathi, Urdu
+
+## Doctors
+
+- [Dr. Abrar Khan](https://carehospital.in/dr-abrar-khan.html): ear, nose and throat care, endoscopy, hearing tests, timings
+- [Dr. Zainab Khan](https://carehospital.in/dr-zainab-khan.html): maternity care, women's health, skin and hair care, timings
+
+## Services
+
+- [ENT](https://carehospital.in/#departments): hearing tests and audiometry, ear and nasal endoscopy, hearing aid fitting, foreign body removal, vertigo, tinnitus and allergy care
+- [Maternity](https://carehospital.in/#departments): normal delivery, antenatal, intrapartum and postnatal care
+- [Gynaecology](https://carehospital.in/#departments): PCOD/PCOS, menstrual problems, infertility, menopause and contraceptive counselling
+- [Diagnostics](https://carehospital.in/#departments): laboratory testing, pregnancy profile, TORCH test, semen analysis and ECG
+- [Skin, hair and Unani](https://carehospital.in/#departments): skin and hair treatment, laser mole and wart removal, Unani therapy, and hijama (cupping) for ladies only
+
+## Patient information
+
+- [Book an appointment](https://carehospital.in/#appointment): online request form; the clinic contacts the patient to confirm
+- [Find us](https://carehospital.in/#findus): map, address and hours
+- [Care-Connect app](https://carehospital.in/app.html): free patient app for prescriptions, reports, appointments and live token
+- [News](https://carehospital.in/news.html): camps, new services, timings and health information
+
+## Optional
+
+- [Research and development](https://carehospital.in/products.html): clinical software built at CARE for other clinics
+- [ENT Scope AI Pro](https://carehospital.in/product.html?id=ent-scope-ai-pro): endoscopy reporting
+- [CARE Hospital Workstation](https://carehospital.in/product.html?id=hospital-workstation): clinic applications in one window
+- [HistoPath AI Pro](https://carehospital.in/product.html?id=histopath-ai-pro): histopathology slide analysis and report drafting, in development
+- [CARE Pediatric Dose Calculator](https://carehospital.in/product.html?id=pediatric-dose-calculator): weight-based dosing for Windows
+- [CARE ENT Scope Camera](https://carehospital.in/product.html?id=ent-scope-camera): live view and recording for USB scopes
+- [ENT Wi-Fi scope camera](https://carehospital.in/product.html?id=wifi-scope-camera): wireless endoscope and otoscope camera
