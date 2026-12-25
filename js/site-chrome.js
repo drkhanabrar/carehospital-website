@@ -31,7 +31,7 @@
 
     /* --------------------------------------------------------------------
        SOCIAL LINKS — the hospital's official pages (21 Dec 2026)
-       Instagram @carehospital_in · Facebook carehospital.in · YouTube @CareHospital_in
+       Instagram @carehospital_in · Facebook carehospital.in · YouTube @CareHospital_in · X @Carehospitalin
        Set `enabled:false` to hide one.
        -------------------------------------------------------------------- */
 
@@ -44,6 +44,9 @@
 
         { key: "youtube",   icon: "fab fa-youtube",     label: "YouTube",
           url: "https://www.youtube.com/@CareHospital_in", enabled: true  },
+
+        { key: "x",         icon: "fab fa-x-twitter",   label: "X",
+          url: "https://x.com/Carehospitalin", enabled: true  },
 
         { key: "linkedin",  icon: "fab fa-linkedin-in", label: "LinkedIn",
           url: "#", enabled: false }           /* hidden until it exists    */
