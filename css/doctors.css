@@ -417,3 +417,12 @@ color:white;
 transform:translateY(-3px);
 
 }
+
+/* Degrees on the home page cards */
+.doctor-qualifications{
+    margin:12px 0 0;
+    color:var(--primary,#0B7285);
+    font-size:15px;
+    font-weight:700;
+    line-height:1.5;
+}

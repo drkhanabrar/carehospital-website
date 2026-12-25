@@ -492,7 +492,7 @@
         doctor: function (it) { var d = it.doc; CTX.doctor = d; return { html: docCard(d), chips: [LANG === "en" ? "🎓 Education & milestones" : LANG === "hi" ? "🎓 पढ़ाई और उपलब्धियाँ" : LANG === "mr" ? "🎓 शिक्षण आणि यश" : "🎓 تعلیم اور کامیابیاں", LANG === "en" ? "🩺 Treatments" : LANG === "hi" ? "🩺 इलाज" : LANG === "mr" ? "🩺 उपचार" : "🩺 علاج", LANG === "en" ? "🕒 Timings" : LANG === "hi" ? "🕒 समय" : LANG === "mr" ? "🕒 वेळा" : "🕒 اوقات", T("yesBook")], ctxDoc: d }; },
         "doc-edu": function (it) {
             var d = it.doc; if (!d) return A.doctors(); CTX.doctor = d;
-            var edu = (d.education || []).map(function (e) { return "<b>" + esc(tr(e.degree)) + "</b> — " + esc(tr(e.institute)) + (e.year ? " <small>(" + esc(tr(e.year)) + ")</small>" : ""); });
+            var edu = (d.education || []).map(function (e) { return "<b>" + esc(tr(e.degree)) + "</b>" + (e.institute ? " — " + esc(tr(e.institute)) : "") + (e.year ? " <small>(" + esc(tr(e.year)) + ")</small>" : ""); });
             var hl = (d.highlights || []).map(function (h) { return "⭐ <b>" + esc(tr(h.number)) + "</b> " + esc(tr(h.title)) + " — " + esc(tr(h.text)); });
             return { html: "<p><b>" + esc(T("eduTitle", { d: tr(d.name) })) + "</b></p>" + ul(edu) + ul(hl), chips: [LANG === "en" ? "🩺 Treatments" : LANG === "hi" ? "🩺 इलाज" : LANG === "mr" ? "🩺 उपचार" : "🩺 علاج", T("yesBook")] };
         },

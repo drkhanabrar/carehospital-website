@@ -3,6 +3,7 @@
     "name": "Dr. Zainab Khan",
     "designation": "Women's Health",
     "specialty": "Women's Health",
+        "qualifications": "BUMS, CCH, CGO, CSD, CVD",
     "photo": "images/doctors/doctor2.jpg",
     "shortDescription": "Heads Maternity Care and Gynaecology, guiding patients through antenatal care, delivery and women's health at every stage of life. Former Assistant Gynaecologist at Life Care Hospital and Infertility Centre, Indore, MP.",
     "about": "Dr. Zainab Khan is committed to delivering personalized healthcare for women at every stage of life. With extensive clinical experience, she provides evidence-based obstetric and gynecological care while ensuring every patient feels comfortable, respected, and well-informed. Her approach combines preventive healthcare, early diagnosis, modern treatment protocols, and long-term wellness planning for women of all ages.",
@@ -44,6 +45,12 @@
         }
     ],
     "education": [
+            {
+                "year": "Qualifications",
+                "degree": "BUMS, CCH, CGO, CSD, CVD",
+                "institute": "",
+                "description": ""
+            },
         {
             "year": "Indore, MP",
             "degree": "Former Assistant Gynaecologist",
@@ -182,6 +189,22 @@
         {
             "question": "Do I need an appointment?",
             "answer": "Appointments are recommended, but walk-in patients are accommodated whenever possible."
-        }
+        },
+            {
+                "question": "Do you provide care throughout pregnancy?",
+                "answer": "Yes. We provide antenatal care, normal delivery and postnatal care."
+            },
+            {
+                "question": "Do you treat PCOD/PCOS and irregular periods?",
+                "answer": "Yes. Both are assessed and managed at our clinic."
+            },
+            {
+                "question": "Are pregnancy tests and lab tests available at the clinic?",
+                "answer": "Yes. The pregnancy profile and other lab tests are done on site."
+            },
+            {
+                "question": "Is hijama for women done by a lady doctor?",
+                "answer": "Yes. Dr. Zainab Khan performs it herself in a private room."
+            }
     ]
 }

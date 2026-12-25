@@ -22,6 +22,7 @@ window.CARE_DOCTORS = {
         "name": "Dr. Abrar Khan",
         "designation": "ENT & Clinic Administration",
         "specialty": "ENT",
+        "qualifications": "Dottore in Management dei Servizi, Rome, Italy (Master in Healthcare Management)",
         "photo": "images/doctors/doctor1.jpg",
         "shortDescription": "Leads the ENT department and clinic administration, with postgraduate training in Health Services Management from Università Cattolica del Sacro Cuore, Rome. Provides complete ear, nose and throat care — from routine hearing tests to endoscopy and hearing aid fittings.",
         "about": "Dr. Abrar Khan is an experienced ENT Physician with more than 18 years of clinical practice. Along with extensive experience in ear, nose and throat disorders, he holds a Master's degree in Healthcare Management from Università Cattolica del Sacro Cuore, Rome, Italy. He combines modern diagnostic techniques, evidence-based treatment, and compassionate patient care to deliver high-quality healthcare. His expertise includes advanced nasal endoscopy, microscopic ear procedures, vertigo evaluation, allergy management, hearing disorders, pediatric ENT care, and emergency foreign body removal.",
@@ -65,7 +66,7 @@ window.CARE_DOCTORS = {
         "education": [
             {
                 "year": "2018 – 2020",
-                "degree": "Master in Healthcare Management",
+                "degree": "Dottore in Management dei Servizi (Master in Healthcare Management)",
                 "institute": "Università Cattolica del Sacro Cuore, Rome, Italy",
                 "description": "Completed postgraduate education in healthcare management with emphasis on hospital administration, healthcare systems, quality improvement, leadership, and strategic healthcare planning."
             },
@@ -236,6 +237,7 @@ window.CARE_DOCTORS = {
         "name": "Dr. Zainab Khan",
         "designation": "Women's Health",
         "specialty": "Women's Health",
+        "qualifications": "BUMS, CCH, CGO, CSD, CVD",
         "photo": "images/doctors/doctor2.jpg",
         "shortDescription": "Heads Maternity Care and Gynaecology, guiding patients through antenatal care, delivery and women's health at every stage of life. Former Assistant Gynaecologist at Life Care Hospital and Infertility Centre, Indore, MP.",
         "about": "Dr. Zainab Khan is committed to delivering personalized healthcare for women at every stage of life. With extensive clinical experience, she provides evidence-based obstetric and gynecological care while ensuring every patient feels comfortable, respected, and well-informed. Her approach combines preventive healthcare, early diagnosis, modern treatment protocols, and long-term wellness planning for women of all ages.",
@@ -277,6 +279,12 @@ window.CARE_DOCTORS = {
             }
         ],
         "education": [
+            {
+                "year": "Qualifications",
+                "degree": "BUMS, CCH, CGO, CSD, CVD",
+                "institute": "",
+                "description": ""
+            },
             {
                 "year": "Indore, MP",
                 "degree": "Former Assistant Gynaecologist",
@@ -415,6 +423,22 @@ window.CARE_DOCTORS = {
             {
                 "question": "Do I need an appointment?",
                 "answer": "Appointments are recommended, but walk-in patients are accommodated whenever possible."
+            },
+            {
+                "question": "Do you provide care throughout pregnancy?",
+                "answer": "Yes. We provide antenatal care, normal delivery and postnatal care."
+            },
+            {
+                "question": "Do you treat PCOD/PCOS and irregular periods?",
+                "answer": "Yes. Both are assessed and managed at our clinic."
+            },
+            {
+                "question": "Are pregnancy tests and lab tests available at the clinic?",
+                "answer": "Yes. The pregnancy profile and other lab tests are done on site."
+            },
+            {
+                "question": "Is hijama for women done by a lady doctor?",
+                "answer": "Yes. Dr. Zainab Khan performs it herself in a private room."
             }
         ],
         "slug": "zainab-khan"

@@ -190,6 +190,10 @@
                     escapeHTML(doctor.designation) +
                 '</div>' +
 
+                (doctor.qualifications
+                    ? '<p class="profile-qualifications">' + escapeHTML(doctor.qualifications) + '</p>'
+                    : '') +
+
                 '<p class="profile-description">' +
                     escapeHTML(doctor.shortDescription) +
                 '</p>' +
@@ -309,8 +313,8 @@
                        '<div class="timeline-card">' +
                            '<div class="timeline-year">' + escapeHTML(item.year) + '</div>' +
                            '<h3>' + escapeHTML(item.degree) + '</h3>' +
-                           '<h4>' + escapeHTML(item.institute) + '</h4>' +
-                           '<p>' + escapeHTML(item.description) + '</p>' +
+                           (item.institute ? '<h4>' + escapeHTML(item.institute) + '</h4>' : '') +
+                           (item.description ? '<p>' + escapeHTML(item.description) + '</p>' : '') +
                        '</div>' +
                    '</div>';
         }).join("");

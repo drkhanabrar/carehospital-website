@@ -1954,3 +1954,15 @@
         max-width:420px;
     }
 }
+
+/* Degrees, under the doctor's department */
+.profile-designation:has(+ .profile-qualifications){ margin-bottom:6px; }
+.profile-qualifications{
+    margin:0 0 22px;
+    color:var(--primary,#0B7285);
+    font-size:17px;
+    font-weight:700;
+    line-height:1.5;
+    overflow-wrap:break-word;
+}
+@media (max-width:768px){ .profile-qualifications{ font-size:15px; } }
