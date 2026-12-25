@@ -416,8 +416,8 @@
     function findDoctor(n) {
         var nm = byName(n); if (nm) return nm;
         if (/\b(ent|ear|nose|throat|hearing|vertigo|tonsil|sinus)\b/.test(n)) return KB.doctors.filter(function (d) { return /\bENT\b/i.test(d.specialty + " " + d.designation); })[0] || null;
-        if (/\b(gyn\w*|pregnancy|maternity|delivery|infertility|period|lady|female|woman|women)\b/.test(n)) return KB.doctors.filter(function (d) { return /gyn|obst/i.test(d.specialty + d.designation); })[0] || null;
-        if (/\b(skin|hair|hijama|unani)\b/.test(n)) return KB.doctors.filter(function (d) { return /skin|unani|derma|gyn/i.test(JSON.stringify(d.expertise || []) + d.designation); })[0] || null;
+        if (/\b(gyn\w*|obstetric\w*|pregnancy|maternity|delivery|infertility|period|lady|female|woman|women)\b/.test(n)) return KB.doctors.filter(function (d) { return /gyn|obst|women/i.test(d.specialty + d.designation); })[0] || null;
+        if (/\b(skin|hair|hijama|unani|dermatolog\w*)\b/.test(n)) return KB.doctors.filter(function (d) { return /skin|unani|derma|gyn|women/i.test(JSON.stringify(d.expertise || []) + d.designation); })[0] || null;
         if (/\b(he|him|his|she|her|unke|unka|unki|उनका|उनकी|उनके|ان)\b/.test(n) || /उनका|उनकी|उनके|ان کا|ان کی|ان کے/.test(n)) return CTX.doctor;
         return null;
     }
@@ -444,7 +444,7 @@
         if (/\bbye\b/.test(n) && n.split(" ").length <= 4) return { k: "bye" };
         if (/\bwho\b/.test(n) && /(you|bot|assistant)|\bwho\b$/.test(n)) return { k: "who" };
         if (/\bbook\b|\bappointment\b|\bslot\b|\bconsult (doctor|now)\b/.test(n) && !/how (to|do)|kaise/.test(n)) return { k: "book", doc: byName(n) };
-        var d = byName(n) || (/\b(doctor|specialist|consult)\b/.test(n) ? findDoctor(n) : null);
+        var d = byName(n) || (/\b(doctor|specialist|consult|gyn\w*ologist|obstetrician|dermatologist)\b/.test(n) ? findDoctor(n) : null);
         var GENERIC = { procedure: 1, surgery: 1, surgerie: 1, operation: 1, department: 1, service: 1, facility: 1, facilitie: 1, treatment: 1, specialty: 1, specialtie: 1, offer: 1, available: 1, hospital: 1, clinic: 1, care: 1, list: 1, all: 1, have: 1, provide: 1, there: 1, any: 1 };
         var specific = tokens(q).filter(function (w) { return !GENERIC[w]; }).length > 0;
         if (/\b(education|qualification|milestone|achievement|degree|studied|college)\b/.test(n)) return { k: "doc-edu", doc: d || CTX.doctor };
@@ -536,22 +536,22 @@
     var CHAT = {
         en: { ok: ["Sure! 😊", "Of course!", "Happy to help! 🙂", "Yes, sure!"], and: " and ", more: ["Anything else I can help with? 🙂", "Is there anything else you'd like to know?", "What else can I do for you?"],
               docs: "We have {k} doctors here — {list}.", docsQ: "Would you like to know more about one of them, or shall I book a visit for you?",
-              doc: "{n} is our {r}{x}.", docX: ", with {e} years of experience", docQ: "Would you like to know about the education, treatments or timings — or shall I book a visit?",
+              doc: "{n} looks after {r}{x}.", docX: ", with {e} years of experience", docQ: "Would you like to know about the education, treatments or timings — or shall I book a visit?",
               hours: "Our timings are: {rows}.", hoursQ: "Shall I book a time for you?", addr: "We're at {a}.", addrQ: "Need directions? Just tap the map button. 🙂",
               phone: "You can call or WhatsApp us on {p}.", phoneQ: "Or I can book the appointment right here, if you like.", list: "Here's what we offer:", listQ: "Which one would you like to know more about?", alsoBook: "I can book an appointment for you too." },
         hi: { ok: ["ज़रूर! 😊", "बिल्कुल!", "हाँ जी, बताती हूँ।", "जी, ज़रूर!"], and: " और ", more: ["और कुछ मदद करूँ? 🙂", "कुछ और जानना है?", "और बताइए, क्या मदद करूँ?"],
               docs: "हमारे यहाँ {k} डॉक्टर हैं — {list}।", docsQ: "किसी एक के बारे में और जानना है, या मैं आपकी अपॉइंटमेंट बुक कर दूँ?",
-              doc: "{n} हमारे {r} हैं{x}।", docX: ", {e} साल का अनुभव है", docQ: "पढ़ाई, इलाज या समय के बारे में जानना है — या अपॉइंटमेंट बुक कर दूँ?",
+              doc: "{n} — {r}{x}।", docX: ", {e} साल का अनुभव है", docQ: "पढ़ाई, इलाज या समय के बारे में जानना है — या अपॉइंटमेंट बुक कर दूँ?",
               hours: "हमारा समय ऐसा है: {rows}।", hoursQ: "क्या मैं आपके लिए समय बुक कर दूँ?", addr: "हम यहाँ हैं: {a}।", addrQ: "रास्ता चाहिए? बस मैप वाला बटन दबाइए। 🙂",
               phone: "आप हमें {p} पर कॉल या WhatsApp कर सकते हैं।", phoneQ: "चाहें तो मैं यहीं अपॉइंटमेंट बुक कर दूँ।", list: "हमारे यहाँ ये सब है:", listQ: "किसके बारे में और जानना चाहेंगे?", alsoBook: "मैं आपकी अपॉइंटमेंट भी बुक कर सकती हूँ।" },
         mr: { ok: ["नक्की! 😊", "हो, सांगते.", "अर्थातच! 🙂", "हो, नक्की!"], and: " आणि ", more: ["आणखी काही मदत करू? 🙂", "आणखी काही जाणून घ्यायचे आहे का?", "सांगा, आणखी काय मदत करू?"],
               docs: "आमच्याकडे {k} डॉक्टर आहेत — {list}.", docsQ: "कोणाबद्दल आणखी जाणून घ्यायचे आहे का, की मी तुमची अपॉइंटमेंट बुक करू?",
-              doc: "{n} आमचे {r} आहेत{x}.", docX: ", त्यांना {e} वर्षांचा अनुभव आहे", docQ: "शिक्षण, उपचार किंवा वेळा जाणून घ्यायच्या आहेत का — की अपॉइंटमेंट बुक करू?",
+              doc: "{n} — {r}{x}.", docX: ", त्यांना {e} वर्षांचा अनुभव आहे", docQ: "शिक्षण, उपचार किंवा वेळा जाणून घ्यायच्या आहेत का — की अपॉइंटमेंट बुक करू?",
               hours: "आमच्या वेळा अशा आहेत: {rows}.", hoursQ: "तुमच्यासाठी वेळ बुक करू का?", addr: "आम्ही इथे आहोत: {a}.", addrQ: "रस्ता हवा आहे? फक्त मॅपचे बटण दाबा. 🙂",
               phone: "तुम्ही आम्हाला {p} वर कॉल किंवा WhatsApp करू शकता.", phoneQ: "हवे तर मी इथेच अपॉइंटमेंट बुक करते.", list: "आमच्याकडे हे सगळे आहे:", listQ: "कशाबद्दल आणखी जाणून घ्यायचे आहे?", alsoBook: "मी तुमची अपॉइंटमेंटही बुक करू शकते." },
         ur: { ok: ["ضرور! 😊", "جی بالکل!", "جی، بتاتی ہوں۔", "جی ضرور!"], and: " اور ", more: ["اور کچھ مدد کروں؟ 🙂", "کچھ اور جاننا ہے؟", "بتائیے، اور کیا مدد کروں؟"],
               docs: "ہمارے یہاں {k} ڈاکٹر ہیں — {list}۔", docsQ: "کسی ایک کے بارے میں مزید جاننا ہے، یا میں آپ کی اپائنٹمنٹ بک کر دوں؟",
-              doc: "{n} ہمارے {r} ہیں{x}۔", docX: "، {e} سال کا تجربہ ہے", docQ: "تعلیم، علاج یا اوقات کے بارے میں جاننا ہے — یا اپائنٹمنٹ بک کر دوں؟",
+              doc: "{n} — {r}{x}۔", docX: "، {e} سال کا تجربہ ہے", docQ: "تعلیم، علاج یا اوقات کے بارے میں جاننا ہے — یا اپائنٹمنٹ بک کر دوں؟",
               hours: "ہمارے اوقات یہ ہیں: {rows}۔", hoursQ: "کیا میں آپ کے لیے وقت بک کر دوں؟", addr: "ہم یہاں ہیں: {a}۔", addrQ: "راستہ چاہیے؟ بس نقشے والا بٹن دبائیں۔ 🙂",
               phone: "آپ ہمیں {p} پر کال یا WhatsApp کر سکتے ہیں۔", phoneQ: "چاہیں تو میں یہیں اپائنٹمنٹ بک کر دوں۔", list: "ہمارے یہاں یہ سب ہے:", listQ: "کس کے بارے میں مزید جاننا چاہیں گے؟", alsoBook: "میں آپ کی اپائنٹمنٹ بھی بک کر سکتی ہوں۔" }
     };
@@ -615,8 +615,8 @@
         return KB.doctors.filter(function (d) {
             var s = (d.designation + " " + d.specialty + " " + (d.expertise || []).join(" ")).toLowerCase();
             if (/\bent\b|\bear\b/.test(t)) return /\bent\b/.test(s);
-            if (/matern|gyn|women|obst/.test(t)) return /gyn|obst/.test(s);
-            if (/skin|hair|unani|derma|hijama/.test(t)) return /skin|unani|derma|hijama|hair|gyn/.test(s);
+            if (/matern|gyn|women|obst/.test(t)) return /gyn|obst|women/.test(s);
+            if (/skin|hair|unani|derma|hijama/.test(t)) return /skin|unani|derma|hijama|hair|gyn|women/.test(s);
             return true;
         });
     }

@@ -90,7 +90,6 @@ hi: {
 
 /* --- Positioning & contact --- */
 "Trusted ENT, Maternity and Gynaecology care for Chikhli and the wider Buldhana district — a husband-and-wife specialist team, on-site diagnostics, and 18+ years of experience under one roof.": "चिखली और समूचे बुलढाणा ज़िले हेतु विश्वसनीय ENT, प्रसूति एवं स्त्री रोग देखभाल — पति-पत्नी विशेषज्ञ जोड़ी, क्लिनिक में ही जाँच सुविधा, और एक ही छत के नीचे 18+ वर्षों का अनुभव।",
-"Gynaecologist & Obstetrician": "स्त्री रोग एवं प्रसूति विशेषज्ञ",
 "Leads the ENT department and clinic administration, with postgraduate training in Health Services Management from Università Cattolica del Sacro Cuore, Rome.": "ENT विभाग और क्लिनिक प्रशासन का नेतृत्व करते हैं; यूनिवर्सिटा कैटोलिका डेल सैक्रो कुओरे, रोम से हेल्थ सर्विसेज़ मैनेजमेंट में स्नातकोत्तर प्रशिक्षण।",
 "Heads Maternity Care and Gynaecology, guiding patients through antenatal care, delivery and women's health at every stage of life. Former Assistant Gynaecologist at Life Care Hospital and Infertility Centre, Indore, MP.": "प्रसूति देखभाल एवं स्त्री रोग विभाग की प्रमुख; प्रसवपूर्व देखभाल, प्रसव और जीवन के हर चरण में महिला स्वास्थ्य हेतु मार्गदर्शन। पूर्व असिस्टेंट स्त्री रोग विशेषज्ञ, लाइफ़ केयर हॉस्पिटल एंड इनफ़र्टिलिटी सेंटर, इंदौर, मध्य प्रदेश।",
 "Police Station Road, Chikhli, Buldhana District, Maharashtra – 443201": "पुलिस स्टेशन रोड, चिखली, बुलढाणा ज़िला, महाराष्ट्र – 443201",
@@ -202,7 +201,6 @@ hi: {
 "Our experienced specialists combine clinical excellence, modern treatment techniques and compassionate care.": "हमारे अनुभवी विशेषज्ञ नैदानिक उत्कृष्टता, आधुनिक उपचार तकनीक और संवेदनशील देखभाल का संगम हैं।",
 "Dr. Abrar Khan": "डॉ. अबरार खान",
 "Dr. Zainab Khan": "डॉ. ज़ैनब खान",
-"ENT Specialist": "कान-नाक-गला विशेषज्ञ",
 "Women's Health Specialist": "महिला स्वास्थ्य विशेषज्ञ",
 "Specializing in advanced ENT care, nasal endoscopy, microscopic ear procedures and comprehensive diagnosis for adults and children.": "उन्नत ENT देखभाल, नेज़ल एंडोस्कोपी, सूक्ष्मदर्शी कान प्रक्रियाओं और वयस्कों व बच्चों के संपूर्ण निदान में विशेषज्ञता।",
 "Providing comprehensive women's healthcare including pregnancy care, infertility management, PCOS/PCOD treatment, menstrual disorders, skin care and hair Treatment with a compassionate, patient-first approach.": "गर्भावस्था देखभाल, निःसंतानता उपचार, PCOS/PCOD, मासिक धर्म विकार, त्वचा और बाल उपचार सहित संपूर्ण महिला स्वास्थ्य सेवा, संवेदनशील और रोगी-प्रथम दृष्टिकोण के साथ।",
@@ -538,7 +536,6 @@ ur: {
 
 /* --- Positioning & contact --- */
 "Trusted ENT, Maternity and Gynaecology care for Chikhli and the wider Buldhana district — a husband-and-wife specialist team, on-site diagnostics, and 18+ years of experience under one roof.": "چکھلی اور پورے بلڈھانہ ضلع کے لیے قابلِ اعتماد ENT، زچگی اور امراضِ نسواں کی نگہداشت — میاں بیوی ماہرین کی جوڑی، کلینک ہی میں تشخیصی سہولت، اور ایک ہی چھت کے نیچے 18+ سال کا تجربہ۔",
-"Gynaecologist & Obstetrician": "ماہرِ امراضِ نسواں و زچگی",
 "Leads the ENT department and clinic administration, with postgraduate training in Health Services Management from Università Cattolica del Sacro Cuore, Rome.": "ENT شعبے اور کلینک کے انتظام کی قیادت کرتے ہیں؛ یونیورسٹا کیتھولیکا ڈیل سیکرو کورے، روم سے ہیلتھ سروسز مینجمنٹ میں پوسٹ گریجویٹ تربیت۔",
 "Heads Maternity Care and Gynaecology, guiding patients through antenatal care, delivery and women's health at every stage of life. Former Assistant Gynaecologist at Life Care Hospital and Infertility Centre, Indore, MP.": "زچگی کی نگہداشت اور امراضِ نسواں کے شعبے کی سربراہ؛ قبل از ولادت نگہداشت، زچگی اور زندگی کے ہر مرحلے میں خواتین کی صحت کے لیے رہنمائی۔ سابق اسسٹنٹ ماہرِ امراضِ نسواں، لائف کیئر ہسپتال اینڈ انفرٹیلیٹی سینٹر، اندور، مدھیہ پردیش۔",
 "Police Station Road, Chikhli, Buldhana District, Maharashtra – 443201": "پولیس اسٹیشن روڈ، چکھلی، بلڈھانہ ضلع، مہاراشٹر – 443201",
@@ -650,7 +647,6 @@ ur: {
 "Our experienced specialists combine clinical excellence, modern treatment techniques and compassionate care.": "ہمارے تجربہ کار ماہرین طبی مہارت، جدید طریقۂ علاج اور ہمدردانہ نگہداشت کا امتزاج ہیں۔",
 "Dr. Abrar Khan": "ڈاکٹر ابرار خان",
 "Dr. Zainab Khan": "ڈاکٹر زینب خان",
-"ENT Specialist": "کان، ناک، گلا کے ماہر",
 "Women's Health Specialist": "خواتین کی صحت کی ماہر",
 "Specializing in advanced ENT care, nasal endoscopy, microscopic ear procedures and comprehensive diagnosis for adults and children.": "جدید ENT نگہداشت، ناک کی اینڈوسکوپی، خوردبینی کان کے طریقۂ علاج اور بڑوں و بچوں کی مکمل تشخیص میں مہارت۔",
 "Providing comprehensive women's healthcare including pregnancy care, infertility management, PCOS/PCOD treatment, menstrual disorders, skin care and hair Treatment with a compassionate, patient-first approach.": "حمل کی نگہداشت، بانجھ پن کا علاج، PCOS/PCOD، ماہواری کی خرابیاں، جلد اور بالوں کے علاج سمیت خواتین کی مکمل صحت کی خدمات، ہمدردانہ اور مریض اوّل رویّے کے ساتھ۔",
@@ -1007,7 +1003,6 @@ ur: {
             "Ear & Nose Endoscopy": "कान व नाकाची एंडोस्कोपी",
             "Direct visualisation for accurate ENT diagnosis.": "अचूक ENT निदानासाठी थेट आत पाहून तपासणी.",
             "Trusted ENT, Maternity and Gynaecology care for Chikhli and the wider Buldhana district — a husband-and-wife specialist team, on-site diagnostics, and 18+ years of experience under one roof.": "चिखली आणि संपूर्ण बुलढाणा जिल्ह्यासाठी विश्वासार्ह ENT, प्रसूती व स्त्रीरोग सेवा — पती-पत्नी तज्ज्ञ डॉक्टरांची टीम, दवाखान्यातच तपासण्या आणि एकाच छताखाली 18+ वर्षांचा अनुभव.",
-            "Gynaecologist & Obstetrician": "स्त्रीरोग व प्रसूती तज्ज्ञ",
             "Leads the ENT department and clinic administration, with postgraduate training in Health Services Management from Università Cattolica del Sacro Cuore, Rome.": "ENT विभाग आणि दवाखान्याचे व्यवस्थापन सांभाळतात; रोम येथील Università Cattolica del Sacro Cuore मधून आरोग्य सेवा व्यवस्थापनाचे पदव्युत्तर प्रशिक्षण.",
             "Heads Maternity Care and Gynaecology, guiding patients through antenatal care, delivery and women's health at every stage of life. Former Assistant Gynaecologist at Life Care Hospital and Infertility Centre, Indore, MP.": "प्रसूती सेवा आणि स्त्रीरोग विभागाच्या प्रमुख — गरोदरपणातील काळजी, प्रसूती आणि आयुष्याच्या प्रत्येक टप्प्यावरील महिलांचे आरोग्य यात मार्गदर्शन. यापूर्वी लाईफ केअर हॉस्पिटल अँड इन्फर्टिलिटी सेंटर, इंदूर (म.प्र.) येथे सहाय्यक स्त्रीरोग तज्ज्ञ.",
             "Police Station Road, Chikhli, Buldhana District, Maharashtra – 443201": "पोलीस स्टेशन रोड, चिखली, बुलढाणा जिल्हा, महाराष्ट्र – 443201",
@@ -1103,7 +1098,6 @@ ur: {
             "Our experienced specialists combine clinical excellence, modern treatment techniques and compassionate care.": "आमचे अनुभवी तज्ज्ञ — उत्तम उपचार, आधुनिक पद्धती आणि आपुलकी यांचा मेळ.",
             "Dr. Abrar Khan": "डॉ. अबरार खान",
             "Dr. Zainab Khan": "डॉ. ज़ैनब खान",
-            "ENT Specialist": "कान-नाक-घसा तज्ज्ञ",
             "Women's Health Specialist": "महिला आरोग्य तज्ज्ञ",
             "Specializing in advanced ENT care, nasal endoscopy, microscopic ear procedures and comprehensive diagnosis for adults and children.": "प्रौढ आणि लहान मुलांसाठी आधुनिक ENT उपचार, नाकाची एंडोस्कोपी, सूक्ष्मदर्शीने कानाचे उपचार आणि संपूर्ण निदान.",
             "Providing comprehensive women's healthcare including pregnancy care, infertility management, PCOS/PCOD treatment, menstrual disorders, skin care and hair Treatment with a compassionate, patient-first approach.": "गरोदरपणातील काळजी, वंध्यत्व उपचार, PCOS/PCOD, पाळीच्या तक्रारी, त्वचा व केसांचे उपचार — आपुलकीने, रुग्णाला प्राधान्य देऊन.",

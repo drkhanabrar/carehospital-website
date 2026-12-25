@@ -35,7 +35,7 @@ hi: {
 "{rating} out of 5": "5 में से {rating}",
 
 /* --- Titles & designations --- */
-"ENT Specialist & Clinic Administration": "ENT विशेषज्ञ एवं क्लिनिक प्रशासन",
+"ENT & Clinic Administration": "ENT एवं क्लिनिक प्रशासन",
 "Leads the ENT department and clinic administration, with postgraduate training in Health Services Management from Università Cattolica del Sacro Cuore, Rome. Provides complete ear, nose and throat care — from routine hearing tests to endoscopy and hearing aid fittings.": "ENT विभाग और क्लिनिक प्रशासन का नेतृत्व करते हैं; यूनिवर्सिटा कैटोलिका डेल सैक्रो कुओरे, रोम से हेल्थ सर्विसेज़ मैनेजमेंट में स्नातकोत्तर प्रशिक्षण। नियमित श्रवण जाँच से लेकर एंडोस्कोपी और श्रवण यंत्र फ़िटिंग तक — संपूर्ण कान, नाक और गला देखभाल।",
 "Clinic Administration": "क्लिनिक प्रशासन",
 "Consultant ENT Physician & Healthcare Management Specialist": "कंसल्टेंट ENT चिकित्सक एवं हेल्थकेयर मैनेजमेंट विशेषज्ञ",
@@ -238,7 +238,7 @@ ur: {
 "{rating} out of 5": "5 میں سے {rating}",
 
 /* --- Titles & designations --- */
-"ENT Specialist & Clinic Administration": "ENT ماہر و انتظامِ کلینک",
+"ENT & Clinic Administration": "ENT و انتظامِ کلینک",
 "Leads the ENT department and clinic administration, with postgraduate training in Health Services Management from Università Cattolica del Sacro Cuore, Rome. Provides complete ear, nose and throat care — from routine hearing tests to endoscopy and hearing aid fittings.": "ENT شعبے اور کلینک کے انتظام کی قیادت کرتے ہیں؛ یونیورسٹا کیتھولیکا ڈیل سیکرو کورے، روم سے ہیلتھ سروسز مینجمنٹ میں پوسٹ گریجویٹ تربیت۔ معمول کے سماعتی ٹیسٹ سے لے کر اینڈوسکوپی اور سماعتی آلات کی فٹنگ تک — مکمل کان، ناک اور گلے کی نگہداشت۔",
 "Clinic Administration": "انتظامِ کلینک",
 "Consultant ENT Physician & Healthcare Management Specialist": "کنسلٹنٹ ENT معالج و ہیلتھ کیئر مینجمنٹ ماہر",
@@ -452,7 +452,7 @@ ur: {
             "Book an Appointment with {name}": "{name} यांची अपॉइंटमेंट बुक करा",
             "Schedule your consultation with {name}, {designation}, and receive compassionate, evidence-based care tailored to your needs.": "{name}, {designation} यांची तपासणी ठरवा आणि तुमच्या गरजेनुसार आपुलकीचे, शास्त्रीय उपचार घ्या.",
             "{rating} out of 5": "5 पैकी {rating}",
-            "ENT Specialist & Clinic Administration": "ENT तज्ज्ञ व दवाखाना व्यवस्थापन",
+            "ENT & Clinic Administration": "ENT व दवाखाना व्यवस्थापन",
             "Leads the ENT department and clinic administration, with postgraduate training in Health Services Management from Università Cattolica del Sacro Cuore, Rome. Provides complete ear, nose and throat care — from routine hearing tests to endoscopy and hearing aid fittings.": "ENT विभाग आणि दवाखान्याचे व्यवस्थापन सांभाळतात; रोम येथील Università Cattolica del Sacro Cuore मधून आरोग्य सेवा व्यवस्थापनाचे पदव्युत्तर प्रशिक्षण. कान, नाक आणि घशाची संपूर्ण काळजी — नेहमीच्या ऐकण्याच्या तपासणीपासून एंडोस्कोपी आणि श्रवणयंत्र बसवण्यापर्यंत.",
             "Clinic Administration": "दवाखाना व्यवस्थापन",
             "Consultant ENT Physician & Healthcare Management Specialist": "कन्सल्टंट ENT फिजिशियन व आरोग्य सेवा व्यवस्थापन तज्ज्ञ",

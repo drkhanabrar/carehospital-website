@@ -6,7 +6,7 @@ const doctorsData = {
 
         name: "Dr. Abrar Khan",
 
-        designation: "ENT Specialist",
+        designation: "ENT",
 
         qualifications: [
             "BAMS",

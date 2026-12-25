@@ -20,8 +20,8 @@ window.CARE_DOCTORS = {
     "abrar-khan": {
         "id": "abrar-khan",
         "name": "Dr. Abrar Khan",
-        "designation": "ENT Specialist & Clinic Administration",
-        "specialty": "ENT Specialist",
+        "designation": "ENT & Clinic Administration",
+        "specialty": "ENT",
         "photo": "images/doctors/doctor1.jpg",
         "shortDescription": "Leads the ENT department and clinic administration, with postgraduate training in Health Services Management from Università Cattolica del Sacro Cuore, Rome. Provides complete ear, nose and throat care — from routine hearing tests to endoscopy and hearing aid fittings.",
         "about": "Dr. Abrar Khan is an experienced ENT Physician with more than 18 years of clinical practice. Along with extensive experience in ear, nose and throat disorders, he holds a Master's degree in Healthcare Management from Università Cattolica del Sacro Cuore, Rome, Italy. He combines modern diagnostic techniques, evidence-based treatment, and compassionate patient care to deliver high-quality healthcare. His expertise includes advanced nasal endoscopy, microscopic ear procedures, vertigo evaluation, allergy management, hearing disorders, pediatric ENT care, and emergency foreign body removal.",
@@ -234,8 +234,8 @@ window.CARE_DOCTORS = {
     "zainab-khan": {
         "id": "zainab-khan",
         "name": "Dr. Zainab Khan",
-        "designation": "Gynaecologist & Obstetrician",
-        "specialty": "Gynaecologist & Obstetrician",
+        "designation": "Women's Health",
+        "specialty": "Women's Health",
         "photo": "images/doctors/doctor2.jpg",
         "shortDescription": "Heads Maternity Care and Gynaecology, guiding patients through antenatal care, delivery and women's health at every stage of life. Former Assistant Gynaecologist at Life Care Hospital and Infertility Centre, Indore, MP.",
         "about": "Dr. Zainab Khan is committed to delivering personalized healthcare for women at every stage of life. With extensive clinical experience, she provides evidence-based obstetric and gynecological care while ensuring every patient feels comfortable, respected, and well-informed. Her approach combines preventive healthcare, early diagnosis, modern treatment protocols, and long-term wellness planning for women of all ages.",
